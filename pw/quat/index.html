@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["고르곤졸라",25,"g","c"],["폰티나",20,"g","c"],["에멘탈",20,"g","f"],["파르미지아노",15,"g","c"],["생크림",60,"ml","f"]],"st":["고르곤졸라, 폰티나, 에멘탈은 작게 깍둑 썰고 파르미지아노는 간다.","면 100g당 물 1L, 소금 8g 정도로 물을 끓인다. 치즈가 짜다.","면을 넣는다.","팬에 생크림(또는 우유)을 넣고 약불에서 데운다. 끓어오르기 직전에 불을 가장 약하게 줄인다.","고르곤졸라부터 넣어 녹이고, 폰티나와 에멘탈을 넣어 저으며 녹인다. 끓이면 치즈가 분리되니 약불을 지킨다.","면을 1분 덜 삶아 옮기고, 면수를 1~2큰술씩 더하며 1분 버무린다.","불을 끄고 파르미지아노를 넣어 섞는다. 식으면 굳으니 바로 먹는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

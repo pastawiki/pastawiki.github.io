@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":2,"pa":50,"ing":[["양파",0.5,"개","c"],["당근",1,"개","c"],["셀러리",1,"대","c"],["애호박",0.5,"개","f"],["감자",1,"개","c"],["강낭콩·보를로티 통조림",100,"g","f"],["토마토 홀 캔",100,"g","f"],["파르미지아노",20,"g","g"]],"st":["양파, 당근, 셀러리, 감자, 애호박을 1cm 크기로 깍둑 썬다.","냄비에 올리브유를 두르고 양파, 당근, 셀러리를 약불에서 10분, 부드러워질 때까지 볶는다.","감자, 애호박, 토마토를 넣고 2분 볶은 뒤, 물 1L와 소금을 넣는다.","끓어오르면 약불로 줄이고 뚜껑을 살짝 열어 30분 끓인다. 감자가 부서지기 시작하면 된다.","헹군 콩과 작은 파스타를 넣고 표기 시간대로 익힌다. 국물이 너무 줄면 뜨거운 물을 더한다.","간을 맞추고 불을 끈 뒤 5분 둔다.","그릇에 담고 올리브유를 두르고 파르미지아노를 뿌린다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

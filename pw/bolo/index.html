@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":2,"pa":100,"ing":[["다진 소고기",150,"g","c"],["다진 돼지고기",75,"g","f"],["판체타",30,"g","c"],["양파",0.5,"개","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["토마토 홀 캔",150,"g","c"],["레드와인",80,"ml","f"],["우유",80,"ml","f"],["파르미지아노",20,"g","g"]],"st":["양파, 당근, 셀러리를 3~4mm 크기로 잘게 다진다.","판체타를 잘게 썰어 두꺼운 냄비에 올리브유 조금과 함께 넣고, 중약불에서 3분 볶아 기름을 낸다.","다진 채소를 넣고 약불에서 10분, 숨이 죽고 단맛이 날 때까지 볶는다.","센불로 올려 고기를 넣는다. 주걱으로 잘게 풀며 물기가 날아가고 갈색이 날 때까지 8~10분 볶는다.","와인을 붓고 바닥에 눌은 것을 긁으며, 알코올 냄새가 날아갈 때까지 졸인다.","우유를 넣고 약불에서 거의 졸아들 때까지 끓인다. 고기가 부드러워진다.","토마토와 물 한 컵을 넣는다. 뚜껑을 살짝 열어 두고 아주 약불(거품이 한두 개씩 올라오는 정도)에서 2시간 끓인다. 20~30분마다 저어 주고, 마르면 물을 조금씩 더한다. 소금은 마지막에 맞춘다.","탈리아텔레 같은 넓은 면을 1분 덜 삶아, 라구와 면수 조금을 넣고 1분 버무린다. 파르미지아노를 뿌린다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

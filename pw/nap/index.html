@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":2,"pa":100,"ing":[["소고기 사태·양지",250,"g","c"],["돼지고기 덩어리(목살·갈비)",150,"g","f"],["토마토 홀 캔",400,"g","c"],["양파",1,"개","c"],["레드와인",100,"ml","f"],["바질",4,"잎","f"],["파르미지아노",20,"g","g"]],"st":["고기는 큼직한 덩어리째 키친타월로 물기를 닦고 소금을 고루 뿌린다.","두꺼운 냄비에 올리브유를 두르고 중불에서 고기의 모든 면을 10분쯤 노릇하게 굽는다.","양파를 얇게 채 썰어 넣고 약불에서 10분, 부드럽고 투명해질 때까지 볶는다.","레드와인을 붓고 바닥을 긁으며 알코올이 날아갈 때까지 졸인다.","손으로 으깬 토마토, 물 한 컵, 바질을 넣고 끓어오르면 아주 약불로 줄인다.","뚜껑을 반쯤 덮고 3시간 끓인다. 30분마다 저어 바닥이 눌지 않게 하고, 너무 졸면 물을 더한다. 소스가 진한 적갈색이 되고 고기가 포크로 쉽게 갈라지면 완성이다.","고기를 건져 따뜻하게 두고 소스 간을 맞춘다.","면을 1분 덜 삶아 소스와 1분 버무리고 파르미지아노를 뿌린다. 고기는 따로 두 번째 요리로 낸다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

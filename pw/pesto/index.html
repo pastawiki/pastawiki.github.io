@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["바질",30,"g","c"],["잣",1,"큰술","c"],["마늘",0.5,"쪽","c"],["파르미지아노",15,"g","c"],["페코리노 로마노",5,"g","f"],["올리브유",4,"큰술","c"]],"st":["바질은 잎만 떼어 씻고 키친타월로 물기를 완전히 닦는다. 물기가 남으면 색이 탁해진다.","잣은 마른 팬에 약불로 살짝 노릇하게 볶아 식힌다(생략해도 된다).","절구에 마늘과 굵은소금 한 꼬집을 빻고, 잣을 넣어 빻는다. 바질을 조금씩 넣으며 돌리듯 빻는다. 믹서라면 짧게 끊어 가며 갈아 열이 나지 않게 한다.","간 치즈를 넣고 올리브유를 조금씩 부으며 섞어 걸쭉한 페스토를 만든다.","면 100g당 물 1L, 소금 10g으로 면을 삶는다.","넓은 볼에 페스토와 면수 2큰술을 넣어 묽게 푼다.","면을 건져 볼에 넣고 빠르게 버무린다. 뻑뻑하면 면수를 조금 더한다. 불에는 올리지 않는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":2,"pa":60,"ing":[["강낭콩·보를로티 통조림",240,"g","c"],["판체타",40,"g","f"],["양파",0.5,"개","c"],["셀러리",0.5,"대","f"],["토마토 홀 캔",100,"g","f"],["로즈마리",1,"줄기","f"]],"st":["판체타는 잘게 썰고, 양파와 셀러리는 잘게 다진다. 콩은 체에 밭쳐 헹군다.","냄비에 올리브유를 두르고 판체타를 중약불에서 3분 볶아 기름을 낸다.","양파와 셀러리를 넣고 약불에서 6~7분 볶는다.","콩, 토마토, 로즈마리, 물 600ml를 넣고, 끓어오르면 약불에서 20분 끓인다.","로즈마리를 건지고, 콩 절반을 떠서 으깨거나 블렌더로 갈아 되돌린다.","작은 파스타를 넣고 저어 가며 표기 시간대로 익힌다. 너무 되면 뜨거운 물을 더한다.","불을 끄고 5분 둔 뒤 올리브유와 후추를 뿌린다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

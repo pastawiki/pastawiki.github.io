@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["방울토마토",150,"g","c"],["아몬드",20,"g","c"],["바질",10,"g","c"],["마늘",0.5,"쪽","c"],["페코리노 로마노",15,"g","f"],["올리브유",3,"큰술","c"]],"st":["아몬드를 마른 팬에 약불로 3~4분 노릇하게 볶아 식힌다.","방울토마토는 씻어 반으로 자르고, 바질은 잎만 뗀다.","절구나 믹서에 마늘, 아몬드, 소금 한 꼬집을 넣고 굵게 간다.","토마토와 바질을 넣고 토마토 알갱이가 조금 남을 정도로 간다.","볼에 옮겨 치즈와 올리브유를 섞고 소금으로 간한다.","면 100g당 물 1L, 소금 10g으로 면을 알덴테로 삶는다.","면을 건져 페스토 볼에 넣고 면수 1~2큰술과 함께 버무린다. 불에는 올리지 않는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

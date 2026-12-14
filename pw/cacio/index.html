@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["페코리노 로마노",50,"g","c"],["흑후추",2,"g","c"],["소금",null,"","f"]],"st":["페코리노를 가장 고운 강판으로 간다. 고울수록 덜 뭉친다.","물은 평소보다 적게(면 100g당 700ml) 잡고 소금도 절반만 넣는다. 면수가 진해야 소스가 잘 된다.","통후추를 마른 팬에 중불로 1분 볶아 향을 내고, 절구나 칼등으로 굵게 부순다.","면을 넣고 표기 시간보다 2분 덜 삶는다.","면수를 한 국자 떠서 1~2분 식힌다. 볼에 페코리노와 식힌 면수 3큰술을 넣고 개어 걸쭉한 페이스트를 만든다.","후추 팬에 면수 3큰술을 붓고 면을 옮겨, 중불에서 1~2분 저으며 마저 익힌다.","불을 끄고 30초 식힌 뒤 치즈 페이스트를 넣는다. 면수를 1큰술씩 더해 가며 빠르게 저어 크림처럼 만든다. 바로 먹는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

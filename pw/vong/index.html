@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["바지락",250,"g","c"],["마늘",2,"쪽","c"],["화이트와인",50,"ml","c"],["올리브유",3,"큰술","c"],["이탈리안 파슬리",1,"줌","f"],["페페론치노",null,"","f"]],"st":["바지락을 소금물(물 1L에 소금 2큰술)에 담가 어둡게 덮고 1시간 해감한다. 껍질끼리 비벼 씻고, 입이 벌어진 채 닫히지 않는 것은 버린다.","면 삶는 물은 소금을 평소의 절반(1L당 5g)만 넣는다. 조개 국물이 짜다.","마늘은 얇게 저미고 파슬리는 다진다.","면을 넣고 표기 시간보다 2~3분 덜 삶는다.","넓은 팬에 올리브유, 마늘, 페페론치노를 넣고 약불에서 2분 향을 낸다.","센불로 올려 바지락과 화이트와인을 넣고 뚜껑을 덮는다. 2~3분 뒤 입이 벌어지면 불을 줄인다. 끝까지 안 열리는 것은 버린다.","덜 익힌 면을 팬으로 옮겨 조개 국물에서 2분 저으며 마저 익힌다. 국물이 졸면 면수를 조금 더한다.","불을 끄고 파슬리와 올리브유 한 바퀴를 넣은 뒤, 팬을 세게 흔들어 국물이 뽀얗게 면에 붙게 한다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

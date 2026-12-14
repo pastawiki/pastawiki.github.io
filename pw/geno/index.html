@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":2,"pa":100,"ing":[["양파",3,"개","c"],["소고기 사태·양지",250,"g","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["화이트와인",100,"ml","f"],["파르미지아노",25,"g","f"]],"st":["양파를 얇게 채 썬다. 산처럼 많아 보여도 끓이면 크게 줄어든다.","당근과 셀러리는 잘게 다지고, 고기는 주먹 반만 한 크기로 썬다.","두꺼운 냄비에 올리브유를 두르고, 소금을 한 고기를 중불에서 겉만 노릇하게 굽는다.","당근, 셀러리, 양파를 모두 넣고 소금 한 꼬집을 뿌린 뒤 뚜껑을 덮는다. 아주 약불에서 30분 두면 양파에서 물이 나와 자작해진다.","화이트와인을 붓고, 뚜껑을 살짝 열어 둔 채 아주 약불에서 2시간 30분 끓인다. 30분마다 저어 주고, 바닥에 붙으면 물을 조금 더한다.","양파가 녹아 갈색 잼처럼 되고 고기가 부서지면 완성이다. 고기를 포크로 결대로 찢어 소스에 섞는다.","지티나 리가토니를 1분 덜 삶아 소스와 면수 조금을 넣고 1분 버무린다. 파르미지아노를 뿌린다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

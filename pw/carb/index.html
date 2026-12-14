@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["관찰레",40,"g","c"],["달걀",2,"개(노른자)","c"],["페코리노 로마노",25,"g","c"],["흑후추",null,"","c"],["소금",null,"","f"]],"st":["큰 냄비에 물을 끓인다. 면 100g당 물 1L, 소금은 7g 정도로 평소보다 덜 짜게 한다. 관찰레와 페코리노가 짜다.","관찰레는 껍질을 떼고 1cm 두께, 3cm 길이 막대로 썬다.","찬 팬에 관찰레를 기름 없이 넣고 약불에서 8~10분, 기름이 충분히 나오고 겉이 바삭해질 때까지 굽는다. 불을 끄고 팬째 둔다.","볼에 노른자, 곱게 간 페코리노, 굵게 간 후추를 넣고 포크로 저어 되직한 반죽을 만든다.","면을 표기 시간보다 1~2분 덜 삶는다. 건지기 전에 면수를 한 컵 떠 둔다.","면을 관찰레 팬에 옮겨 중불에서 30초 기름과 버무린 뒤, 불을 끄고 1분 식힌다.","달걀 반죽에 면수 2큰술을 먼저 섞어 묽힌 다음 면에 붓고, 집게로 쉬지 않고 빠르게 뒤섞는다.","소스가 크림처럼 면에 붙으면 완성이다. 되직하면 면수를 1큰술씩 더하고, 묽으면 조금 더 저어 잔열로 걸쭉하게 만든다. 후추를 더 갈아 바로 먹는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};

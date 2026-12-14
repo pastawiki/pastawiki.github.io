@@ -72,6 +72,10 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["토마토 홀 캔",120,"g","c"],["생크림",50,"ml","c"],["보드카",2,"큰술","c"],["양파",0.25,"개","f"],["버터",10,"g","f"],["파르미지아노",15,"g","g"],["페페론치노",null,"","f"]],"st":["면 100g당 물 1L, 소금 10g으로 물을 끓인다.","양파를 아주 잘게 다진다.","팬에 버터를 녹이고 양파와 페페론치노를 넣어 약불에서 5분, 투명하고 부드러워질 때까지 볶는다.","토마토를 넣고 중약불에서 10분 끓인다.","팬을 불에서 잠깐 내려 보드카를 붓는다(불 위에서 부으면 불이 붙을 수 있다). 다시 올려 중불에서 2분 끓여 알코올을 날린다.","불을 약하게 줄이고 생크림을 넣는다. 저으며 1~2분, 분홍빛으로 살짝 걸쭉해질 때까지 데운다.","면을 표기 시간보다 1분 덜 삶아 소스 팬으로 옮기고, 면수를 조금씩 넣으며 1분 버무린다.","불을 끄고 파르미지아노를 넣어 섞는다."]};</script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+/* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
+   (문자·크롬 같은 일반 브라우저는 App Links가 처리해서 앱이 있으면 이 페이지까지 오지 않는다) */
+var qs=new URLSearchParams(location.search);
+if(and&&/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(ua)&&!qs.has('web')){var q2=new URLSearchParams(location.search);q2.set('web','1');location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?'+q2.toString())+';end'}
 var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
