@@ -41,8 +41,10 @@ a.s{background:#1E222D;border:1px solid rgba(255,255,255,.22);color:var(--fg)}
   <a class="b s" href="https://play.google.com/store/apps/details?id=com.pastawiki.app">플레이스토어에서 받기</a>
   <p class="ios" id="ios">파스타위키는 지금 안드로이드 앱만 있어요.</p>
 </div>
-<script>(function(){var q=new URLSearchParams(location.search),r=q.get('r');if(r&&/^[a-z]+$/.test(r)){q.delete('r');var s=q.toString();location.replace('/pw/'+r+'/'+(s?'?'+s:''))}})();(function(){var S="https://play.google.com/store/apps/details?id=com.pastawiki.app",o=document.getElementById('open');
-if(/Android/i.test(navigator.userAgent)){o.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end'}
+<script>(function(){var q=new URLSearchParams(location.search),r=q.get('r');if(r&&/^[a-z]+$/.test(r)){q.delete('r');var s=q.toString();location.replace('/pw/'+r+'/'+(s?'?'+s:''))}})();(function(){var S="https://play.google.com/store/apps/details?id=com.pastawiki.app",o=document.getElementById('open'),ua=navigator.userAgent;
+if(/Android/i.test(ua)){var I='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end';o.href=I;
+/* 앱 안 브라우저(카톡·네이버·인스타 등)면 바로 앱을 연다(없으면 플레이스토어). 일반 브라우저에서 이 페이지가 열렸으면 앱이 없는 것이라 플레이스토어로 */
+if(location.pathname!=='/pw/'){if(/KAKAOTALK|NAVER|Line/|Instagram|FBAN|FBAV|DaumApps|; wv)/i.test(ua))location.href=I;else location.replace(S)}}
 else{o.style.display='none';document.getElementById('ios').style.display='block'}})();</script>
 </body>
 </html>

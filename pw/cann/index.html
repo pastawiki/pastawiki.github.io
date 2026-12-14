@@ -10,9 +10,9 @@
 <meta property="og:title" content="카넬로니 · 파스타위키">
 <meta property="og:description" content="리코타, 시금치, 베샤멜, 토마토 소스, 파르미지아노 · 1시간 15분">
 <meta property="og:url" content="https://pastawiki.github.io/pw/cann/">
-<meta property="og:image" content="https://pastawiki.github.io/img/cann.jpg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="600">
+<meta property="og:image" content="https://pastawiki.github.io/og/cann.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{--bg:#0E0F14;--fg:#F0F1F5;--mut:#9AA0AE;--gold:#F2C24B;--blue:#4B78F2}
 *{box-sizing:border-box}
@@ -47,8 +47,10 @@ a.s{background:#1E222D;border:1px solid rgba(255,255,255,.22);color:var(--fg)}
   <a class="b s" href="https://play.google.com/store/apps/details?id=com.pastawiki.app">플레이스토어에서 받기</a>
   <p class="ios" id="ios">파스타위키는 지금 안드로이드 앱만 있어요.</p>
 </div>
-<script>(function(){var S="https://play.google.com/store/apps/details?id=com.pastawiki.app",o=document.getElementById('open');
-if(/Android/i.test(navigator.userAgent)){o.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end'}
+<script>(function(){var S="https://play.google.com/store/apps/details?id=com.pastawiki.app",o=document.getElementById('open'),ua=navigator.userAgent;
+if(/Android/i.test(ua)){var I='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end';o.href=I;
+/* 앱 안 브라우저(카톡·네이버·인스타 등)면 바로 앱을 연다(없으면 플레이스토어). 일반 브라우저에서 이 페이지가 열렸으면 앱이 없는 것이라 플레이스토어로 */
+if(location.pathname!=='/pw/'){if(/KAKAOTALK|NAVER|Line/|Instagram|FBAN|FBAV|DaumApps|; wv)/i.test(ua))location.href=I;else location.replace(S)}}
 else{o.style.display='none';document.getElementById('ios').style.display='block'}})();</script>
 </body>
 </html>
