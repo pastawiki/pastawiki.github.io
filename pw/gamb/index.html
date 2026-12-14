@@ -3,54 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>감베리 에 주키네 · 파스타위키</title>
+<title>감베리 에 주키네 레시피 · 파스타위키</title>
 <meta name="description" content="새우, 애호박, 마늘, 올리브유, 레몬 · 20분">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="파스타위키">
-<meta property="og:title" content="감베리 에 주키네 · 파스타위키">
+<meta property="og:title" content="감베리 에 주키네 레시피 · 파스타위키">
 <meta property="og:description" content="새우, 애호박, 마늘, 올리브유, 레몬 · 20분">
 <meta property="og:url" content="https://pastawiki.github.io/pw/gamb/">
-<meta property="og:image" content="https://pastawiki.github.io/og/gamb.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<style>:root{--bg:#0E0F14;--fg:#F0F1F5;--mut:#9AA0AE;--gold:#F2C24B;--blue:#4B78F2}
+<meta name="theme-color" content="#0E0F14">
+<style>:root{--bg:#0E0F14;--chip:#1A1D26;--fg:#F0F1F5;--mut:#9AA0AE;--gold:#F2C24B;--blue:#4B78F2}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-.card{position:relative;width:100%;max-width:340px;padding:22px 20px 20px;border-radius:20px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#262B3D 0%,#14161F 60%,#0B0C11 100%);box-shadow:0 0 0 1px rgba(242,194,75,.45),0 14px 40px rgba(0,0,0,.5)}
-.card:before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(242,194,75,.7);border-radius:14px;pointer-events:none}
-.brand{font:600 12px/1 Georgia,serif;letter-spacing:.32em;color:var(--gold);margin:4px 0 14px}
-.ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:999px 999px 12px 12px/40% 40% 12px 12px;border:1.5px solid rgba(242,194,75,.7);background:#262A33;margin:0 0 14px}
-h1{margin:0;font-size:23px;line-height:1.3}
-.it{margin:3px 0 0;font:italic 14px/1.4 Georgia,serif;color:#E2C57A}
-.orn{display:flex;align-items:center;gap:10px;margin:14px 10px 10px;color:var(--gold);font-size:9px}
-.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(242,194,75,.6))}
-.orn:after{background:linear-gradient(270deg,transparent,rgba(242,194,75,.6))}
-.ing{margin:0;color:var(--mut);font-size:14px;word-break:keep-all}
-.tm{margin:6px 0 16px;color:#8FB0FF;font-size:13.5px}
-.m{margin:0 0 16px;color:var(--mut);font-size:14px}
-a.b{display:block;margin:8px 0 0;padding:14px 0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
-a.s{background:#1E222D;border:1px solid rgba(255,255,255,.22);color:var(--fg)}
-.ios{display:none;margin:14px 0 0;font-size:13px;color:var(--mut)}</style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 20px 40px}
+.brand{display:block;text-align:center;font:600 12px/1 Georgia,serif;letter-spacing:.32em;color:var(--gold);margin:6px 0 16px;text-decoration:none}
+.ph{display:block;width:100%;aspect-ratio:1;max-height:56vh;object-fit:cover;border-radius:16px;background:#262A33}
+h1{margin:18px 0 0;font-size:26px;line-height:1.3}
+.it{margin:2px 0 0;font:italic 15px/1.4 Georgia,serif;color:var(--mut)}
+.meta{display:flex;gap:14px;margin:12px 0 0;color:var(--mut);font-size:14.5px}
+h2{margin:26px 0 8px;font-size:18px}
+ul.ig{list-style:none;margin:0;padding:0}
+ul.ig li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15.5px}
+ul.ig li em{font-style:normal;color:var(--mut);white-space:nowrap}
+ul.ig li small{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;border:1px solid rgba(255,255,255,.18);color:var(--mut);font-size:12px;line-height:20px;vertical-align:1px}
+ul.ig li.pa{color:#8FB0FF}
+.pan{margin:8px 0 0;font-size:13px;color:var(--mut)}
+ol.st{counter-reset:s;list-style:none;margin:0;padding:0}
+ol.st li{counter-increment:s;position:relative;padding:0 0 14px 36px;font-size:15.5px;line-height:1.65}
+ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:12px;background:var(--chip);font-size:13px;font-weight:700;text-align:center;line-height:24px}
+.tip{margin:6px 0 0;padding:14px 16px;border-radius:14px;background:var(--chip);font-size:14.5px;line-height:1.6;color:#E2C57A}
+.cta{display:block;margin:28px 0 0;padding:16px;border-radius:14px;background:var(--chip);text-align:center;color:var(--fg);text-decoration:none}
+.cta b{display:block;font-size:16px}
+.cta span{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
+.pop{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,6,9,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.pop.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:560px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#161922;border-top:1px solid rgba(242,194,75,.4);transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.pop.on .sheet{transform:none}
+.sheet .bd{font:600 11px/1 Georgia,serif;letter-spacing:.3em;color:var(--gold)}
+.sheet h3{margin:10px 0 6px;font-size:19px}
+.sheet p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.sheet a,.sheet button{display:block;width:100%;margin:14px 0 0;padding:14px 0;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none}
+.sheet button{margin-top:8px;background:transparent;color:var(--mut);font-weight:400}</style>
 </head>
 <body>
-<div class="card">
-  <p class="brand">PASTA WIKI</p>
+<main>
+  <a class="brand" data-app href="https://play.google.com/store/apps/details?id=com.pastawiki.app">PASTA WIKI</a>
   <img class="ph" src="/img/gamb.jpg" alt="감베리 에 주키네">
   <h1>감베리 에 주키네</h1>
   <p class="it">Gamberi e zucchine</p>
-  <div class="orn">✦</div>
-  <p class="ing">새우, 애호박, 마늘, 올리브유, 레몬</p>
-  <p class="tm">⏱ 20분</p>
-  <p class="m">만드는 법은 파스타위키 앱에서 볼 수 있어요.</p>
-  <a class="b" id="open" href="https://play.google.com/store/apps/details?id=com.pastawiki.app">앱에서 레시피 보기</a>
-  <a class="b s" href="https://play.google.com/store/apps/details?id=com.pastawiki.app">플레이스토어에서 받기</a>
-  <p class="ios" id="ios">파스타위키는 지금 안드로이드 앱만 있어요.</p>
+  <div class="meta"><span>⏱ 20분</span><span id="sv">1인분</span></div>
+  <h2>재료</h2>
+  <ul class="ig" id="ig"></ul>
+  <p class="pan">이 요리에 어울리는 면은 파스타위키 앱에서 볼 수 있어요.</p>
+  <h2 id="sth">만드는 법</h2>
+  <ol class="st" id="st"></ol>
+  <p class="tip">💡 새우 껍질과 머리를 먼저 기름에 볶아 건지면 향이 훨씬 진해져요.</p>
+  <a class="cta" data-app href="https://play.google.com/store/apps/details?id=com.pastawiki.app"><b>파스타위키 앱에서 더 보기</b><span>어울리는 면 · 인분 조절 · 재료로 찾기 · 요리 기록</span></a>
+</main>
+<div class="pop" id="pop">
+  <div class="sheet">
+    <div class="bd">PASTA WIKI</div>
+    <h3>파스타위키 앱에서 더 보기</h3>
+    <p>감베리 에 주키네에 어울리는 면, 인분에 맞춘 양, 집에 있는 재료로 만들 수 있는 파스타까지 앱에서 볼 수 있어요.</p>
+    <a data-app href="https://play.google.com/store/apps/details?id=com.pastawiki.app">앱에서 보기</a>
+    <button type="button" data-close>괜찮아요, 계속 볼게요</button>
+  </div>
 </div>
-<script>(function(){var S="https://play.google.com/store/apps/details?id=com.pastawiki.app",o=document.getElementById('open'),ua=navigator.userAgent;
-if(/Android/i.test(ua)){var I='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end';o.href=I;
-/* 앱 안 브라우저(카톡·네이버·인스타 등)면 바로 앱을 연다(없으면 플레이스토어). 일반 브라우저에서 이 페이지가 열렸으면 앱이 없는 것이라 플레이스토어로 */
-if(location.pathname!=='/pw/'){if(/KAKAOTALK|NAVER|Line/|Instagram|FBAN|FBAV|DaumApps|; wv)/i.test(ua))location.href=I;else location.replace(S)}}
-else{o.style.display='none';document.getElementById('ios').style.display='block'}})();</script>
+<script>window.PW_R={"sv":1,"pa":100,"ing":[["새우",8,"마리","c"],["애호박",0.5,"개","c"],["마늘",1,"쪽","c"],["레몬",0.5,"개","f"],["올리브유",3,"큰술","c"],["이탈리안 파슬리",null,"","g"]],"st":["새우는 껍질과 머리를 떼고 등 쪽 내장을 뺀다. 껍질과 머리는 버리지 않는다.","애호박은 1cm 크기로 깍둑 썰고, 마늘은 저민다. 레몬은 껍질을 갈아 둔다.","면 100g당 물 1L, 소금 10g으로 물을 끓이고 면을 넣는다.","팬에 올리브유와 새우 껍질·머리를 넣고 중불에서 3분, 눌러 가며 볶아 붉은 기름을 낸 뒤 건져 버린다.","그 기름에 마늘을 넣고 약불에서 1분, 애호박을 넣고 중불에서 4~5분 노릇하게 볶는다. 소금 한 꼬집을 한다.","새우를 넣고 1~2분, 양면이 붉게 변하면 된다. 더 익히면 질겨진다.","면을 1분 덜 삶아 옮기고 면수 3~4큰술을 넣어 1분 버무린다.","불을 끄고 레몬 제스트, 레몬 즙 조금, 파슬리를 넣어 섞는다."]};</script>
+<script>(function(){
+var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
+var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8))n=R.sv;
+var k=n/R.sv,g=Math.round(R.pa*n);
+var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
+var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
+var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
+var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+document.getElementById('sv').textContent=n+'인분';
+document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');
+document.getElementById('st').innerHTML=R.st.map(function(s){return '<li>'+e(sc(s))+'</li>'}).join('');
+/* 앱 열기: 안드로이드면 intent:(앱이 있으면 이 레시피, 없으면 플레이스토어), 아니면 플레이스토어 */
+var app=and?'intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.pastawiki.app;S.browser_fallback_url='+encodeURIComponent(S)+';end':S;
+[].forEach.call(document.querySelectorAll('[data-app]'),function(a){a.href=app});
+/* '만드는 법'이 보이면 팝업 한 번 */
+var pop=document.getElementById('pop'),shown=false;
+var show=function(){if(shown)return;shown=true;setTimeout(function(){pop.classList.add('on')},500)};
+var close=function(){pop.classList.remove('on')};
+pop.addEventListener('click',function(ev){if(ev.target===pop||ev.target.closest('[data-close]'))close()});
+var h=document.getElementById('sth');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();show()}},{rootMargin:'0px 0px -35% 0px'});io.observe(h)}
+else window.addEventListener('scroll',function f(){if(h.getBoundingClientRect().top<innerHeight*.65){window.removeEventListener('scroll',f);show()}});
+})();</script>
 </body>
 </html>
