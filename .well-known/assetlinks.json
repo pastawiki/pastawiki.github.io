@@ -7,6 +7,7 @@
       "namespace": "android_app",
       "package_name": "com.pastawiki.app",
       "sha256_cert_fingerprints": [
+        "0F:FC:B0:4D:01:7B:43:6C:8E:7C:6D:62:F5:EE:51:10:65:45:D9:A9:B1:01:11:99:97:9E:19:5C:FB:91:98:CF",
         "CB:C4:82:18:07:24:01:CF:41:EA:8F:7D:A7:7E:C1:53:7D:51:87:1F:7F:FC:3F:4D:6C:16:57:BD:4A:FC:76:51"
       ]
     }
