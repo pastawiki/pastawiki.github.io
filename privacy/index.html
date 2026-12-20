@@ -80,6 +80,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><td>2-5. 신고</td><td>글 번호, 익명 번호, 신고 이유, 시각</td><td>문제 글 처리. 관리자만 봅니다.</td><td>관리자가 확인하고 처리한 뒤 직접 지웁니다(자동 삭제 아님).</td></tr>
 <tr><td>2-6. 이달의 파스타 결과·선물</td><td>결과: 상위 3개 글의 이름, 작은 사진, 요리, ♥ 수. 선물: 받는 사람의 익명 번호, 달, 글 번호, 메시지, 기프티콘 링크 또는 이미지</td><td>결과 발표(앱 "지난 결과"), 1등에게 앱 안에서 선물 전달. 전화번호·주소는 받지 않습니다.</td><td>서비스 종료 또는 삭제 요청까지. 결과에 들어간 이름과 작은 사진은 글을 지워도 결과 기록에 남으므로, 빼고 싶으면 메일로 알려 주세요.</td></tr>
 <tr><td>2-7. 알림<br>(모두의 파스타에 처음 글을 올릴 때 알림 허용을 물음)</td><td>Firebase Cloud Messaging 기기 토큰, Firebase 설치 ID, 앱 언어, 마지막으로 앱을 연 시각, 익명 번호. 알림을 보내는 운영자 스크립트(Google Apps Script)는 사용자별 알림 상태(익명 번호별로 글마다 마지막으로 센 ♥ 수, 보낸 알림 수)를 스크립트 저장소(Script Properties)에 보관합니다.</td><td>"내 게시글이 하트를 받았습니다" 알림 보내기</td><td>토큰: 알림 전송이 실패하면(앱 삭제 등으로 토큰이 쓸 수 없을 때) 삭제, 또는 요청 시 삭제. 알림 상태: 요청 시 또는 서비스 종료 시 삭제</td></tr>
+<tr><td>2-8. 앱 안 문의<br>("문의하기", 브랜드 카드 맨 뒤 "브랜드 추가")</td><td>종류(문의/브랜드 추가), 브랜드 이름, 적은 내용(1000자 이내), 보낸 시각, 익명 번호</td><td>문의 확인, 도감에 넣을 브랜드 검토. 관리자만 봅니다. 익명이라 답장은 하지 않습니다.</td><td>관리자가 확인한 뒤 직접 지웁니다.</td></tr>
 </table></div>
 <p>모두의 파스타에 올린 글은 관리자가 확인한 뒤 앱을 쓰는 모든 사람에게 공개됩니다. 검토 중이거나 올라가지 못한 글은 본인과 관리자만 볼 수 있습니다. 공개된 글은 다른 사용자가 화면을 캡처하는 등으로 복제할 수 있으니, 얼굴·이름·연락처 같은 개인 정보는 올리지 마세요.</p>
 
@@ -92,7 +93,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <li><b>업데이트 확인</b>: 앱이 켜질 때 <code>https://pastawiki.github.io/app.json</code>을 읽어 새 버전이 있는지 확인합니다. 앱이 따로 정보를 보내지는 않지만, 이 주소를 호스팅하는 GitHub가 일반적인 접속 기록(IP 주소 등)을 남길 수 있습니다.</li>
 <li><b>쿠팡 링크</b>(한국어 화면에만 있음): "쿠팡에서 보기"를 누르면 휴대폰 기본 브라우저로 쿠팡 페이지가 열립니다. 앱은 쿠팡에 개인정보를 보내지 않습니다. 쿠팡 페이지에서는 쿠팡의 개인정보 처리방침이 적용됩니다. 이 앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
 <li><b>레시피 공유와 링크</b>: 공유 버튼은 사용자가 고른 앱(메신저 등)으로 레시피 글과 링크를 보냅니다. 앱은 보낸 내용을 저장하지 않습니다. 링크(<code>https://pastawiki.github.io/pw/...</code>)는 GitHub Pages의 웹 페이지이며, 앱이 설치돼 있으면 앱에서 열립니다.</li>
-<li><b>문의 메일</b>: 앱의 "문의하기"는 운영자 메일 주소를 복사해 줄 뿐 아무것도 보내지 않습니다. 사용자가 메일을 보내면 그 메일 주소와 내용은 답장과 요청 처리에만 씁니다.</li>
+<li><b>문의 메일</b>: "문의하기" 창 아래 "답장이 필요하면 메일 주소 복사"는 운영자 메일 주소를 복사해 줄 뿐 아무것도 보내지 않습니다. 사용자가 메일을 보내면 그 메일 주소와 내용은 답장과 요청 처리에만 씁니다. 앱 안에서 보내는 문의는 2-8을 보세요.</li>
 </ul>
 
 <h2>5. 제3자 제공</h2>
@@ -104,7 +105,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><th>받는 곳</th><th>하는 일</th><th>항목</th><th>위치</th></tr>
 <tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>익명 계정, 요리 기록·모두의 파스타 데이터 저장</td><td>2-1 ~ 2-6의 항목</td><td>Firestore 데이터는 서울 리전. 인증 처리는 Google의 해외 서버(미국 등)에서 이뤄질 수 있음</td></tr>
 <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>알림 전달</td><td>2-7의 항목</td><td>Google 서버(미국 등)</td></tr>
-<tr><td>Google LLC (Google Apps Script)</td><td>10분마다 새 ♥를 세어 알림을 보내는 운영자 스크립트 실행, 사용자별 알림 상태 보관</td><td>2-3, 2-4, 2-7의 항목</td><td>Google 서버(미국 등)</td></tr>
+<tr><td>Google LLC (Google Apps Script)</td><td>10분마다 새 ♥를 세어 알림을 보내는 운영자 스크립트 실행, 사용자별 알림 상태 보관</td><td>2-3, 2-4, 2-7, 2-8의 항목</td><td>Google 서버(미국 등)</td></tr>
 <tr><td>Google LLC (AdMob)</td><td>광고 표시</td><td>3의 항목</td><td>Google 서버(미국 등)</td></tr>
 </table></div>
 <p>전송 시기와 방법: 해당 기능을 쓸 때 인터넷(HTTPS 암호화)으로 보냅니다. 보관 기간은 2와 3에 적은 것과 같습니다. 국외 이전을 원하지 않으면 요리 기록 보내기를 끄고, 모두의 파스타에 글·♥·신고를 하지 않고, 알림을 허용하지 않으면 됩니다. 광고 관련 전송은 광고 ID 삭제로 줄일 수 있지만 광고가 있는 앱의 특성상 완전히 막을 수는 없습니다.</p>
@@ -198,6 +199,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><td>2-5. Reports</td><td>Post ID, anonymous ID, reason, time</td><td>Handle problem posts. Only moderators see them.</td><td>A moderator deletes them manually after review (not automatic).</td></tr>
 <tr><td>2-6. Monthly results and gifts</td><td>Results: name, small photo, dish and ♥ count of the top 3 posts. Gift: winner's anonymous ID, month, post ID, message, gift card link or image</td><td>Announce results ("Past results"); deliver the prize inside the app. We do not collect phone numbers or addresses.</td><td>Until the service ends or you ask us to delete it. Your name and small photo stay in the results even if you delete the post; email us to remove them.</td></tr>
 <tr><td>2-7. Notifications<br>(asked when you first post)</td><td>Firebase Cloud Messaging device token, Firebase installation ID, app language, last time you opened the app, anonymous ID. Our notification script (Google Apps Script) keeps per-user notification state (for each anonymous ID, the last ♥ count per post and the number notified) in its script storage (Script Properties).</td><td>Notify you when your post gets ♥</td><td>Token: deleted when a send fails (the token no longer works, e.g. after uninstall) or on request. Notification state: deleted on request or when the service ends</td></tr>
+<tr><td>2-8. In-app messages<br>("Contact", and "Add a brand" at the end of the brand cards)</td><td>Type (message/brand request), brand name, your text (up to 1000 characters), time sent, anonymous ID</td><td>Read your message, consider brands for the guide. Only moderators see them. They are anonymous, so we cannot reply.</td><td>A moderator deletes them manually after reading.</td></tr>
 </table></div>
 <p>Community posts become visible to everyone using the app after a moderator approves them. Posts under review or rejected are visible only to you and moderators. Others can copy public posts (for example by screenshot), so please do not post faces, names or contact details.</p>
 
@@ -210,7 +212,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <li><b>Update check</b>: When the app starts, it reads <code>https://pastawiki.github.io/app.json</code> to see if a new version exists. The app sends no extra information, but GitHub, which hosts this address, may keep ordinary access logs (such as IP address).</li>
 <li><b>Coupang links</b> (Korean screens only): Shopping buttons open Coupang in your phone's browser. The app sends no personal information to Coupang; Coupang's own privacy policy applies there. As a Coupang Partners affiliate, we may receive a commission. These buttons are hidden in English.</li>
 <li><b>Recipe sharing and links</b>: The share button sends recipe text and a link through the app you choose. We do not store what you share. Links (<code>https://pastawiki.github.io/pw/...</code>) are GitHub Pages web pages and open in the app if it is installed.</li>
-<li><b>Contact email</b>: "Contact" only copies our email address; it sends nothing. If you email us, we use your address and message only to reply and handle your request.</li>
+<li><b>Contact email</b>: "Need a reply? Copy our email" in the Contact window only copies our email address; it sends nothing. If you email us, we use your address and message only to reply and handle your request. For messages sent inside the app, see 2-8.</li>
 </ul>
 
 <h2>5. Sharing with third parties</h2>
@@ -222,7 +224,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><th>Provider</th><th>Role</th><th>Data</th><th>Location</th></tr>
 <tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>Anonymous accounts; storing cooking logs and Community data</td><td>Items 2-1 to 2-6</td><td>Firestore data in Seoul. Authentication may be processed on Google servers abroad (e.g. USA)</td></tr>
 <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>Delivering notifications</td><td>Item 2-7</td><td>Google servers (e.g. USA)</td></tr>
-<tr><td>Google LLC (Google Apps Script)</td><td>Runs our script that counts new ♥ every 10 minutes, sends notifications and keeps per-user notification state</td><td>Items 2-3, 2-4, 2-7</td><td>Google servers (e.g. USA)</td></tr>
+<tr><td>Google LLC (Google Apps Script)</td><td>Runs our script that counts new ♥ every 10 minutes, sends notifications and keeps per-user notification state</td><td>Items 2-3, 2-4, 2-7, 2-8</td><td>Google servers (e.g. USA)</td></tr>
 <tr><td>Google LLC (AdMob)</td><td>Showing ads</td><td>Section 3</td><td>Google servers (e.g. USA)</td></tr>
 </table></div>
 <p>Data is sent over the internet (HTTPS) when you use each feature and kept as described in sections 2 and 3. To avoid transfers, keep sending off, do not post, ♥ or report in the Community, and do not allow notifications. Ad-related transfers can be reduced by deleting your advertising ID but cannot be fully avoided in an ad-supported app.</p>
