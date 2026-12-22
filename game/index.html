@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#120c08">
-<title>파스타 시뮬레이터</title>
+<title>Pasta Simulator</title>
 <style>
 html,body{margin:0;height:100%;background:#120c08;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -44,45 +44,45 @@ const C = {
 };
 const ITEMS = {
   // 면 speed: 알덴테 시작까지 14 / speed 초. 생면은 금방 익고 금방 퍼진다, 굵은 면은 오래(2026-12-22)
-  spaghetti:   { n: '스파게티',  pasta: true, price: 3000, pack: 5, speed: 1.75 },
-  linguine:    { n: '링귀네',    pasta: true, price: 3500, pack: 5, speed: 1.6 },
-  bucatini:    { n: '부카티니',  pasta: true, price: 4000, pack: 5, speed: 1.35 },
-  penne:       { n: '펜네',      pasta: true, price: 3000, pack: 5, speed: 1.3 },
-  rigatoni:    { n: '리가토니',  pasta: true, price: 3500, pack: 5, speed: 1.15 },
-  fusilli:     { n: '푸실리',    pasta: true, price: 3000, pack: 5, speed: 1.5 },
-  farfalle:    { n: '파르팔레',  pasta: true, price: 3500, pack: 5, speed: 1.4 },
-  tagliatelle: { n: '탈리아텔레', pasta: true, price: 4500, pack: 5, speed: 3.1 },
-  pappardelle: { n: '파파르델레', pasta: true, price: 5000, pack: 5, speed: 2.5 },
-  garlic:   { n: '마늘',     price: 1500, pack: 6 },
-  oil:      { n: '올리브유', price: 4000, pack: 10 },
-  chili:    { n: '고추',     price: 1500, pack: 8 },
-  tomato:   { n: '토마토',   price: 4000, pack: 4, fresh: true },
-  basil:    { n: '바질',     price: 2500, pack: 5, fresh: true },
-  guanciale:{ n: '관찰레',   price: 6000, pack: 4 },
-  egg:      { n: '계란',     price: 3000, pack: 6, fresh: true },
-  pecorino: { n: '페코리노', price: 5000, pack: 5 },
-  pepper:   { n: '후추',     price: 1000, pack: 10 },
-  clam:     { n: '바지락',   price: 8000, pack: 4, fresh: true },
-  wine:     { n: '와인',     price: 5000, pack: 6 },
-  beef:     { n: '소고기',   price: 7000, pack: 4, fresh: true },
-  onion:    { n: '양파',     price: 1500, pack: 6 },
-  cream:    { n: '생크림',   price: 4000, pack: 5, fresh: true },
-  mushroom: { n: '버섯',     price: 3500, pack: 5, fresh: true },
-  pinenut:  { n: '잣',       price: 6000, pack: 6 },
-  butter:   { n: '버터',     price: 4000, pack: 6 },
-  parmigiano: { n: '파르미지아노', price: 5000, pack: 5 },
-  sausage:  { n: '소시지',   price: 6000, pack: 4, fresh: true },
-  anchovy:  { n: '앤초비',   price: 4000, pack: 6 },
-  olive:    { n: '올리브',   price: 3000, pack: 6 },
-  caper:    { n: '케이퍼',   price: 3000, pack: 8 },
-  tuna:     { n: '참치',     price: 4000, pack: 4 },
-  shrimp:   { n: '새우',     price: 8000, pack: 4, fresh: true },
-  zucchini: { n: '애호박',   price: 2500, pack: 4, fresh: true },
-  eggplant: { n: '가지',     price: 2500, pack: 4, fresh: true },
-  ricotta:  { n: '리코타 살라타', price: 5000, pack: 5 },
-  lemon:    { n: '레몬',     price: 2500, pack: 5 },
-  sage:     { n: '세이지',   price: 2500, pack: 6, fresh: true },
-  vodka:    { n: '보드카',   price: 5000, pack: 8 }
+  spaghetti:   { n: 'Spaghetti',  pasta: true, price: 3000, pack: 5, speed: 1.75 },
+  linguine:    { n: 'Linguine',    pasta: true, price: 3500, pack: 5, speed: 1.6 },
+  bucatini:    { n: 'Bucatini',  pasta: true, price: 4000, pack: 5, speed: 1.35 },
+  penne:       { n: 'Penne',      pasta: true, price: 3000, pack: 5, speed: 1.3 },
+  rigatoni:    { n: 'Rigatoni',  pasta: true, price: 3500, pack: 5, speed: 1.15 },
+  fusilli:     { n: 'Fusilli',    pasta: true, price: 3000, pack: 5, speed: 1.5 },
+  farfalle:    { n: 'Farfalle',  pasta: true, price: 3500, pack: 5, speed: 1.4 },
+  tagliatelle: { n: 'Tagliatelle', pasta: true, price: 4500, pack: 5, speed: 3.1 },
+  pappardelle: { n: 'Pappardelle', pasta: true, price: 5000, pack: 5, speed: 2.5 },
+  garlic:   { n: 'Garlic',     price: 1500, pack: 6 },
+  oil:      { n: 'Olive oil', price: 4000, pack: 10 },
+  chili:    { n: 'Chili',     price: 1500, pack: 8 },
+  tomato:   { n: 'Tomato',   price: 4000, pack: 4, fresh: true },
+  basil:    { n: 'Basil',     price: 2500, pack: 5, fresh: true },
+  guanciale:{ n: 'Guanciale',   price: 6000, pack: 4 },
+  egg:      { n: 'Egg',     price: 3000, pack: 6, fresh: true },
+  pecorino: { n: 'Pecorino', price: 5000, pack: 5 },
+  pepper:   { n: 'Pepper',     price: 1000, pack: 10 },
+  clam:     { n: 'Clams',   price: 8000, pack: 4, fresh: true },
+  wine:     { n: 'Wine',     price: 5000, pack: 6 },
+  beef:     { n: 'Beef',   price: 7000, pack: 4, fresh: true },
+  onion:    { n: 'Onion',     price: 1500, pack: 6 },
+  cream:    { n: 'Cream',   price: 4000, pack: 5, fresh: true },
+  mushroom: { n: 'Mushroom',     price: 3500, pack: 5, fresh: true },
+  pinenut:  { n: 'Pine nuts',       price: 6000, pack: 6 },
+  butter:   { n: 'Butter',     price: 4000, pack: 6 },
+  parmigiano: { n: 'Parmigiano', price: 5000, pack: 5 },
+  sausage:  { n: 'Sausage',   price: 6000, pack: 4, fresh: true },
+  anchovy:  { n: 'Anchovy',   price: 4000, pack: 6 },
+  olive:    { n: 'Olives',   price: 3000, pack: 6 },
+  caper:    { n: 'Capers',   price: 3000, pack: 8 },
+  tuna:     { n: 'Tuna',     price: 4000, pack: 4 },
+  shrimp:   { n: 'Shrimp',     price: 8000, pack: 4, fresh: true },
+  zucchini: { n: 'Zucchini',   price: 2500, pack: 4, fresh: true },
+  eggplant: { n: 'Eggplant',     price: 2500, pack: 4, fresh: true },
+  ricotta:  { n: 'Ricotta salata', price: 5000, pack: 5 },
+  lemon:    { n: 'Lemon',     price: 2500, pack: 5 },
+  sage:     { n: 'Sage',   price: 2500, pack: 6, fresh: true },
+  vodka:    { n: 'Vodka',   price: 5000, pack: 8 }
 };
 const SENS = ['egg', 'pecorino', 'parmigiano', 'basil'];   // 뜨거우면 망가지는 재료
 // 레시피 순서: 재료 이름 = 팬에 넣기, cookN = 불 위에서 볶기(흔들며), pasta = 냄비째 면 붓기, tossN = 흔들어 섞기, off = 불 끄기
@@ -91,108 +91,108 @@ function steps(s) {
 }
 // 재료와 순서는 앱 레시피(www/recipes.js)에 맞춘다. 버섯 크림만 앱에 없는 메뉴(2026-12-22)
 const REC = {
-  aglio:    { n: '알리오 올리오',   price: 5000,  pastas: ['spaghetti', 'linguine'], st: steps('oil garlic cook12 chili water pasta toss3'), col: '#E8C766' },
-  pomo:     { n: '포모도로',       price: 6000, pastas: ['spaghetti', 'penne', 'fusilli'], st: steps('oil garlic cook8 tomato cook22 pasta toss3 off basil'), col: '#D9483B' },
-  arrab:    { n: '아라비아타',     price: 6000, pastas: ['penne', 'rigatoni'], st: steps('oil garlic chili cook10 tomato cook20 pasta toss3'), col: '#C2361F' },
-  cacio:    { n: '카초 에 페페',   price: 6500, pastas: ['spaghetti', 'bucatini'], st: steps('pepper cook10 water pasta toss2 off pecorino toss3'), col: '#EDE6C8' },
-  carbo:    { n: '까르보나라',     price: 8000, pastas: ['spaghetti', 'rigatoni'], st: steps('guanciale cook22 pasta toss2 off egg pecorino toss3 pepper'), col: '#F3E3B3' },
-  amatri:   { n: '아마트리치아나', price: 8000, pastas: ['bucatini', 'spaghetti', 'rigatoni'], st: steps('guanciale cook18 tomato cook22 pasta toss3 off pecorino'), col: '#B8452E' },
-  ragu:     { n: '라구',           price: 10000, pastas: ['tagliatelle', 'pappardelle'], st: steps('ragu cook14 pasta toss3'), prep: { beef: 2, tomato: 2, onion: 2, wine: 1 }, yield: 6, col: '#7E3A22' },
-  vongole:  { n: '봉골레',         price: 9000, pastas: ['linguine', 'spaghetti'], st: steps('oil garlic cook8 clam wine cook18 pasta toss3'), col: '#E9D9A6' },
-  funghi:   { n: '버섯 크림',      price: 8500, pastas: ['farfalle', 'penne', 'fusilli'], st: steps('onion mushroom cook22 cream cook10 pasta toss3'), col: '#CDB490' },
-  genovese: { n: '바질 페스토',    price: 8500, pastas: ['linguine', 'fusilli'], st: steps('off garlic pinenut basil pecorino oil pasta toss4'), col: '#5E9C3A' },
-  gricia:   { n: '그리차', price: 9000, pastas: ['rigatoni', 'spaghetti', 'bucatini'], st: steps('guanciale cook22 water pepper pasta toss2 off pecorino toss3'), col: '#EDE2C6' },
-  putt:     { n: '푸타네스카', price: 10500, pastas: ['spaghetti', 'bucatini'], st: steps('oil garlic anchovy cook8 tomato cook14 olive caper cook8 pasta toss3'), col: '#A7321E' },
-  vodka:    { n: '파스타 알라 보드카', price: 11500, pastas: ['penne', 'rigatoni'], st: steps('butter onion cook10 tomato cook14 vodka cook6 cream pasta toss3 off parmigiano'), col: '#E07A55' },
-  burro:    { n: '부로 에 살비아', price: 8500, pastas: ['tagliatelle', 'pappardelle'], st: steps('butter cook6 sage cook10 off water pasta toss3 parmigiano'), col: '#E9CF86' },
-  alfredo:  { n: '알프레도', price: 9000, pastas: ['tagliatelle', 'pappardelle'], st: steps('off butter water pasta toss3 parmigiano toss3'), col: '#F3E6BE' },
-  limone:   { n: '파스타 알 리모네', price: 9000, pastas: ['linguine', 'spaghetti'], st: steps('butter water lemon cook8 pasta toss2 off parmigiano toss3'), col: '#F3E3A0' },
-  norma:    { n: '노르마', price: 11500, pastas: ['rigatoni', 'penne'], st: steps('oil eggplant cook16 garlic tomato cook16 pasta toss3 off basil ricotta'), col: '#B3341F' },
-  tonno:    { n: '파스타 알 톤노', price: 10000, pastas: ['spaghetti', 'penne'], st: steps('oil garlic cook8 tomato cook14 tuna caper cook5 pasta toss3'), col: '#C2472E' },
-  gamberi:  { n: '감베리 에 주키네', price: 13000, pastas: ['linguine', 'spaghetti'], st: steps('oil garlic cook6 zucchini cook12 shrimp cook8 water pasta toss3 off lemon'), col: '#E9C79A' },
-  salsiccia:{ n: '파스타 알라 살시차', price: 12000, pastas: ['rigatoni', 'penne', 'fusilli'], st: steps('oil onion cook8 sausage cook14 wine cook6 water pasta toss3 off parmigiano'), col: '#D9B27A' }
+  aglio:    { n: 'Aglio e olio',   price: 5000,  pastas: ['spaghetti', 'linguine'], st: steps('oil garlic cook12 chili water pasta toss3'), col: '#E8C766' },
+  pomo:     { n: 'Pomodoro',       price: 6000, pastas: ['spaghetti', 'penne', 'fusilli'], st: steps('oil garlic cook8 tomato cook22 pasta toss3 off basil'), col: '#D9483B' },
+  arrab:    { n: 'Arrabbiata',     price: 6000, pastas: ['penne', 'rigatoni'], st: steps('oil garlic chili cook10 tomato cook20 pasta toss3'), col: '#C2361F' },
+  cacio:    { n: 'Cacio e pepe',   price: 6500, pastas: ['spaghetti', 'bucatini'], st: steps('pepper cook10 water pasta toss2 off pecorino toss3'), col: '#EDE6C8' },
+  carbo:    { n: 'Carbonara',     price: 8000, pastas: ['spaghetti', 'rigatoni'], st: steps('guanciale cook22 pasta toss2 off egg pecorino toss3 pepper'), col: '#F3E3B3' },
+  amatri:   { n: 'Amatriciana', price: 8000, pastas: ['bucatini', 'spaghetti', 'rigatoni'], st: steps('guanciale cook18 tomato cook22 pasta toss3 off pecorino'), col: '#B8452E' },
+  ragu:     { n: 'Ragù',           price: 10000, pastas: ['tagliatelle', 'pappardelle'], st: steps('ragu cook14 pasta toss3'), prep: { beef: 2, tomato: 2, onion: 2, wine: 1 }, yield: 6, col: '#7E3A22' },
+  vongole:  { n: 'Vongole',         price: 9000, pastas: ['linguine', 'spaghetti'], st: steps('oil garlic cook8 clam wine cook18 pasta toss3'), col: '#E9D9A6' },
+  funghi:   { n: 'Mushroom cream',      price: 8500, pastas: ['farfalle', 'penne', 'fusilli'], st: steps('onion mushroom cook22 cream cook10 pasta toss3'), col: '#CDB490' },
+  genovese: { n: 'Pesto',    price: 8500, pastas: ['linguine', 'fusilli'], st: steps('off garlic pinenut basil pecorino oil pasta toss4'), col: '#5E9C3A' },
+  gricia:   { n: 'Gricia', price: 9000, pastas: ['rigatoni', 'spaghetti', 'bucatini'], st: steps('guanciale cook22 water pepper pasta toss2 off pecorino toss3'), col: '#EDE2C6' },
+  putt:     { n: 'Puttanesca', price: 10500, pastas: ['spaghetti', 'bucatini'], st: steps('oil garlic anchovy cook8 tomato cook14 olive caper cook8 pasta toss3'), col: '#A7321E' },
+  vodka:    { n: 'Pasta alla vodka', price: 11500, pastas: ['penne', 'rigatoni'], st: steps('butter onion cook10 tomato cook14 vodka cook6 cream pasta toss3 off parmigiano'), col: '#E07A55' },
+  burro:    { n: 'Burro e salvia', price: 8500, pastas: ['tagliatelle', 'pappardelle'], st: steps('butter cook6 sage cook10 off water pasta toss3 parmigiano'), col: '#E9CF86' },
+  alfredo:  { n: 'Alfredo', price: 9000, pastas: ['tagliatelle', 'pappardelle'], st: steps('off butter water pasta toss3 parmigiano toss3'), col: '#F3E6BE' },
+  limone:   { n: 'Pasta al limone', price: 9000, pastas: ['linguine', 'spaghetti'], st: steps('butter water lemon cook8 pasta toss2 off parmigiano toss3'), col: '#F3E3A0' },
+  norma:    { n: 'Pasta alla Norma', price: 11500, pastas: ['rigatoni', 'penne'], st: steps('oil eggplant cook16 garlic tomato cook16 pasta toss3 off basil ricotta'), col: '#B3341F' },
+  tonno:    { n: 'Pasta al tonno', price: 10000, pastas: ['spaghetti', 'penne'], st: steps('oil garlic cook8 tomato cook14 tuna caper cook5 pasta toss3'), col: '#C2472E' },
+  gamberi:  { n: 'Gamberi e zucchine', price: 13000, pastas: ['linguine', 'spaghetti'], st: steps('oil garlic cook6 zucchini cook12 shrimp cook8 water pasta toss3 off lemon'), col: '#E9C79A' },
+  salsiccia:{ n: 'Pasta alla salsiccia', price: 12000, pastas: ['rigatoni', 'penne', 'fusilli'], st: steps('oil onion cook8 sausage cook14 wine cook6 water pasta toss3 off parmigiano'), col: '#D9B27A' }
 };
 for (const r in REC) REC[r].use = REC[r].st.filter(x => x.a === 'add').map(x => x.k);
 // 단골: 좋아하는 메뉴(fav)를 시킨다. 완벽한 접시마다 하트, 다 차면 선물
 const REGS = [
-  { id: 'nonna',  n: '순자 할머니', fav: 'pomo', look: { shirt: '#B07CE8', hair: '#c8c0b4', skin: '#f1c9a5', style: 'long' }, d: '완벽하면 팁 +1,500', f: s => s.tipAdd += 1500 },
-  { id: 'rider',  n: '민수', fav: 'arrab', look: { shirt: '#3FB8C9', hair: '#1a1a1a', skin: '#c68d64', style: 'short' }, d: '매일 손님 +2', f: s => s.crowd += 2 },
-  { id: 'hana',   n: '하나', fav: 'aglio', look: { shirt: '#E8E1D5', hair: '#8c2f1e', skin: '#f1c9a5', style: 'long' }, d: '알덴테 넓게', f: s => s.zoneAdd += 1.7 },
-  { id: 'butcher', n: '덕배', fav: 'amatri', look: { shirt: '#E5675C', hair: '#2a1d16', skin: '#e0ac85', style: 'bald' }, d: '재료값 -10%', f: s => s.disc += .1 }
+  { id: 'nonna',  n: 'Rosa', fav: 'pomo', look: { shirt: '#B07CE8', hair: '#c8c0b4', skin: '#f1c9a5', style: 'long' }, d: 'Perfect plate tip +$1.50', f: s => s.tipAdd += 1500 },
+  { id: 'rider',  n: 'Marco', fav: 'arrab', look: { shirt: '#3FB8C9', hair: '#1a1a1a', skin: '#c68d64', style: 'short' }, d: '2 more customers a day', f: s => s.crowd += 2 },
+  { id: 'hana',   n: 'Giulia', fav: 'aglio', look: { shirt: '#E8E1D5', hair: '#8c2f1e', skin: '#f1c9a5', style: 'long' }, d: 'Wider al dente window', f: s => s.zoneAdd += 1.7 },
+  { id: 'butcher', n: 'Bruno', fav: 'amatri', look: { shirt: '#E5675C', hair: '#2a1d16', skin: '#e0ac85', style: 'bald' }, d: 'Ingredients 10% off', f: s => s.disc += .1 }
 ];
 // 가게 꾸미기: 살수록 홀에 보인다(drawDecor). 3단계까지, 값은 c × SHOPX
 const SHOPX = [1, 2.5, 6];
 const SHOP = [
-  { id: 'flower', n: '꽃병', d: '그릇마다 팁 +300', c: 15000 },
-  { id: 'lamp',   n: '조명', d: '손님 인내 +10%', c: 15000 },
-  { id: 'radio',  n: '라디오', d: '콤보 팁 +25%', c: 20000 },
-  { id: 'art',    n: '그림', d: '매일 인기도 +1', c: 20000 },
-  { id: 'wine',   n: '와인 선반', d: '메뉴값 +5%', c: 30000 },
-  { id: 'sign',   n: '간판', d: '매일 손님 +1', c: 30000 }
+  { id: 'flower', n: 'Flowers', d: 'Tip +$0.30 a plate', c: 15000 },
+  { id: 'lamp',   n: 'Lamps', d: 'Patience +10%', c: 15000 },
+  { id: 'radio',  n: 'Radio', d: 'Combo tip +25%', c: 20000 },
+  { id: 'art',    n: 'Paintings', d: 'Fame +1 a day', c: 20000 },
+  { id: 'wine',   n: 'Wine shelf', d: 'Prices +5%', c: 30000 },
+  { id: 'sign',   n: 'Sign', d: '1 more customer a day', c: 30000 }
 ];
 // 숨은 조합: 갖추면 발견. 한 번 찾은 건 다음 판에도 이름이 보인다(M.found)
 const COMBO = [
-  { id: 'mood',  n: '조명 + 와인', d: '메뉴값 +6%', need: { lamp: 1, wine: 1 } },
-  { id: 'photo', n: '꽃 + 그림', d: '손님 +2', need: { flower: 1, art: 1 } },
-  { id: 'jazz',  n: '라디오 + 와인', d: '그릇마다 팁 +600', need: { radio: 2, wine: 2 } },
-  { id: 'star',  n: '간판 + 그림', d: '매일 인기도 +3', need: { sign: 2, art: 2 } }
+  { id: 'mood',  n: 'Lamps + Wine', d: 'Prices +6%', need: { lamp: 1, wine: 1 } },
+  { id: 'photo', n: 'Flowers + Paintings', d: '2 more customers', need: { flower: 1, art: 1 } },
+  { id: 'jazz',  n: 'Radio + Wine', d: 'Tip +$0.60 a plate', need: { radio: 2, wine: 2 } },
+  { id: 'star',  n: 'Sign + Paintings', d: 'Fame +3 a day', need: { sign: 2, art: 2 } }
 ];
 // 면 궁합: 그 요리에 흔히 짝지어 내는 면. 완벽하게 내면 발견, 그 뒤로 보너스
 const MATCH = { aglio: 'spaghetti', pomo: 'spaghetti', arrab: 'penne', cacio: 'spaghetti', carbo: 'spaghetti', amatri: 'bucatini', ragu: 'tagliatelle', vongole: 'spaghetti', genovese: 'linguine', gricia: 'rigatoni', putt: 'spaghetti', vodka: 'penne', burro: 'tagliatelle', alfredo: 'tagliatelle', limone: 'linguine', norma: 'rigatoni', tonno: 'spaghetti', gamberi: 'linguine', salsiccia: 'rigatoni' };
 const META_POOL = ['vongole', 'funghi', 'genovese'];
 const UNLOCK = ['arrab', 'cacio', 'carbo', 'amatri', 'funghi', 'vongole', 'ragu', 'genovese'];  // 자동 해금 순서
 const PERKS = [
-  { id: 'crowd',  n: '전단지', d: '손님 +2, 줄 1명당 팁 +300', f: s => { s.crowd += 2; s.lineTip = (s.lineTip || 0) + 300; } },
-  { id: 'zone',   n: '주방 타이머', d: '알덴테 넓게', ok: s => s.zoneAdd < 5, f: s => s.zoneAdd += 1.7 },
-  { id: 'slow',   n: '버너', d: '팬이 천천히 달아오름', ok: s => s.heatMul > .72, f: s => s.heatMul *= .85 },
-  { id: 'pan',    n: '두꺼운 팬', d: '덜 탐', ok: s => s.burnMul > .5, f: s => s.burnMul *= .7 },
-  { id: 'fridge', n: '냉장고', d: '재료 안 상함', ok: s => !s.fridge, f: s => s.fridge = true },
-  { id: 'cheap',  n: '도매상', d: '재료값 -15%', ok: s => s.disc < .45, f: s => s.disc += .15 },
-  { id: 'price',  n: '비싼 접시', d: '메뉴값 +12%, 인내 -15%', f: s => { s.priceUp += .12; s.patMul *= .85; } },
-  { id: 'combo',  n: '주문 벨', d: '콤보 2배', ok: s => !s.comboFast, f: s => s.comboFast = true },
-  { id: 'sns',    n: '블로거', d: '한 그릇마다 인기도 +1', ok: s => s.popBonus < 2, f: s => s.popBonus++ },
-  { id: 'critic', n: '평론가', d: '평론가 인기도 2배', ok: s => s.criticX < 2, f: s => s.criticX = 2 },
-  { id: 'early',  n: '요리책', d: '새 메뉴 하나', ok: s => s.unl < UNLOCK.length && nextUnlock(s), f: s => unlockNext(s) },
-  { id: 'tip',    n: '팁 통', d: '완벽하면 팁 +1,000', f: s => s.tipAdd += 1000 },
-  { id: 'pot',    n: '들통', d: '라구 +4인분', ok: s => s.known.includes('ragu'), f: s => s.bigPot += 4 },
-  { id: 'loan',   n: '사채', d: '지금 +60,000, 다음 월세 +80,000', f: s => { s.money += 60000; s.rentExtra += 80000; } },
-  { id: 'patient',n: '의자', d: '인내 +20%, 그릇마다 팁 +500', f: s => { s.patMul *= 1.2; s.flat = (s.flat || 0) + 500; } }
+  { id: 'crowd',  n: 'Flyers', d: '2 more customers, tip +$0.30 per person in line', f: s => { s.crowd += 2; s.lineTip = (s.lineTip || 0) + 300; } },
+  { id: 'zone',   n: 'Kitchen timer', d: 'Wider al dente window', ok: s => s.zoneAdd < 5, f: s => s.zoneAdd += 1.7 },
+  { id: 'slow',   n: 'New burner', d: 'Pan heats slower', ok: s => s.heatMul > .72, f: s => s.heatMul *= .85 },
+  { id: 'pan',    n: 'Thick pan', d: 'Burns less', ok: s => s.burnMul > .5, f: s => s.burnMul *= .7 },
+  { id: 'fridge', n: 'Fridge', d: 'Food stays fresh', ok: s => !s.fridge, f: s => s.fridge = true },
+  { id: 'cheap',  n: 'Wholesaler', d: 'Ingredients 15% off', ok: s => s.disc < .45, f: s => s.disc += .15 },
+  { id: 'price',  n: 'Nice plates', d: 'Prices +12%, patience -15%', f: s => { s.priceUp += .12; s.patMul *= .85; } },
+  { id: 'combo',  n: 'Order bell', d: 'Combo builds 2x', ok: s => !s.comboFast, f: s => s.comboFast = true },
+  { id: 'sns',    n: 'Blogger', d: 'Fame +1 a plate', ok: s => s.popBonus < 2, f: s => s.popBonus++ },
+  { id: 'critic', n: 'Critic', d: 'Critic fame x2', ok: s => s.criticX < 2, f: s => s.criticX = 2 },
+  { id: 'early',  n: 'Cookbook', d: 'One new dish', ok: s => s.unl < UNLOCK.length && nextUnlock(s), f: s => unlockNext(s) },
+  { id: 'tip',    n: 'Tip jar', d: 'Perfect plate tip +$1', f: s => s.tipAdd += 1000 },
+  { id: 'pot',    n: 'Stockpot', d: '4 more ragù', ok: s => s.known.includes('ragu'), f: s => s.bigPot += 4 },
+  { id: 'loan',   n: 'Loan', d: '$60 now, next rent +$80', f: s => { s.money += 60000; s.rentExtra += 80000; } },
+  { id: 'patient',n: 'Chairs', d: 'Patience +20%, tip +$0.50 a plate', f: s => { s.patMul *= 1.2; s.flat = (s.flat || 0) + 500; } }
 ];
 const EVENTS = [
-  { id: 'group',    t: () => '단체 손님 +4' },
-  { id: 'rain',     t: () => '비, 손님 -2, 인내 +25%' },
-  { id: 'spike',    t: () => `${ITEMS[S.spike].n} 값 2배` },
-  { id: 'critic',   t: () => '내일 평론가 옴' },
-  { id: 'festival', t: () => '축제, 손님 +6', min: 2 },
-  { id: 'sale',     t: () => '재료 30% 세일' }
+  { id: 'group',    t: () => 'Group booking, 4 more customers' },
+  { id: 'rain',     t: () => 'Rain, 2 fewer customers, patience +25%' },
+  { id: 'spike',    t: () => `${ITEMS[S.spike].n} costs double` },
+  { id: 'critic',   t: () => 'Critic tomorrow' },
+  { id: 'festival', t: () => 'Festival, 6 more customers', min: 2 },
+  { id: 'sale',     t: () => 'Ingredients 30% off' }
 ];
 const META = [
-  { id: 'cash',   n: '비상금', d: '시작 돈 +50,000', cost: 5 },
-  { id: 'reroll', n: '다시 뽑기', d: '주말마다 강화 한 번 다시', cost: 6 },
-  { id: 'four',   n: '강화 하나 더', d: '주말에 4개 중 하나', cost: 6 },
-  { id: 'slot',   n: '메뉴 하나 더', d: '시작 메뉴 3개', cost: 8 },
-  { id: 'pool',   n: '새 메뉴 셋', d: '봉골레, 버섯 크림, 바질 페스토', cost: 8 },
-  { id: 'pick',   n: '메뉴 고르기', d: '시작 메뉴 직접 고르기', cost: 10 },
-  { id: 'shop',   n: '가게 물건', d: '2개 가지고 시작', cost: 10 },
-  { id: 'lv',     n: '메뉴 레벨', d: '모든 메뉴 Lv.2로 시작', cost: 12 },
-  { id: 'reg',    n: '단골', d: '받은 선물 가지고 시작', cost: 15 },
-  { id: 'defer',  n: '외상', d: '월세 한 번 미루기', cost: 15 }
+  { id: 'cash',   n: 'Savings', d: 'Start with $50 more', cost: 5 },
+  { id: 'reroll', n: 'Reroll', d: 'One reroll a week', cost: 6 },
+  { id: 'four',   n: 'Fourth pick', d: 'Choose from 4 each week', cost: 6 },
+  { id: 'slot',   n: 'Third dish', d: 'Start with 3 dishes', cost: 8 },
+  { id: 'pool',   n: 'New dishes', d: 'Vongole, Mushroom cream, Pesto', cost: 8 },
+  { id: 'pick',   n: 'Pick dishes', d: 'Choose your starting dishes', cost: 10 },
+  { id: 'shop',   n: 'Furniture', d: 'Start with 2 items', cost: 10 },
+  { id: 'lv',     n: 'Head start', d: 'Every dish starts at Lv.2', cost: 12 },
+  { id: 'reg',    n: 'Regulars', d: 'Keep gifts you earned', cost: 15 },
+  { id: 'defer',  n: 'Late rent', d: 'Skip one payment', cost: 15 }
 ];
 // 없앤 칸은 산 별을 돌려준다
 const META_OLD = { rent: 5, carbo: 6, zone: 8, pan: 12 };
 const SAY = {
-  order: ['안녕하세요', '주문할게요', '이거 하나요'],
-  none: ['{d} 없어요?', '{d} 안 돼요?'],
-  critic: ['주문할게요'],
-  angry: ['그냥 갈게요', '너무 오래 걸려요', '안 먹을래요'],
-  perfect: ['맛있다', '잘 먹었습니다', '또 올게요'],
-  good: ['잘 먹었어요', '괜찮네요'],
-  bad: ['맛이 이상한데', '못 먹겠어요'],
-  wrong: ['이거 안 시켰는데', '다른 거 시켰는데'],
-  landlord: ['월세 받으러 왔어요.'],
-  landlordPay: ['네, 받았어요.', '다음 주는 {next}이에요.'],
-  landlordDefer: ['{short} 모자라네요.', '다음 주에 같이 주세요.'],
-  landlordFail: ['{short} 모자라네요.', '가게 빼 주세요.']
+  order: ['Hi', 'One, please'],
+  none: ['No {d}?', 'No {d} today?'],
+  critic: ['One, please'],
+  angry: ["I'm leaving", 'Too slow', 'Forget it'],
+  perfect: ['So good', 'Thank you', 'See you again'],
+  good: ['Thanks', 'Not bad'],
+  bad: ['Tastes off', "I can't eat this"],
+  wrong: ["I didn't order this", 'Wrong order'],
+  landlord: ['Rent day.'],
+  landlordPay: ['Got it, thanks.', 'Next week is {next}.'],
+  landlordDefer: ["You're {short} short.", 'Pay both next week.'],
+  landlordFail: ["You're {short} short.", 'You have to move out.']
 };
 
 /* ---------- 화면, 글씨 ---------- */
@@ -269,7 +269,7 @@ function baked(key, w, h, fn) {
 }
 const snap = v => Math.round(v * PX) / PX;
 function blit(c, x, y) { X.imageSmoothingEnabled = false; X.drawImage(c, snap(x - 1), snap(y - 1), c.width / PX, c.height / PX); }
-const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif';
+const FONT = 'Roboto,"Segoe UI",system-ui,sans-serif';
 // 글자 크기는 코드에 적힌 값의 FS배. 15px 아래는 굵게.
 const FS = 1.25;
 const pxOf = (size, lo = 12) => Math.max(lo, Math.round(size * FS * 2) / 2);
@@ -283,7 +283,7 @@ function tw(s, size = 12, bold, lo) {
 // o.max: 이 폭을 넘으면 글자를 줄여서 맞춘다
 // 글자 위쪽 정렬: 폰마다 글꼴 높이가 달라서 'top' 기준선 대신 '가'의 실제 높이로 가운데를 맞춘다
 const ASC = new Map();
-function ascOf(font) { let a = ASC.get(font); if (a === undefined) { MC.font = font; const m = MC.measureText('가0'); a = [m.actualBoundingBoxAscent || 0, m.actualBoundingBoxDescent || 0]; ASC.set(font, a); } return a; }
+function ascOf(font) { let a = ASC.get(font); if (a === undefined) { MC.font = font; const m = MC.measureText('H0'); a = [m.actualBoundingBoxAscent || 0, m.actualBoundingBoxDescent || 0]; ASC.set(font, a); } return a; }
 function T(s, x, y, o = {}) {
   s = String(s); let size = o.size || 12, lo = o.lo, w = tw(s, size, o.bold, lo), sx = 1;
   if (o.max && w > o.max) { lo = Math.min(lo || 9.5, 9.5); size = size * o.max / w; w = tw(s, size, o.bold, lo); }
@@ -312,7 +312,7 @@ function N(s, x, y, col, sc = 1, al = 'l') {
   for (const ch of s) { const g = DG[ch]; if (g) for (let i = 0; i < 15; i++) if (g[i] === '1') X.fillRect(dx + (i % 3) * sc, y + Math.floor(i / 3) * sc, sc, sc); dx += 4 * sc; }
   return w;
 }
-const fmt = n => Math.round(n).toLocaleString('en-US');
+const fmt = n => { let v = Math.round(n) / 1000; if (v >= 1000) v = Math.round(v); return '$' + v.toLocaleString('en-US', Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };   // 안에서는 1,000 = $1
 // Rh: 반 픽셀 단위(냄비·팬 속 면과 재료처럼 촘촘해야 하는 곳)
 const Rh = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, Math.max(.5, Math.round(w * 2) / 2), Math.max(.5, Math.round(h * 2) / 2)); };
 const R = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
@@ -462,8 +462,8 @@ const IC = {
   off: () => { circ(7, 7, 5.4, '#9aa0a8'); circ(7, 7, 4.4, '#c3c8ce'); lin(7, 7, 4, 4, '#c9302c', 1); }
 };
 function icon(k, x, y, sc = 1) { if (PASTA_ICON[k]) return drawSpr(sprC('pi|' + k, PASTA_ICON[k]), x - sc, y - sc, sc); if (ING_SPR[k] || DRAWN[k] || k === 'pinenut') return drawSpr(sprC('ii|' + k, () => ingSprite(k)), x - sc, y - sc, sc); blit(baked('i|' + k + '|' + sc, 14 * sc, 14 * sc, () => { X.scale(sc, sc); IC[k](); }), x, y); }
-const itemName = k => k === 'ragu' ? '라구 소스' : k === 'water' ? '면수' : ITEMS[k].n;
-const shortName = k => k === 'ragu' ? '라구' : k === 'water' ? '면수' : ITEMS[k].n;
+const itemName = k => k === 'ragu' ? 'Ragù' : k === 'water' ? 'Pasta water' : ITEMS[k].n;
+const shortName = k => k === 'ragu' ? 'Ragù' : k === 'water' ? 'Pasta water' : ITEMS[k].n;
 
 /* ---------- 사람 (8x12 칸에 곡선으로) ---------- */
 const SHIRTS = ['#4B78F2', '#E5675C', '#5CC98A', '#B07CE8', '#F29A4B', '#3FB8C9', '#E8E1D5', '#D96BA0'];
@@ -1002,7 +1002,6 @@ const has = k => k === 'water' ? 99 : k === 'ragu' ? S.ragu : (S.inv[k] || 0);
 const take = k => { if (k === 'water') return; if (k === 'ragu') S.ragu--; else S.inv[k] = has(k) - 1; };
 const needOf = r => [REC[r].pastas[0], ...REC[r].use];   // 봇 장보기용
 const pastaOK = (r, k) => REC[r].pastas.includes(k);
-const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c % 28 ? a : b); };
 const META_KEY = 'pastaShop.meta.v4', SAVE_KEY = 'pastaShop.save.v1';
 let M = (() => { try { return Object.assign({ stars: 0, best: 0, bought: [], runs: 0, tut: false, found: [] }, JSON.parse(localStorage.getItem(META_KEY) || '{}')); } catch (e) { return { stars: 0, best: 0, bought: [], runs: 0, tut: false, found: [] }; } })();
 for (const id in META_OLD) if (M.bought.includes(id)) { M.bought = M.bought.filter(x => x !== id); M.stars += META_OLD[id]; try { localStorage.setItem(META_KEY, JSON.stringify(M)); } catch (e) { } }
@@ -1101,10 +1100,10 @@ function nightStart(first) {
   delete S._after; delete S._optIds;
   S.notes = [];
   if (!first) {
-    if (S.ragu > 0) { S.notes.push(`남은 라구 ${S.ragu}인분 버림`); S.ragu = 0; }
+    if (S.ragu > 0) { S.notes.push(`${S.ragu} ragù thrown out`); S.ragu = 0; }
     if (!S.fridge) for (const k in ITEMS) {
       const lost = ITEMS[k].fresh ? Math.floor(has(k) * C.freshLoss) : 0;
-      if (lost > 0) { S.inv[k] -= lost; S.notes.push(`${ITEMS[k].n} ${lost} 상함`); }
+      if (lost > 0) { S.inv[k] -= lost; S.notes.push(`${lost} ${ITEMS[k].n} spoiled`); }
     }
   }
   S.seen = []; if (!first) { S.pop += sl('art') + (combo('star') ? 3 : 0); S.lastSpecial = S.special; S.special = null; }
@@ -1197,16 +1196,16 @@ function tick() {
   if (!D.cur && D.q.length) { const n = D.q.shift(); n.st = 'walk'; n.walkT = 2; D.cur = n; }
   const c = D.cur;
   if (c && c.st === 'walk' && --c.walkT <= 0) {
-    if (!order(c)) { D.cur = null; leave(c, false); c.say = { s: pick(SAY.none).replace('{d}', REC[c.fav].n), t: 0 }; if (!HEADLESS) fx('재료 부족', '#ff8a7a', 120, 70); }
+    if (!order(c)) { D.cur = null; leave(c, false); c.say = { s: pick(SAY.none).replace('{d}', REC[c.fav].n), t: 0 }; if (!HEADLESS) fx('Out of stock', '#ff8a7a', 120, 70); }
   } else if (c && c.st === 'wait' && ++c.food > c.patMax) {
-    D.cur = null; clearPan(); D.plate = null; leave(c, true); fx('손님 나감', '#ff8a7a', 120, 70);
+    D.cur = null; clearPan(); D.plate = null; leave(c, true); fx('Customer left', '#ff8a7a', 120, 70);
   }
   D.t++;
   if (D.t === C.dayTicks) {
     // 20시: 줄 선 손님은 돌려보낸다(벌점 없음). 카운터 손님만 마저
     if (!HEADLESS) D.q.forEach(n => { const v = D.V.get(n.id) || { x: 40, y: 60 }; D.gone.push({ c: n, x: v.x, y: v.y }); D.V.delete(n.id); });
     D.q = [];
-    fx('마감', '#F2C24B', 120, 70);
+    fx('Closed', '#F2C24B', 120, 70);
   }
   if (D.t >= C.dayTicks && !D.cur && !D.q.length) endDay();
 }
@@ -1223,19 +1222,19 @@ function payBill(c, q) {
     const l0 = lvOf(c.order); S.dish[c.order] = (S.dish[c.order] || 0) + (q === 'perfect' ? 3 : 1); const l1 = lvOf(c.order);
     if (l1 > l0) { fx(`${Rc.n} Lv.${l1}`, '#9fe0b0', 120, 96); burst(112, 56, ['#5CC98A', '#9fe0b0'], 12); A.step(); }
     if (MATCH[c.order] === c.pasta) {
-      const id = 'm:' + c.order; if (q === 'perfect' && !M.found.includes(id)) { M.found.push(id); saveMeta(); news(`${Rc.n} + ${ITEMS[c.pasta].n}, 값 +12%`, '#F2C24B'); A.rent(); }
+      const id = 'm:' + c.order; if (q === 'perfect' && !M.found.includes(id)) { M.found.push(id); saveMeta(); news(`${Rc.n} + ${ITEMS[c.pasta].n}, +12%`, '#F2C24B'); A.rent(); }
       if (M.found.includes(id)) p += priceOf(c.order) * C.matchUp;
     }
   }
-  if (c.blind && q === 'perfect') { const t = r100(priceOf(c.order) * C.coverTip); p += t; fx('팁 +' + fmt(t), '#F2C24B', PAN.x, PAN.y - 52); }
+  if (c.blind && q === 'perfect') { const t = r100(priceOf(c.order) * C.coverTip); p += t; fx('Tip +' + fmt(t), '#F2C24B', PAN.x, PAN.y - 52); }
   heart(c, q); burst(112, 56, ['#F2C24B', '#fff1b0', '#d9a640'], q === 'perfect' ? 14 : p > 0 ? 5 : 0);
   if (c.type === 'critic') {
-    if (q === 'perfect') { p *= 2; S.pop += 4 * S.criticX; fx('평론가 만족', '#F2C24B', 120, 70); }
-    else { S.pop = Math.max(0, S.pop - 4); fx('평론가 실망', '#ff8a7a', 120, 70); }
+    if (q === 'perfect') { p *= 2; S.pop += 4 * S.criticX; fx('Critic loved it', '#F2C24B', 120, 70); }
+    else { S.pop = Math.max(0, S.pop - 4); fx('Critic hated it', '#ff8a7a', 120, 70); }
   }
   if (c.happy && q !== 'bad' && q !== 'wrong') S.pop += 1 + S.popBonus;
   if (q === 'bad' || q === 'wrong') S.pop = Math.max(0, S.pop - 1);
-  if (q === 'wrong') fx(p > 0 ? '잘못 나감' : '돈 안 냄', '#ff8a7a', 120, 70);
+  if (q === 'wrong') fx(p > 0 ? 'Wrong dish' : 'No payment', '#ff8a7a', 120, 70);
   p = r100(p); S.money += p; D.earned += p; D.served++; S.total.served++; S.total.earned += p;
   if (!HEADLESS) D.fx.push({ s: '+' + fmt(p), x: 108, y: 44, t: 0, life: 50, num: true });
   A.coin();
@@ -1258,34 +1257,34 @@ function flipCard() {
 }
 function panAdd(k) {
   const P = D.pan; if (P.fire) return false;
-  if (!D.cur || D.cur.st !== 'wait') { fx('주문 먼저', '#ff8a7a'); A.wrong(); return false; }
+  if (!D.cur || D.cur.st !== 'wait') { fx('No order yet', '#ff8a7a'); A.wrong(); return false; }
   const s = curStep(), use = REC[D.cur.order].use;
   if (s && s.a === 'add' && s.k === k) {
-    if (has(k) < 1) { fx(itemName(k) + ' 없음', '#ff8a7a'); A.wrong(); return false; }
+    if (has(k) < 1) { fx('No ' + itemName(k), '#ff8a7a'); A.wrong(); return false; }
     take(k); P.items.push(k); P.jump = 6; A.sizzle();
-    if (SENS.includes(k) && P.heat > C.hotAdd) { P.curdle = Math.max(P.curdle, P.heat > C.curdleBad ? 2 : 1); fx(k === 'basil' ? '바질 익음' : k === 'egg' ? '계란 뭉침' : '치즈 뭉침', '#ff8a7a'); A.wrong(); }
+    if (SENS.includes(k) && P.heat > C.hotAdd) { P.curdle = Math.max(P.curdle, P.heat > C.curdleBad ? 2 : 1); fx(k === 'basil' ? 'Basil cooked' : k === 'egg' ? 'Egg scrambled' : 'Cheese clumped', '#ff8a7a'); A.wrong(); }
     advance(); return true;
   }
   // 카드가 보일 땐 레시피대로만. 물음표(외운 메뉴)일 땐 틀린 재료·순서도 들어가고, 내면 손님이 기분 상한다
-  if (!cardHidden(D.cur)) { fx(use.includes(k) ? '순서 틀림' : itemName(k) + ' 아님', '#ff8a7a'); A.wrong(); return false; }
-  if (has(k) < 1) { fx(itemName(k) + ' 없음', '#ff8a7a'); A.wrong(); return false; }
+  if (!cardHidden(D.cur)) { fx(use.includes(k) ? 'Not yet' : 'No ' + itemName(k) + ' in this', '#ff8a7a'); A.wrong(); return false; }
+  if (has(k) < 1) { fx('No ' + itemName(k), '#ff8a7a'); A.wrong(); return false; }
   take(k); P.items.push(k); P.jump = 6; P.wrong = (P.wrong || 0) + 1; P.wrongK = P.wrongK || k; P.miss = true; S.combo = 0; A.sizzle(); return true;
 }
 function potAdd(k) {
-  if (D.pot) { fx('면 이미 있음', '#ff8a7a', POT.x, POT.y - 52); A.wrong(); return false; }
-  if (has(k) < 1) { fx(ITEMS[k].n + ' 없음', '#ff8a7a', POT.x, POT.y - 52); A.wrong(); return false; }
+  if (D.pot) { fx('Pot is full', '#ff8a7a', POT.x, POT.y - 52); A.wrong(); return false; }
+  if (has(k) < 1) { fx('No ' + ITEMS[k].n, '#ff8a7a', POT.x, POT.y - 52); A.wrong(); return false; }
   take(k); D.pot = { k, prog: 0, zoned: false, id: Math.random() }; A.splash(); return true;
 }
 function basketQ(b) { const [z0, z1] = zone(), p = b.prog; return p >= z0 && p <= z1 ? 'perfect' : p >= z0 - C.goodPad && p <= z1 + C.goodPad ? 'good' : 'bad'; }
 function drain() {
   const P = D.pan, b = D.pot; if (!b || P.fire) return false;
-  if (!D.cur || D.cur.st !== 'wait') { fx('주문 먼저', '#ff8a7a'); A.wrong(); return false; }
+  if (!D.cur || D.cur.st !== 'wait') { fx('No order yet', '#ff8a7a'); A.wrong(); return false; }
   const s = curStep();
-  if (!s || s.a !== 'pasta') { miss('아직'); return false; }
+  if (!s || s.a !== 'pasta') { miss('Not yet'); return false; }
   const q = basketQ(b), lo = b.prog < zone()[0];
-  const other = b.k !== D.cur.pasta; if (other) { miss('주문은 ' + ITEMS[D.cur.pasta].n); P.wrong = (P.wrong || 0) + 1; }   // 다른 면은 틀린 요리로 친다
+  const other = b.k !== D.cur.pasta; if (other) { miss(ITEMS[D.cur.pasta].n + ' ordered'); P.wrong = (P.wrong || 0) + 1; }   // 다른 면은 틀린 요리로 친다
   P.pasta = { k: b.k, q }; D.pot = null; P.jump = 8; A.splash();
-  if (!other) fx(q === 'perfect' ? '알덴테' : q === 'good' ? (lo ? '덜 익음' : '좀 퍼짐') : (lo ? '안 익음' : '퍼짐'), q === 'perfect' ? '#F2C24B' : q === 'good' ? '#9fe0b0' : '#ff8a7a');
+  if (!other) fx(q === 'perfect' ? 'Al dente' : q === 'good' ? (lo ? 'A bit firm' : 'A bit soft') : (lo ? 'Raw' : 'Mushy'), q === 'perfect' ? '#F2C24B' : q === 'good' ? '#9fe0b0' : '#ff8a7a');
   advance(); return true;
 }
 function toss() {
@@ -1304,8 +1303,8 @@ function knob(lv) {
 }
 // 플레이팅: 다 된 팬을 접시로 끌어 담고, 접시를 위로 밀어 손님한테
 function plateUp() {
-  if (D.plate) { fx('이미 담음', '#ff8a7a'); A.wrong(); return false; }
-  if (!panReady()) { if (D.cur && D.cur.st === 'wait') { fx('아직', '#ff8a7a'); A.wrong(); } return false; }
+  if (D.plate) { fx('Already plated', '#ff8a7a'); A.wrong(); return false; }
+  if (!panReady()) { if (D.cur && D.cur.st === 'wait') { fx('Not yet', '#ff8a7a'); A.wrong(); } return false; }
   const P = D.pan, pq = P.pasta.q;
   const q = P.wrong ? 'wrong' : pq === 'bad' || P.burn >= 25 || P.curdle >= 2 ? 'bad' : pq === 'perfect' && P.burn < 8 && !P.miss && !P.curdle ? 'perfect' : 'good';
   D.plate = { q, wrongK: P.wrongK, wrong: P.wrong || 0, order: D.cur.order, pk: P.pasta.k, items: [...new Set(P.items)], burnt: P.burn >= 25, seed: D.cur.id * 31 + 5 };
@@ -1313,15 +1312,15 @@ function plateUp() {
   return true;
 }
 function serve() {
-  if (!D.plate) { fx(panReady() ? '아직' : '아직', '#ff8a7a'); A.wrong(); return false; }
+  if (!D.plate) { fx('Not yet', '#ff8a7a'); A.wrong(); return false; }
   if (!D.cur || D.cur.st !== 'wait') return false;
   const c = D.cur, q = D.plate.q, wk = D.plate.wrongK; c.blind = !c.peeked && cardHidden(c); c.wrongN = D.plate.wrong; D.plate = null;
   if (q === 'perfect') {
     S.combo++; D.perfect++; S.total.perfect++;
     D.maxCombo = Math.max(D.maxCombo, S.combo); S.total.maxCombo = Math.max(S.total.maxCombo, S.combo);
     c.say = { s: pick(SAY.perfect), t: 0 }; A.perfect(); buzz(25);
-    if (S.combo >= 2) fx(`콤보 ${S.combo}`, '#F2C24B', 120, 80, true);
-  } else { S.combo = 0; c.say = { s: pick(q === 'good' ? SAY.good : q === 'wrong' ? wk ? [REC[c.order].use.includes(wk) ? '맛이 이상한데' : itemName(wk) + ' 들어갔어요?'] : SAY.wrong : SAY.bad), t: 0 }; q === 'good' ? A.good() : A.bad(); }
+    if (S.combo >= 2) fx(`Combo ${S.combo}`, '#F2C24B', 120, 80, true);
+  } else { S.combo = 0; c.say = { s: pick(q === 'good' ? SAY.good : q === 'wrong' ? wk ? [REC[c.order].use.includes(wk) ? 'Tastes off' : 'Is there ' + itemName(wk) + ' in this?'] : SAY.wrong : SAY.bad), t: 0 }; q === 'good' ? A.good() : A.bad(); }
   payBill(c, q); A.bell();
   if (q === 'perfect' || q === 'good') S.learn[c.order] = (S.learn[c.order] || 0) + 1;
   if (D.tut) D.tut.served = true;
@@ -1329,7 +1328,7 @@ function serve() {
   D.cur = null; snapDay();
   return true;
 }
-function dumpPan() { const P = D.pan; if (!P.items.length && !P.pasta && !P.fire) return false; clearPan(); A.splash(); fx('버림', '#ff8a7a'); return true; }
+function dumpPan() { const P = D.pan; if (!P.items.length && !P.pasta && !P.fire) return false; clearPan(); A.splash(); fx('Thrown out', '#ff8a7a'); return true; }
 function dumpPot() { if (!D.pot) return false; D.pot = null; A.splash(); return true; }
 function step100() {
   if (!D) return;
@@ -1343,14 +1342,14 @@ function step100() {
   const s = curStep();
   if (s && s.a === 'cook' && P.heat >= C.heatOk[0] && P.heat <= C.heatOk[1] + 5) { P.prog += C.panCook[P.lv] || .5; if (P.prog >= s.n) advance(); }
   if (P.heat > C.heatOk[1]) P.burn += (P.heat - C.heatOk[1]) * C.burnK * S.burnMul;
-  if (P.heat >= C.fire) { P.fire = true; P.on = false; S.combo = 0; fx('불!', '#ff8a7a'); A.fire(); buzz(120); shake = 12; }
+  if (P.heat >= C.fire) { P.fire = true; P.on = false; S.combo = 0; fx('Fire!', '#ff8a7a'); A.fire(); buzz(120); shake = 12; }
 }
 
 /* ---------- 튜토리얼 ---------- */
 function startTutorial() {
   freshRun(); S.known = []; S.inv = {}; learnStart('aglio');
   startDay(true);
-  const c = newCust(); c.order = 'aglio'; c.pasta = 'spaghetti'; c.st = 'wait'; c.food = 0; c.patMax = 1e9; c.say = { s: '알리오 올리오 하나요', t: 0 };
+  const c = newCust(); c.order = 'aglio'; c.pasta = 'spaghetti'; c.st = 'wait'; c.food = 0; c.patMax = 1e9; c.say = { s: 'Aglio e olio, please', t: 0 };
   D.cur = c; clearPan();
 }
 function tutIndex() {
@@ -1366,17 +1365,17 @@ function tutIndex() {
   return { add: 3, cook: 4, pasta: 5, toss: 6 }[s.a] || 7;
 }
 const TUT_TEXT = [
-  '알리오 올리오',
-  '면 넣기',
-  '불 켜기',
-  '재료 넣기',
-  '볶기',
-  '면 옮기기',
-  '섞기',
-  '내기',
-  '버리기',
-  '끝',
-  '면수 넣기'
+  'Aglio e olio',
+  'Boil the pasta',
+  'Turn on the heat',
+  'Add to the pan',
+  'Shake the pan',
+  'Pasta into the pan',
+  'Toss',
+  'Serve',
+  'Throw it out',
+  'Done',
+  'Add pasta water'
 ];
 // 처음 하는 사람은 바로 새 판으로. 처음 화면 '요리 연습'으로 들어온 사람은 처음 화면으로(전엔 새 판을 열어서 이어하기 저장을 덮었다, 2026-12-22)
 function endTutorial() { const again = M.tut; M.tut = true; saveMeta(); D = null; drag = null; pause = null; if (again) scene = 'title'; else newRun(); }
@@ -1407,16 +1406,17 @@ let hits = [];
 const hit = (x, y, w, h, fn) => hits.push({ x, y, w, h, fn });
 function hud(left) {
   R(0, 0, W, 18, '#20150e'); R(0, 18, W, 1, '#0e0905');
-  menuBtn(); hit(0, 0, 38, 19, openPause);
-  T(left, 40, 2, { size: 11, col: '#e8dcc0', max: 110 });
-  N(fmt(S.money), W - 16, 6, '#F2C24B', 2, 'r'); T('원', W - 4, 2, { size: 11, col: '#F2C24B', al: 'r' });
+  menuBtn(); hit(0, 0, 40, 19, openPause);
+  T(left, 44, 2, { size: 11, col: '#e8dcc0', max: 110 });
+  N(fmt(S.money), W - 5, 6, '#F2C24B', 2, 'r');
 }
 /* --- 낮 배치 --- */
 const KIT_Y = 120, SHELF_Y = 286;
 const POT = { x: 56, y: 196, r: 34 }, PAN = { x: 172, y: 196, r: 38 };
 const PLATE = { x: 80, y: 262, r: 18 };
 const inPlate = p => dist(p, PLATE) < PLATE.r + 8;
-const POTH = { x: 41, y: 250, w: 21, h: 28, lv: [1, 2, 3] }, PANH = { x: 151, y: 250, w: 21, h: 28, lv: [0, 1, 2, 3] };   // 불 버튼
+// 불 손잡이: 돌리면(손가락 방향) 가까운 눈금에 맞는다. a = 눈금 각도, 팬은 왼쪽 끝이 끔
+const POTH = { x: 70, y: 269, lv: [1, 2, 3], a: [-2.62, -1.57, -.52] }, PANH = { x: 197, y: 269, lv: [0, 1, 2, 3], a: [-3.14, -2.1, -1.04, 0] };
 const TRASH = { x: 4, y: 242, w: 32, h: 40 };
 const CARD = { x: 150, y: 21, w: 87, h: 96 };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -1429,13 +1429,15 @@ function drawLadle(x, y, full) {
   disc(x, y, 9, '#22252a'); disc(x, y, 8, '#a9b0b8'); disc(x, y, 6, full ? '#d8ac72' : '#3a3e44');
   if (full) { disc(x, y, 5, '#f6e3a0'); R(x - 3, y - 2, 3, 1, '#ffffff'); } else R(x - 3, y - 3, 3, 1, '#80878f');
 }
-const heatHit = (b, p) => { const i = Math.floor((p.x - b.x) / b.w); return p.y > b.y - 5 && p.y < b.y + b.h + 5 && i >= 0 && i < b.lv.length ? b.lv[i] : -1; };
+const inDial = (b, p) => dist(b, p) < 27 && p.y < SHELF_Y;
+function dialLv(b, p) { if (dist(b, p) < 5) return -1; const t = Math.atan2(p.y - b.y, p.x - b.x); let k = 0, m = 9; b.a.forEach((a, i) => { const d = Math.abs(Math.atan2(Math.sin(t - a), Math.cos(t - a))); if (d < m) { m = d; k = i; } }); return b.lv[k]; }
+function turnDial(pan, p) { const lv = dialLv(pan ? PANH : POTH, p); if (lv < 0) return; if (pan) { if (lv !== D.pan.lv) knob(lv); } else if (lv !== D.potLv) { D.potLv = lv; A.knob(); } }
 // 선반: 가진 면 + 아는 메뉴 재료. 6칸씩, 아이콘 아래 이름
 function shelfLayout() {
   const ks = Object.keys(ITEMS).filter(k => ITEMS[k].pasta ? has(k) > 0 || (D && D.cur && D.cur.pasta === k) : S.known.some(r => REC[r].use.includes(k)));
   if (S.known.includes('ragu')) ks.push('ragu');
-  const rows = Math.max(1, Math.ceil(ks.length / 6)), rh = Math.min(35, Math.floor((H - SHELF_Y - 4) / rows));
-  return ks.map((k, i) => ({ k, pasta: !!(ITEMS[k] && ITEMS[k].pasta), x: 2 + (i % 6) * 39.5, y: SHELF_Y + 4 + Math.floor(i / 6) * rh, w: 38, h: rh - 2, big: rh >= 33 }));
+  const cols = ks.length > 25 ? 6 : 5, cwid = 237 / cols, rows = Math.max(1, Math.ceil(ks.length / cols)), rh = Math.min(35, Math.floor((H - SHELF_Y - 4) / rows));
+  return ks.map((k, i) => ({ k, pasta: !!(ITEMS[k] && ITEMS[k].pasta), x: 2 + (i % cols) * cwid, y: SHELF_Y + 4 + Math.floor(i / cols) * rh, w: cwid - 1.5, h: rh - 2, big: rh >= 33 }));
 }
 // 만들 수 있는 메뉴가 하나도 없으면 조기 마감
 const EARLY = { x: 4, y: 100, w: 66, h: 17 };
@@ -1461,22 +1463,22 @@ function drawDay() {
   // 카운터
   R(0, 92, W, 6, '#b07a4e'); R(0, 98, W, 22, '#6b4a33'); for (let x = 6; x < W; x += 24) R(x, 101, 1, 16, '#5a3e2a');
   drawDecor(true);
-  if (canClose()) { const e = EARLY, bl = (frame >> 4) % 2; R(e.x, e.y, e.w, e.h, '#3a2618'); R(e.x + 1, e.y + 1, e.w - 2, e.h - 2, bl ? '#c9302c' : '#b02a26'); R(e.x + 1, e.y + 1, e.w - 2, 1, '#ffffff44'); T('조기 마감', e.x + e.w / 2, e.y + 3, { size: 9, col: '#fff3d8', bold: true, al: 'c' }); }
+  if (canClose()) { const e = EARLY, bl = (frame >> 4) % 2; R(e.x, e.y, e.w, e.h, '#3a2618'); R(e.x + 1, e.y + 1, e.w - 2, e.h - 2, bl ? '#c9302c' : '#b02a26'); R(e.x + 1, e.y + 1, e.w - 2, 1, '#ffffff44'); T('Close early', e.x + e.w / 2, e.y + 3, { size: 9, col: '#fff3d8', bold: true, al: 'c' }); }
   // 주문 말풍선 + 참을성
   if (c && c.st === 'wait') {
-    const v = D.V.get(c.id), bx = 70, by = 21;
+    const v = D.V.get(c.id), bx = 50, by = 21;
     if (!v.walking) {
       const cr = c.type === 'critic';
-      panel(bx, by, 74, 38, cr ? '#2b2b2b' : '#fffaf0', '#c9b89a');
+      panel(bx, by, 97, 38, cr ? '#2b2b2b' : '#fffaf0', '#c9b89a');
       R(bx + 3, by + 3, 3, 32, REC[c.order].col);
-      T(REC[c.order].n, bx + 9, by + 2, { size: 11, col: cr ? '#F2C24B' : '#2a1d16', bold: true, max: 62 });
-      T(ITEMS[c.pasta].n + '로', bx + 9, by + 18, { size: 10, col: cr ? '#e8dcc0' : '#8a4a20', bold: true, max: 62 });
-      const r = Math.max(0, 1 - c.food / c.patMax); R(bx + 9, by + 34, 60, 2, '#00000022'); R(bx + 9, by + 34, Math.round(60 * r), 2, r > .5 ? '#5CC98A' : r > .25 ? '#e0a020' : '#E5675C');
+      T(REC[c.order].n, bx + 9, by + 2, { size: 11, col: cr ? '#F2C24B' : '#2a1d16', bold: true, max: 85 });
+      T(ITEMS[c.pasta].n, bx + 9, by + 18, { size: 10, col: cr ? '#e8dcc0' : '#8a4a20', bold: true, max: 85 });
+      const r = Math.max(0, 1 - c.food / c.patMax); R(bx + 9, by + 34, 83, 2, '#00000022'); R(bx + 9, by + 34, Math.round(83 * r), 2, r > .5 ? '#5CC98A' : r > .25 ? '#e0a020' : '#E5675C');
       if (c.reg) {
-        T(regOf(c).n, 3, 20, { size: 9, col: '#f0b0c8', bold: true, sh: '#1a0f0a', max: 64 });
+        T(regOf(c).n, 3, 20, { size: 9, col: '#f0b0c8', bold: true, sh: '#1a0f0a', max: 45 });
         for (let i = 0; i < C.hearts; i++) { const on = i < (S.reg[c.reg] || 0), hx = 4 + i * 9, col = on ? '#E5675C' : '#1a0f0a'; R(hx, 35, 2, 2, col); R(hx + 4, 35, 2, 2, col); R(hx, 36, 6, 2, col); R(hx + 1, 38, 4, 1, col); R(hx + 2, 39, 2, 1, col); }
       }
-      if (cr) T('평론가', bx - 3, by + 2, { size: 9, col: '#F2C24B', al: 'r', bold: true, sh: '#1a0f0a' });
+      if (cr) T('Critic', bx - 3, by + 2, { size: 9, col: '#F2C24B', al: 'r', bold: true, sh: '#1a0f0a' });
     }
   }
   if (c && c.say && c.st !== 'wait' && c.say.t++ < 60) drawSay(c.say.s, 108, 46);
@@ -1484,13 +1486,13 @@ function drawDay() {
   // 위 HUD
   R(0, 0, W, 19, '#20150e');
   menuBtn();
-  if (D.tut) { T('연습', 40, 2, { size: 11, col: '#F2C24B', bold: true }); R(180, 2, 56, 15, '#3a2a20'); T('건너뛰기', 208, 2, { size: 10, col: '#e8dcc0', al: 'c' }); }
+  if (D.tut) { T('Practice', 44, 2, { size: 11, col: '#F2C24B', bold: true }); R(180, 2, 56, 15, '#3a2a20'); T('Skip', 208, 2, { size: 10, col: '#e8dcc0', al: 'c' }); }
   else {
     const m = C.open * 60 + Math.round(Math.min(D.t, C.dayTicks) * (C.close - C.open) * 60 / C.dayTicks);
-    N(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, 40, 5, D.t >= C.dayTicks ? '#E5675C' : '#F2C24B', 2);
-    if (S.combo >= 2) T(`콤보 ${S.combo}`, 108, 2, { size: 11, col: '#F2C24B', bold: true });
-    else T(`${S.week}주 ${dow()}일`, 108, 2, { size: 11, col: '#bfb39a' });
-    N(fmt(S.money), W - 16, 5, '#F2C24B', 2, 'r'); T('원', W - 4, 2, { size: 11, col: '#F2C24B', al: 'r' });
+    N(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, 44, 5, D.t >= C.dayTicks ? '#E5675C' : '#F2C24B', 2);
+    if (S.combo >= 2) T(`Combo ${S.combo}`, 98, 2, { size: 11, col: '#F2C24B', bold: true });
+    else T(`Week ${S.week}, day ${dow()}`, 94, 3, { size: 10, max: 82, col: '#bfb39a' });
+    N(fmt(S.money), W - 5, 5, '#F2C24B', 2, 'r');
   }
   // 주방 (위에서 본 가스레인지)
   R(0, KIT_Y, W, SHELF_Y - KIT_Y, '#5d636b');
@@ -1575,6 +1577,7 @@ function drawPot(z) {
     if (b && v <= b.prog) col = v >= z[0] && v <= z[1] ? (frame % 8 < 4 ? '#fff3b0' : '#F2C24B') : v > z[1] + C.goodPad ? '#ff8a7a' : '#f4ebd6';
     R(x - 1.5, y - 1.5, 3, 3, col);
   }
+  drawBurner(p, p.r, D.potLv);
   if (dragging) { disc(p.x, p.y, p.r, '#3a3e44'); disc(p.x, p.y, p.r - 3, '#2a2e33'); return; }
   drawPotBody(p.x, p.y, b);
 }
@@ -1594,6 +1597,7 @@ function drawPan() {
   let x = PAN.x, y = PAN.y;
   // 화구: 팬 밑 받침만 보인다
   for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + Math.PI / 4; R(x + Math.cos(a) * (PAN.r + 3) - 2, y + Math.sin(a) * (PAN.r + 3) - 2, 4, 4, '#2a2e33'); }
+  drawBurner(PAN, PAN.r + .5, P.lv);
   if (d && d.lift) return;
   if (d && d.moved) y += Math.max(-12, Math.min(12, ptr.y - d.sy));
   y -= P.jump > 0 ? Math.round(Math.sin(P.jump / 7 * Math.PI) * 3) : 0;
@@ -1805,21 +1809,31 @@ function plateVec(x, y, pl) {
   drawFood(x, y, 10, { seed: pl.seed || 11, items: pl.items, col: REC[pl.order].col, pk: pl.pk, e: 1, plated: true, cooked: true, cookedK: Object.fromEntries(pl.items.map(k => [k, true])) });
   if (pl.burnt) { const rr = rngOf(7); for (let i = 0; i < 6; i++) { const [px, py, a] = spot(rr, 7); ell(x + px, y + py, 1, .6, a, 'rgba(25,15,10,.85)'); } }
 }
-function drawHeat(b, cur) {
-  const NM = ['끔', '약', '중', '강'], CL = ['#7a6e66', '#3f7fa8', '#d9a640', '#d83a2a'];
-  R(b.x - 2, b.y - 2, b.w * b.lv.length + 3, b.h + 4, '#1e1e22');
-  b.lv.forEach((lv, i) => {
-    const x = b.x + i * b.w, on = lv === cur, w = b.w - 1;
-    R(x, b.y, w, b.h, on ? CL[lv] : '#3a3e44'); R(x, b.y, w, 1, on ? '#ffffff66' : '#5a6068');
-    const c = on ? '#ffffff' : '#a0968c'; T(NM[lv], x + w / 2, b.y + 10, { size: 11, col: c, bold: true, al: 'c' });
-    // 불꽃: 약 1, 중 2, 강 3
-    const fl = on && (frame >> 3) % 2; for (let k = 0; k < lv; k++) { const fx0 = x + w / 2 - lv * 2.5 + k * 5 + 1; R(fx0 + 1, b.y + 3 - fl, 1, 2 + fl, on ? '#ffd24a' : '#5a6068'); R(fx0, b.y + 5, 3, 4, on ? '#ffc850' : '#5a6068'); }
-  });
+// 작은 불꽃 눈금 h = 키
+function tongue(x, y, h, on) { const o = on ? '#ff8a30' : '#3a3e44', i = on ? '#ffd24a' : '#4a4e55'; for (let k = 0; k < h; k += .5) { const w = Math.max(.5, (1 - k / h) * h * .6 * (k < 1 ? .8 : 1)); Rh(x - w / 2, y - k, w, .5, o); if (k < h * .5) Rh(x - w / 4, y - k, w / 2, .5, i); } }
+const DIAL = {};
+function drawDial(b, cur, id) {
+  const t = b.a[b.lv.indexOf(cur)], v = DIAL[id] = DIAL[id] === undefined ? t : DIAL[id] + (t - DIAL[id]) * .35, { x, y } = b;
+  b.lv.forEach((lv, i) => { const mx = x + Math.cos(b.a[i]) * 20, my = y + Math.sin(b.a[i]) * 19; if (!lv) { const c = cur ? '#3a3e44' : '#e8e2d6'; disc(mx, my, 2.5, c); disc(mx, my, 1.5, '#5d636b'); } else tongue(mx, my + 1.5 + lv, 2.5 + lv * 1.8, lv === cur); });
+  disc(x + .5, y + 2, 14, '#3a3e44'); disc(x, y, 14, '#22252a'); disc(x, y, 13, '#80878f'); disc(x - .5, y - 1, 12, '#d0d5da'); disc(x, y + .5, 11.5, '#a9b0b8');
+  disc(x, y, 9.5, '#0e0a08'); disc(x, y, 8.5, '#2e2420'); disc(x - 1, y - 1.5, 6.5, '#3e3430');
+  // 손잡이 날과 흰 눈금
+  const c = Math.cos(v), n = Math.sin(v);
+  for (let q = -10; q <= 11; q += .5) for (let w = -2.5; w <= 2.5; w += .5) Rh(x + c * q - n * w, y + n * q + c * w, .5, .5, w < -1.5 ? '#7a6e66' : w > 1.5 ? '#0e0a08' : '#5a4e48');
+  for (let q = 5; q <= 10; q += .5) for (let w = -.5; w <= .5; w += .5) Rh(x + c * q - n * w, y + n * q + c * w, .5, .5, '#ffffff');
 }
-function drawKnob() { drawHeat(POTH, D.potLv); drawHeat(PANH, D.pan.lv); }
+// 냄비·팬 밑에서 삐져나오는 파란 불
+function drawBurner(p, rad, lv) {
+  if (!lv) return; const len = [0, 3, 5, 7.5][lv], n = 20;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283 + .06, h = len + ((frame >> 2) + i * 5) % 3 * .6, c = Math.cos(a), s = Math.sin(a);
+    for (let q = 0; q < h; q += .5) { const t = q / h, w = Math.max(.5, 3.6 * (1 - t) * (t < .25 ? .75 + t : 1)); Rh(p.x + c * (rad + q) - w / 2, p.y + s * (rad + q) - w / 2, w, w, t < .3 ? '#9fd0ea' : t < .7 ? '#4b78f2' : lv === 3 ? '#ff8a30' : '#2f5fb3'); }
+  }
+}
+function drawKnob() { drawDial(POTH, D.potLv, 'pot'); drawDial(PANH, D.pan.lv, 'pan'); }
 function drawShelf() {
   R(0, SHELF_Y, W, H - SHELF_Y, '#6b4a33'); R(0, SHELF_Y, W, 3, '#8a6a4a');
-  const L = shelfLayout(), fitAll = L.length ? Math.min(...L.map(s => shortName(s.k).length > 4 ? 99 : Math.floor((s.w - 3) / tw(shortName(s.k), 10 / FS, true, 10) * 20) / 2)) : 10;
+  const L = shelfLayout(), fitAll = 9.5;
   L.forEach(s => {
     const n = has(s.k), empty = n < 1, want = D.cur && D.cur.st === 'wait' && s.k === D.cur.pasta;
     R(s.x, s.y, s.w, s.h, drag && drag.moved && drag.k === s.k ? '#8a6a4a' : s.pasta ? '#4a3424' : '#5a3e2a');
@@ -1841,8 +1855,8 @@ function drawDrag() {
   else if (drag.kind === 'pot') { X.save(); X.translate(x, y); X.scale(.7, .7); drawPotBody(0, 0, D.pot); X.restore(); }
   else if (drag.kind === 'pan' && drag.lift) {
     X.save(); X.translate(x, y); X.scale(.7, .7); drawPanBody(0, 0, D.pan, true); X.restore();
-    const lab = ptr.y < KIT_Y - 2 && !panReady() ? '아직' : '';
-    if (lab) T(lab, x, y - 44, { size: 11, col: lab === '아직' || lab === '아직' ? '#ff8a7a' : '#F2C24B', bold: true, al: 'c', sh: '#1a0f0a' });
+    const lab = ptr.y < KIT_Y - 2 && !panReady() ? 'Not yet' : '';
+    if (lab) T(lab, x, y - 44, { size: 11, col: '#ff8a7a', bold: true, al: 'c', sh: '#1a0f0a' });
   }
 }
 // 튜토리얼: 지금 할 일 한 줄 + 손가락 시범
@@ -1853,7 +1867,7 @@ function drawTutorial() {
   const box = k => { const b = shelfLayout().find(q => q.k === k); return b ? { x: b.x + b.w / 2, y: b.y + b.h / 2 } : null; };
   let g = null;
   if (i === 1) g = ['drag', box('spaghetti'), POT];
-  else if (i === 2) g = ['tap', { x: PANH.x + PANH.w * 2.5, y: PANH.y + 14 }];
+  else if (i === 2) g = ['drag', { x: PANH.x - 19, y: PANH.y }, { x: PANH.x + 10, y: PANH.y - 16 }];
   else if (i === 3) { const st = curStep(); if (st && st.a === 'add') g = ['drag', box(st.k), PAN]; }
   else if (i === 10) g = drag && drag.full ? ['drag', POT, PAN] : ['drag', LADLE, POT];
   else if (i === 4 || i === 6) g = ['wiggle', PAN];
@@ -1870,18 +1884,18 @@ function drawTutorial() {
 
 /* --- 메뉴(일시정지): 계속, 저장, 홈으로, 다시 시작 --- */
 let pause = null;
-function menuBtn() { R(2, 2, 32, 15, '#5a4632'); R(2, 2, 32, 1, '#8a6a4a'); T('메뉴', 18, 2, { size: 10, col: '#fff3d8', bold: true, al: 'c' }); }
+function menuBtn() { R(2, 2, 36, 15, '#5a4632'); R(2, 2, 36, 1, '#8a6a4a'); T('Menu', 20, 3, { size: 9, col: '#fff3d8', bold: true, al: 'c' }); }
 function openPause() { pause = { msg: '', sure: false }; A.tap(); }
 function drawPause() {
   hits = [];
   R(0, 0, W, H, '#000000b0');
   panel(30, 100, 180, 228, '#f4ebd6', '#8a6a4a');
-  T('메뉴', 120, 108, { size: 14, col: '#2a1d16', bold: true, al: 'c' });
+  T('Menu', 120, 108, { size: 14, col: '#2a1d16', bold: true, al: 'c' });
   const tut = D && D.tut;
-  btn(50, 136, 140, 34, '계속하기', () => { A.tap(); pause = null; });
-  if (!tut) btn(50, 176, 140, 34, '저장', () => { pause.msg = saveRun() ? '저장됨' : '저장 실패'; A.coin(); }, '#2f6a3f');
-  btn(50, 216, 140, 34, tut ? '홈으로' : '저장하고 홈으로', () => { if (!tut) saveRun(); A.tap(); pause = null; D = null; drag = null; scene = 'title'; }, '#6b4a33');
-  if (!tut) btn(50, 256, 140, 34, pause.sure ? '다시 시작할까요?' : '다시 시작', () => { if (!pause.sure) { pause.sure = true; A.wrong(); return; } A.tap(); pause = null; D = null; drag = null; clearSave(); newRun(); }, pause.sure ? '#c9302c' : '#5a4632');
+  btn(50, 136, 140, 34, 'Resume', () => { A.tap(); pause = null; });
+  if (!tut) btn(50, 176, 140, 34, 'Save', () => { pause.msg = saveRun() ? 'Saved' : 'Save failed'; A.coin(); }, '#2f6a3f');
+  btn(50, 216, 140, 34, tut ? 'Home' : 'Save and quit', () => { if (!tut) saveRun(); A.tap(); pause = null; D = null; drag = null; scene = 'title'; }, '#6b4a33');
+  if (!tut) btn(50, 256, 140, 34, pause.sure ? 'Really restart?' : 'Restart', () => { if (!pause.sure) { pause.sure = true; A.wrong(); return; } A.tap(); pause = null; D = null; drag = null; clearSave(); newRun(); }, pause.sure ? '#c9302c' : '#5a4632');
   if (pause.msg) T(pause.msg, 120, 300, { size: 10, col: '#2f6a3f', bold: true, al: 'c', max: 170 });
 }
 
@@ -1889,30 +1903,30 @@ function drawPause() {
 function drawNight() {
   hits = [];
   R(0, 0, W, H, '#1d1510');
-  hud(`${S.week}주 차 ${dow()}일 밤`);
+  hud(`Week ${S.week}, night ${dow()}`);
   R(4, 22, W - 8, 78, '#2f3a32'); R(4, 22, W - 8, 2, '#5a4632'); R(4, 98, W - 8, 2, '#5a4632');
   const left = 7 - dow();
-  T('월세', 10, 25, { size: 11, col: '#cfd8cc' }); N(fmt(S.rent + S.rentExtra), 46, 29, '#f4ebd6', 2);
-  T(left === 0 ? '내일' : `${left + 1}일 뒤`, W - 10, 25, { size: 11, col: left <= 1 ? '#ff8a7a' : '#cfd8cc', al: 'r' });
-  T(`내일 손님 ${expectedCust() >= 12 ? '많음' : expectedCust() >= 8 ? '보통' : '적음'}`, 10, 40, { size: 11, col: '#cfd8cc', max: 224 });
-  T(`유행 ${REC[S.trend].n}${S.special ? ' · 특선 ' + REC[S.special].n : ''}`, 10, 54, { size: 11, col: '#cfd8cc', max: 224 });
+  T('Rent', 10, 25, { size: 11, col: '#cfd8cc' }); N(fmt(S.rent + S.rentExtra), 46, 29, '#f4ebd6', 2);
+  T(left === 0 ? 'Tomorrow' : `In ${left + 1} days`, W - 10, 25, { size: 11, col: left <= 1 ? '#ff8a7a' : '#cfd8cc', al: 'r' });
+  T(expectedCust() >= 12 ? 'Busy day tomorrow' : expectedCust() >= 8 ? 'Normal day tomorrow' : 'Slow day tomorrow', 10, 40, { size: 11, col: '#cfd8cc', max: 224 });
+  T(`Popular: ${REC[S.trend].n}${S.special ? '   Special: ' + REC[S.special].n : ''}`, 10, 54, { size: 11, col: '#cfd8cc', max: 224 });
   const ev = S.event && EVENTS.find(e => e.id === S.event);
   let ly = 68;
   if (ev) { T(ev.t(), 10, ly, { size: 11, col: '#F2C24B', max: 224 }); ly += 14; }
-  if (S.newRec) { T('새 메뉴: ' + REC[S.newRec].n, 10, ly, { size: 11, col: '#9fe0b0', bold: true, max: 224 }); ly += 14; }
+  if (S.newRec) { T('New dish: ' + REC[S.newRec].n, 10, ly, { size: 11, col: '#9fe0b0', bold: true, max: 224 }); ly += 14; }
   if (S.notes.length && ly < 90) T(S.notes.slice(0, 3).join(' · '), 10, ly, { size: 10, col: '#ff8a7a', max: 224 });
-  [['market', '시장'], ['menu', '메뉴'], ['shop', '가게']].forEach(([id, nm], i) => {
+  [['market', 'Market'], ['menu', 'Menu'], ['shop', 'Shop']].forEach(([id, nm], i) => {
     const x = 4 + i * 57, on = page === id;
     R(x, 104, 55, 22, on ? '#8a6a4a' : '#3a2a20'); R(x, 104, 55, 2, on ? '#b08a62' : '#4a3628');
     T(nm, x + 27.5, 106, { size: 12, col: on ? '#fff3d8' : '#b8a88c', bold: true, al: 'c' });
     hit(x, 104, 55, 22, () => { page = id; recView = null; A.tap(); });
   });
-  if (S.newRec && page !== 'menu' && frame % 60 < 45) T('새 메뉴!', 236, 107, { size: 10, col: '#9fe0b0', al: 'r', bold: true });
+  if (S.newRec && page !== 'menu' && frame % 60 < 45) T('New dish', 236, 107, { size: 10, col: '#9fe0b0', al: 'r', bold: true });
   R(0, 126, W, 252, '#2a1d14');
   if (page === 'market') drawMarket(); else if (page === 'shop') drawShop(); else drawMenu();
   const ok = S.known.some(r => canMake(r) > 0);
   R(60, 384, 120, 36, '#6b4a33'); R(62, 386, 116, 32, ok ? '#c9302c' : '#5a4632'); R(62, 386, 116, 2, '#ff6a5a55');
-  T(ok ? '가게 문 열기' : '재료 없음', 120, 392, { size: 13, col: '#fff3d8', bold: true, al: 'c' });
+  T(ok ? 'Open' : 'No ingredients', 120, 392, { size: 13, col: '#fff3d8', bold: true, al: 'c' });
   R(118, 377, 4, 7, '#3a2a20');
   hit(60, 380, 120, 42, () => { if (!ok) { A.wrong(); page = 'market'; return; } A.bell(); startDay(); });
 }
@@ -1933,15 +1947,15 @@ function drawMarket() {
     const pc = S.spike === k ? '#ff8a7a' : afford ? '#F2C24B' : '#8a7a62';
     if (full) {
       T(fmt(p), x + 34, y + 2, { size: 11, col: pc, bold: true, max: 40 });
-      T(`+${I.pack}개`, x + 34, y + 16, { size: 9, col: '#b8a88c', max: 40 });
+      T(`+${I.pack}`, x + 34, y + 16, { size: 9, col: '#b8a88c', max: 40 });
       T(I.n, x + 3, y + 29, { size: 10, col: '#f4ebd6', bold: true, max: I.fresh ? 44 : 70 });
-      if (I.fresh) T('신선', x + 74, y + 30, { size: 9, col: '#7fd99a', al: 'r' });
+      if (I.fresh) T('Fresh', x + 74, y + 30, { size: 9, col: '#7fd99a', al: 'r' });
     } else {
       T(I.n, x + 34, y + 1, { size: 10, col: '#f4ebd6', bold: true, max: 40 });
       T(fmt(p), x + 34, y + ch / 2 + 1, { size: 10, col: pc, bold: true, max: 40 });
       if (I.fresh) R(x + 71, y + 3, 3, 3, '#5CC98A');
     }
-    if (so) { R(x, y, 76, ch, '#000000aa'); T('품절', x + 38, y + ch / 2 - 9, { size: 12, col: '#ff8a7a', bold: true, al: 'c' }); return; }
+    if (so) { R(x, y, 76, ch, '#000000aa'); T('Sold out', x + 38, y + ch / 2 - 9, { size: 12, col: '#ff8a7a', bold: true, al: 'c' }); return; }
     if (!afford) R(x, y, 76, ch, '#00000055');
     hit(x, y, 76, ch, () => { if (buy(k)) { A.coin(); flash(x, y, 76, ch); } else A.wrong(); });
   });
@@ -1955,7 +1969,7 @@ function drawShop() {
     T(it.n, 12, y, { size: 11, col: '#f4ebd6', bold: true, max: 70 });
     for (let k = 0; k < SHOPX.length; k++) R(90 + k * 9, y + 6, 7, 5, k < l ? '#F2C24B' : '#1d1510');
     T(it.d, 12, y + 14, { size: 9, col: '#b8a88c', max: 140 });
-    T(p ? fmt(p) + '원' : '끝', 229, y + 6, { size: 11, col: !p ? '#9fe0b0' : ok ? '#F2C24B' : '#8a7a62', al: 'r', bold: true });
+    T(p ? fmt(p) : 'Max', 229, y + 6, { size: 11, col: !p ? '#9fe0b0' : ok ? '#F2C24B' : '#8a7a62', al: 'r', bold: true });
     hit(6, y, 228, 30, () => { const g = buyShop(it); if (!g) { A.wrong(); return; } flash(6, y, 228, 30); if (g === true) A.coin(); else { A.rent(); shopMsg = { s: `${g.n}, ${g.d}`, t: 0 }; } });
   });
   COMBO.forEach((c, i) => {
@@ -1964,7 +1978,7 @@ function drawShop() {
     T(kn ? c.n : '?', x + 56, y - 1, { size: 9, col: on ? '#F2C24B' : '#8a7a62', bold: true, al: 'c', max: 108 });
     if (kn) T(c.d, x + 56, y + 10, { size: 8, lo: 9.5, col: on ? '#cfe3c4' : '#6b5a48', al: 'c', max: 108 });
   });
-  if (shopMsg) { const k = shopMsg; R(20, 190, 200, 44, '#F2C24B'); R(22, 192, 196, 40, '#2a1d14'); T(k.s, 120, 202, { size: 12, col: '#F2C24B', bold: true, al: 'c', max: 188 }); if (++k.t > 110) shopMsg = null; }
+  if (shopMsg) { flushPix(); const k = shopMsg; R(20, 190, 200, 44, '#F2C24B'); R(22, 192, 196, 40, '#2a1d14'); T(k.s, 120, 202, { size: 12, col: '#F2C24B', bold: true, al: 'c', max: 188 }); if (++k.t > 110) shopMsg = null; }
 }
 let flashes = [];
 function flash(x, y, w, h) { flashes.push({ x, y, w, h, t: 0 }); }
@@ -1973,16 +1987,16 @@ let recView = null;
 function drawRecipe(r) {
   const Rc = REC[r], st = Rc.st, old = S.lastSpecial === r, sp = S.special === r, cw = 54, ch = 47;
   panel(6, 130, 228, 246, '#f4ebd6', '#8a7a62'); R(6, 130, 4, 246, Rc.col);
-  T(Rc.n, 16, 132, { size: 13, col: '#2a1d16', bold: true, max: 140 }); T(fmt(priceOf(r)) + '원', 228, 134, { size: 11, col: '#8a4a20', al: 'r', bold: true });
+  T(Rc.n, 16, 132, { size: 13, col: '#2a1d16', bold: true, max: 140 }); T(fmt(priceOf(r)), 228, 134, { size: 11, col: '#8a4a20', al: 'r', bold: true });
   T(Rc.pastas.map(k => ITEMS[k].n).join(' · '), 16, 151, { size: 10, col: '#6b5a48', max: 212 });
   st.forEach((x, i) => {
     const X0 = 15 + (i % 4) * cw, Y0 = 171 + (i >> 2) * (ch + 2), k = x.a === 'add' ? x.k : x.a === 'pasta' ? Rc.pastas[0] : x.a;
     R(X0, Y0, cw - 2, ch, '#e8dcc0'); T(i + 1, X0 + 3, Y0, { size: 8, lo: 9.5, col: '#a08a6a', bold: true });
     icon(k, X0 + 13, Y0 + 5, 1.6);
-    T(x.a === 'add' ? itemName(k) : { cook: '볶기', pasta: '면', toss: '섞기', off: '불 끄기' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 15, { size: 9, col: '#2a1d16', bold: true, al: 'c', max: cw - 5 });
+    T(x.a === 'add' ? itemName(k) : { cook: 'Cook', pasta: 'Pasta', toss: 'Toss', off: 'Heat off' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 15, { size: 9, col: '#2a1d16', bold: true, al: 'c', max: cw - 5 });
   });
-  btn(16, 340, 100, 30, sp ? '특선 빼기' : old ? '어제 특선' : '특선으로', () => { if (old) { A.wrong(); return; } S.special = sp ? null : r; A.coin(); }, old ? '#a0968c' : '#c9302c');
-  btn(124, 340, 100, 30, '닫기', () => { recView = null; A.tap(); }, '#6b4a33');
+  btn(16, 340, 100, 30, sp ? 'Remove special' : old ? 'Special yesterday' : 'Make it special', () => { if (old) { A.wrong(); return; } S.special = sp ? null : r; A.coin(); }, old ? '#a0968c' : '#c9302c');
+  btn(124, 340, 100, 30, 'Close', () => { recView = null; A.tap(); }, '#6b4a33');
 }
 function drawMenu() {
   if (recView && S.known.includes(recView)) return drawRecipe(recView);
@@ -1995,9 +2009,9 @@ function drawMenu() {
     const sp = S.special === r, old = S.lastSpecial === r;   // 어제 특선은 오늘 못 고른다
     if (sp) { R(x, y, w, 1, '#F2C24B'); R(x, y + rh - 3, w, 1, '#F2C24B'); R(x + w - 1, y, 1, rh - 2, '#F2C24B'); }
     hit(x, y, w, rh - 2, () => { recView = r; A.tap(); });
-    if (sp) T('특선', x + 9 + nw, y + 1, { size: 9, col: '#ff8a7a', bold: true, max: 24 });
-    else if (S.trend === r) T('유행', x + 9 + nw, y + 1, { size: 9, col: '#F2C24B', bold: true, max: 24 });
-    const pr = fmt(priceOf(r)) + '원', ct = mk ? mk + '그릇' : '재료 없음', cc = mk ? '#9fe0b0' : '#ff8a7a', ps = Rc.pastas.map(k => ITEMS[k].n + (MATCH[r] === k && M.found.includes('m:' + r) ? '★' : '')).join(' · ');
+    if (sp) T('Special', x + 9 + nw, y + 1, { size: 9, col: '#ff8a7a', bold: true, max: 24 });
+    else if (S.trend === r) T('Popular', x + 9 + nw, y + 1, { size: 9, col: '#F2C24B', bold: true, max: 24 });
+    const pr = fmt(priceOf(r)), ct = mk ? mk + (mk > 1 ? ' plates' : ' plate') : 'Out of stock', cc = mk ? '#9fe0b0' : '#ff8a7a', ps = Rc.pastas.map(k => ITEMS[k].n + (MATCH[r] === k && M.found.includes('m:' + r) ? '★' : '')).join(' · ');
     if (two) {
       T(pr, x + 7, y + 13, { size: 9, col: '#F2C24B', bold: true }); T(ct, rx, y + 13, { size: 9, col: cc, al: 'r', bold: true });
       T(ps, x + 7, y + 26, { size: 8, lo: 9.5, col: '#b8a88c', max: w - 12 });
@@ -2010,9 +2024,9 @@ function drawMenu() {
   if (S.known.includes('ragu')) {
     const P = REC.ragu.prep, ok = Object.entries(P).every(([k, a]) => has(k) >= a);
     R(6, y, 228, 30, '#3a2618'); icon('ragu', 9, y + 8);
-    T(`라구 끓이기 +${REC.ragu.yield + S.bigPot}인분`, 27, y + 1, { size: 10, col: ok ? '#f4ebd6' : '#8a7a62', bold: true });
+    T(`Cook ragù +${REC.ragu.yield + S.bigPot}`, 27, y + 1, { size: 10, col: ok ? '#f4ebd6' : '#8a7a62', bold: true });
     T(Object.entries(P).map(([k, a]) => `${ITEMS[k].n} ${a}`).join(', '), 27, y + 15, { size: 9, col: '#b8a88c', max: 170 });
-    T('있음 ' + S.ragu, 231, y + 8, { size: 10, col: '#F2C24B', al: 'r' });
+    T('Have ' + S.ragu, 231, y + 8, { size: 10, col: '#F2C24B', al: 'r' });
     hit(6, y, 228, 30, () => { if (prepRagu()) A.splash(); else A.wrong(); });
     y += 34;
   }
@@ -2025,17 +2039,17 @@ function drawSummary() {
   const d = summary, rentDay = dow() === 7, due = S.rent + S.rentExtra;
   const h = 210, y0 = 40 + Math.max(0, 60 - (frame - d.f0) * 3);
   R(40, y0, 160, h, '#fbf6ea'); for (let x = 40; x < 200; x += 6) R(x, y0 + h, 3, 3, '#fbf6ea');
-  T('영수증', 120, y0 + 8, { size: 13, col: '#2a1d16', bold: true, al: 'c' });
-  T(`${S.week}주 차 ${dow()}일`, 120, y0 + 26, { size: 10, col: '#8a7a62', al: 'c' });
-  const rows = [['판 접시', d.served + '개'], ['완벽한 접시', d.perfect + '개'], ['최고 콤보', String(d.maxCombo)], ['놓친 손님', d.left + '명'], ['인기도', S.pop + ' (값 +' + Math.round(fame() * 100) + '%)']];
+  T('Receipt', 120, y0 + 8, { size: 13, col: '#2a1d16', bold: true, al: 'c' });
+  T(`Week ${S.week}, day ${dow()}`, 120, y0 + 26, { size: 10, col: '#8a7a62', al: 'c' });
+  const rows = [['Plates', String(d.served)], ['Perfect', String(d.perfect)], ['Best combo', String(d.maxCombo)], ['Lost customers', String(d.left)], ['Fame', S.pop + ' (prices +' + Math.round(fame() * 100) + '%)']];
   rows.forEach(([a, b], i) => { T(a, 52, y0 + 46 + i * 19, { size: 11, col: '#4a3a2a' }); T(b, 188, y0 + 46 + i * 19, { size: 11, col: '#2a1d16', al: 'r' }); });
   R(50, y0 + 146, 140, 1, '#2a1d16');
-  T('오늘 매출', 52, y0 + 152, { size: 12, col: '#2a1d16', bold: true }); N(fmt(d.earned), 188, y0 + 157, '#2a1d16', 2, 'r');
-  T('잔고', 52, y0 + 178, { size: 11, col: '#4a3a2a' }); N(fmt(S.money), 188, y0 + 183, '#c9302c', 1, 'r');
-  if (rentDay) T(S.money >= due ? '오늘 월세' : `${fmt(due - S.money)}원 부족`, 120, 270, { size: 12, col: S.money >= due ? '#F2C24B' : '#ff8a7a', bold: true, al: 'c' });
-  else T(`월세 ${fmt(due)}원 · ${7 - dow()}일 남음`, 120, 270, { size: 11, col: '#bfb39a', al: 'c' });
+  T('Sales', 52, y0 + 152, { size: 12, col: '#2a1d16', bold: true }); N(fmt(d.earned), 188, y0 + 157, '#2a1d16', 2, 'r');
+  T('Cash', 52, y0 + 178, { size: 11, col: '#4a3a2a' }); N(fmt(S.money), 188, y0 + 183, '#c9302c', 1, 'r');
+  if (rentDay) T(S.money >= due ? 'Rent is due' : `${fmt(due - S.money)} short`, 120, 270, { size: 12, col: S.money >= due ? '#F2C24B' : '#ff8a7a', bold: true, al: 'c' });
+  else T(`Rent ${fmt(due)} in ${7 - dow()} ${dow() === 6 ? 'day' : 'days'}`, 120, 270, { size: 11, col: '#bfb39a', al: 'c' });
   (d.gift || []).forEach((g, i) => T(g, 120, 290 + i * 17, { size: 11, col: '#f0b0c8', bold: true, al: 'c', max: 230 }));
-  T('계속', 120, 400, { size: 10, col: '#a8987e', al: 'c' });
+  T('Next', 120, 400, { size: 10, col: '#a8987e', al: 'c' });
   hit(0, 0, W, H, () => { A.tap(); if (rentDay) { dlg = { step: 0, ok: S.money >= due, due }; scene = 'rent'; } else nextNight(); });
 }
 function drawRent() {
@@ -2043,9 +2057,9 @@ function drawRent() {
   R(0, 0, W, H, '#1d1510');
   R(0, 210, W, 70, '#2a1d14');
   landlord(90, 120, 6);
-  const lines = [...SAY.landlord, `월세 ${fmt(dlg.due)}원.`, ...(dlg.ok ? SAY.landlordPay : S.defer ? SAY.landlordDefer : SAY.landlordFail)];
-  const s = lines[Math.min(dlg.step, lines.length - 1)].replace('{next}', fmt(r1000(S.rent * C.rentMul)) + '원').replace('{short}', fmt(dlg.due - S.money) + '원');
-  R(10, 300, 220, 70, '#f4ebd6'); R(10, 300, 220, 3, '#8a6a4a'); T('건물주', 18, 306, { size: 10, col: '#8a6a4a', bold: true });
+  const lines = [...SAY.landlord, `${fmt(dlg.due)}, please.`, ...(dlg.ok ? SAY.landlordPay : S.defer ? SAY.landlordDefer : SAY.landlordFail)];
+  const s = lines[Math.min(dlg.step, lines.length - 1)].replace('{next}', fmt(r1000(S.rent * C.rentMul))).replace('{short}', fmt(dlg.due - S.money));
+  R(10, 300, 220, 70, '#f4ebd6'); R(10, 300, 220, 3, '#8a6a4a'); T('Landlord', 18, 306, { size: 10, col: '#8a6a4a', bold: true });
   wrap(s, 200, 13).forEach((l, i) => T(l, 18, 322 + i * 19, { size: 13, col: '#2a1d16' }));
   if (Math.floor(frame / 20) % 2) R(216, 360, 6, 4, '#8a6a4a');
   hit(0, 0, W, H, () => {
@@ -2056,21 +2070,21 @@ function drawRent() {
 function drawPick() {
   hits = []; R(0, 0, W, H, '#1d1510');
   const n = 2 + (hasMeta('slot') ? 1 : 0), ks = metaPool().filter(easyStart), rh = Math.min(38, Math.floor(320 / Math.ceil(ks.length / 2)));
-  T(`시작 메뉴 ${pickSel.length}/${n}`, 120, 16, { size: 14, col: '#F2C24B', bold: true, al: 'c' });
+  T(`Starting dishes ${pickSel.length}/${n}`, 120, 16, { size: 14, col: '#F2C24B', bold: true, al: 'c' });
   ks.forEach((q, i) => {
     const x = 6 + (i % 2) * 115, y = 46 + (i >> 1) * rh, on = pickSel.includes(q);
     R(x, y, 113, rh - 3, on ? '#c9302c' : '#4a3424'); R(x, y, 3, rh - 3, REC[q].col);
     T(REC[q].n, x + 58, y + (rh - 3) / 2 - 8, { size: 11, col: '#fff3d8', bold: true, al: 'c', max: 102 });
     hit(x, y, 113, rh - 3, () => { if (on) pickSel = pickSel.filter(k => k !== q); else if (pickSel.length < n) pickSel.push(q); else { A.wrong(); return; } A.tap(); });
   });
-  btn(60, 384, 120, 34, '시작', () => { if (pickSel.length < n) { A.wrong(); return; } A.bell(); freshRun(pickSel); page = 'market'; nightStart(true); }, pickSel.length === n ? '#c9302c' : '#5a4632');
+  btn(60, 384, 120, 34, 'Start', () => { if (pickSel.length < n) { A.wrong(); return; } A.bell(); freshRun(pickSel); page = 'market'; nightStart(true); }, pickSel.length === n ? '#c9302c' : '#5a4632');
 }
 function drawPerk() {
   hits = [];
   R(0, 0, W, H, '#1d1510');
-  T(`${S.week}주 차 끝`, 120, 24, { size: 16, col: '#F2C24B', bold: true, al: 'c' });
-  T(`다음 주 월세 ${fmt(S._next + S.rentExtra)}원 · 남은 돈 ${fmt(S.money)}원`, 120, 48, { size: 10, col: '#bfb39a', al: 'c', max: 232 });
-  T('하나 고르기', 120, 76, { size: 12, col: '#e8dcc0', al: 'c' });
+  T(`Week ${S.week} done`, 120, 24, { size: 16, col: '#F2C24B', bold: true, al: 'c' });
+  T(`Next rent ${fmt(S._next + S.rentExtra)}   Cash ${fmt(S.money)}`, 120, 48, { size: 10, col: '#bfb39a', al: 'c', max: 232 });
+  T('Pick one', 120, 76, { size: 12, col: '#e8dcc0', al: 'c' });
   const four = S._opts.length > 3, gap = four ? 72 : 88, bh = gap - 8;
   S._opts.forEach((p, i) => {
     const y = 98 + i * gap;
@@ -2080,26 +2094,26 @@ function drawPerk() {
     wrap(p.d, 104, 10).forEach((l, k) => T(l, 117, y + 8 + k * 15, { size: 10, col: '#e8dcc0', max: 104 }));
     hit(14, y, 212, bh, () => { A.perfect(); takePerk(p.id); });
   });
-  if (hasMeta('reroll') && !S.rolled) btn(60, 390, 120, 30, '다시 뽑기', () => { S.rolled = true; A.tap(); rollPerks(); }, '#6b4a33');
+  if (hasMeta('reroll') && !S.rolled) btn(60, 390, 120, 30, 'Reroll', () => { S.rolled = true; A.tap(); rollPerks(); }, '#6b4a33');
 }
 function btn(x, y, w, h, s, fn, col = '#c9302c') { R(x, y, w, h, '#3a2618'); R(x + 2, y + 2, w - 4, h - 4, col); R(x + 2, y + 2, w - 4, 2, '#ffffff33'); T(s, x + w / 2, y + h / 2 - 9, { size: 12, col: '#fff3d8', bold: true, al: 'c', max: w - 8 }); hit(x, y, w, h, fn); }
 function drawFacade(closed) {
   const lit = closed || Math.floor(frame / 30) % 7 !== 0;
   drawSpr(sprC('facade|' + (closed ? 1 : 0) + '|' + (lit ? 1 : 0), () => facadePix(closed, lit)), 0, 30);
-  if (closed) { R(40, 110, 160, 30, '#f4ebd6'); R(40, 110, 160, 1, '#ffffff'); R(40, 139, 160, 1, '#c8bca4'); T('임대 문의', 120, 115, { size: 14, col: '#c9302c', bold: true, al: 'c' }); }
+  if (closed) { R(40, 110, 160, 30, '#f4ebd6'); R(40, 110, 160, 1, '#ffffff'); R(40, 139, 160, 1, '#c8bca4'); T('FOR RENT', 120, 115, { size: 14, col: '#c9302c', bold: true, al: 'c' }); }
 }
 function drawOver() {
   hits = [];
   R(0, 0, W, H, '#141018');
   drawFacade(true);
   const weeks = S.week - 1;
-  T('폐업', 120, 190, { size: 20, col: '#ff8a7a', bold: true, al: 'c' });
-  N(String(weeks), 120, 224, '#F2C24B', 5, 'c'); T('주', 120, 252, { size: 12, col: '#e8dcc0', al: 'c' });
-  T(S._newBest ? '최고 기록' : `최고 ${M.best}주`, 120, 272, { size: 11, col: S._newBest ? '#F2C24B' : '#b8a88c', al: 'c', bold: S._newBest });
-  T(`판 그릇 ${S.total.served} · 완벽 ${S.total.perfect} · 최고 콤보 ${S.total.maxCombo}`, 120, 292, { size: 10, col: '#bfb39a', al: 'c', max: 232 });
-  T(`별 ${S._stars}개 받음`, 120, 310, { size: 12, col: '#F2C24B', al: 'c', bold: true });
-  btn(30, 340, 85, 34, '다시', () => { A.tap(); newRun(); });
-  btn(125, 340, 85, 34, `수첩 (별 ${M.stars})`, () => { A.tap(); scene = 'meta'; });
+  T('Closed', 120, 190, { size: 20, col: '#ff8a7a', bold: true, al: 'c' });
+  N(String(weeks), 120, 224, '#F2C24B', 5, 'c'); T(weeks === 1 ? 'week' : 'weeks', 120, 252, { size: 12, col: '#e8dcc0', al: 'c' });
+  T(S._newBest ? 'New best' : `Best: ${M.best}`, 120, 272, { size: 11, col: S._newBest ? '#F2C24B' : '#b8a88c', al: 'c', bold: S._newBest });
+  T(`Plates ${S.total.served}   Perfect ${S.total.perfect}   Best combo ${S.total.maxCombo}`, 120, 292, { size: 10, col: '#bfb39a', al: 'c', max: 232 });
+  T(`+${S._stars} stars`, 120, 310, { size: 12, col: '#F2C24B', al: 'c', bold: true });
+  btn(30, 340, 85, 34, 'Again', () => { A.tap(); newRun(); });
+  btn(125, 340, 85, 34, `Upgrades (${M.stars})`, () => { A.tap(); scene = 'meta'; });
 }
 function drawTitle() {
   hits = [];
@@ -2109,32 +2123,32 @@ function drawTitle() {
   R(0, 180, W, 8, '#3a3a40');
   // 다 먹고 문을 나와 왼쪽으로 걸어가는 손님
   if (frame % 360 < 220) { const t = frame % 360, wx = t < 20 ? 158 : 158 - (t - 20) * .9; drawWalker({ id: 3 + Math.floor(frame / 360) % 5, type: 'normal', shirt: SHIRTS[Math.floor(frame / 360) % SHIRTS.length], hair: HAIRS[Math.floor(frame / 360) % HAIRS.length], skin: SKINS[Math.floor(frame / 360) % SKINS.length] }, Math.round(wx), 154); }
-  T('파스타 시뮬레이터', 120, 194, { size: 16, col: '#F2C24B', al: 'c', bold: true, sh: '#1a0f0a' });
-  T(`최고 ${M.best}주 · 별 ${M.stars}`, 120, 217, { size: 11, col: '#b8a88c', al: 'c', max: 232 });
+  T('Pasta Simulator', 120, 194, { size: 16, col: '#F2C24B', al: 'c', bold: true, sh: '#1a0f0a' });
+  T(`Best ${M.best} ${M.best === 1 ? 'week' : 'weeks'}   Stars ${M.stars}`, 120, 217, { size: 11, col: '#b8a88c', al: 'c', max: 232 });
   const sv = hasSave();
-  if (sv) btn(50, 236, 140, 36, '이어하기', () => { A.tap(); if (!loadRun()) newRun(); });
-  btn(50, sv ? 276 : 248, 140, sv ? 30 : 40, sv ? '새로 시작' : '가게 열기', () => { A.tap(); clearSave(); newRun(); }, sv ? '#8a3a2a' : '#c9302c');
-  btn(50, 312, 140, 28, '요리 연습', () => { A.tap(); startTutorial(); }, '#6b4a33');
-  btn(50, 344, 140, 28, `수첩 (별 ${M.stars})`, () => { A.tap(); scene = 'meta'; }, '#6b4a33');
-  btn(50, 376, 140, 28, `소리 ${A.on ? '켬' : '끔'}`, () => { A.toggle(); A.tap(); }, '#3a2a20');
+  if (sv) btn(50, 236, 140, 36, 'Continue', () => { A.tap(); if (!loadRun()) newRun(); });
+  btn(50, sv ? 276 : 248, 140, sv ? 30 : 40, sv ? 'New game' : 'Play', () => { A.tap(); clearSave(); newRun(); }, sv ? '#8a3a2a' : '#c9302c');
+  btn(50, 312, 140, 28, 'Practice', () => { A.tap(); startTutorial(); }, '#6b4a33');
+  btn(50, 344, 140, 28, `Upgrades (${M.stars})`, () => { A.tap(); scene = 'meta'; }, '#6b4a33');
+  btn(50, 376, 140, 28, `Sound ${A.on ? 'on' : 'off'}`, () => { A.toggle(); A.tap(); }, '#3a2a20');
 }
 function drawMeta() {
   hits = [];
   R(0, 0, W, H, '#1d1510');
   R(12, 12, 216, 360, '#f4ebd6'); for (let y = 53; y < 372; y += 31.5) R(12, y, 216, 1, '#d8cbb0'); R(30, 12, 1, 360, '#e0a0a0');
-  T('수첩', 120, 18, { size: 15, col: '#2a1d16', bold: true, al: 'c' });
-  T(`별 ${M.stars}개`, 120, 37, { size: 10, col: '#8a7a62', al: 'c' });
+  T('Upgrades', 120, 18, { size: 15, col: '#2a1d16', bold: true, al: 'c' });
+  T(`${M.stars} stars`, 120, 37, { size: 10, col: '#8a7a62', al: 'c' });
   META.forEach((m, i) => {
     const y = 55 + i * 31.5, own = hasMeta(m.id), ok = !own && M.stars >= m.cost;
     R(38, y + 4, 12, 12, own ? '#2f5a3f' : '#ffffff'); R(38, y + 4, 12, 1, '#8a7a62');
     if (own) T('v', 44, y + 1, { size: 12, col: '#f4ebd6', al: 'c', bold: true });
     T(m.n, 56, y, { size: 10.5, col: '#2a1d16', bold: true, max: 120 });
     T(m.d, 56, y + 15, { size: 9, col: '#6b5a48', max: 134 });
-    T(own ? '있음' : `별 ${m.cost}`, 220, y + 3, { size: 11, col: own ? '#2f5a3f' : ok ? '#c9302c' : '#b0a088', al: 'r', bold: true });
+    T(own ? 'Owned' : `${m.cost} stars`, 220, y + 3, { size: 11, col: own ? '#2f5a3f' : ok ? '#c9302c' : '#b0a088', al: 'r', bold: true });
     hit(32, y, 196, 30, () => { if (ok) { M.stars -= m.cost; M.bought.push(m.id); saveMeta(); A.perfect(); } else A.wrong(); });
   });
-  btn(30, 384, 85, 32, '처음으로', () => { A.tap(); scene = 'title'; }, '#6b4a33');
-  btn(125, 384, 85, 32, hasSave() ? '이어하기' : '가게 열기', () => { A.tap(); if (!hasSave() || !loadRun()) newRun(); });
+  btn(30, 384, 85, 32, 'Home', () => { A.tap(); scene = 'title'; }, '#6b4a33');
+  btn(125, 384, 85, 32, hasSave() ? 'Continue' : 'Play', () => { A.tap(); if (!hasSave() || !loadRun()) newRun(); });
 }
 
 /* ======================= 입력 ======================= */
@@ -2155,6 +2169,7 @@ cv.addEventListener('pointermove', e => {
   if (!drag) return;
   if (Math.hypot(ptr.x - drag.sx, ptr.y - drag.sy) > 4) drag.moved = true;
   if (drag.kind === 'pan') panMove();
+  if (drag.kind === 'heat' && D) turnDial(drag.pan, ptr);
   if (drag.kind === 'ladle' && !drag.full && D && D.pot && dist(ptr, POT) < POT.r) { drag.full = true; A.splash(); burst(POT.x, POT.y, ['#9fd0ea', '#ffffff'], 6); }
 });
 function endPtr(e, cancel) {
@@ -2170,14 +2185,13 @@ function endPtr(e, cancel) {
 cv.addEventListener('pointerup', e => endPtr(e, false));
 cv.addEventListener('pointercancel', e => endPtr(e, true));
 function dayDown(p) {
-  if (p.y < 19 && p.x < 38) { drag = { kind: 'menu', sx: p.x, sy: p.y }; return; }
+  if (p.y < 19 && p.x < 40) { drag = { kind: 'menu', sx: p.x, sy: p.y }; return; }
   if (D.tut && p.y < 19 && p.x > 176) { drag = { kind: 'skip', sx: p.x, sy: p.y }; return; }
   if (canClose() && inRect(p, EARLY)) { drag = { kind: 'early', sx: p.x, sy: p.y }; return; }
   if (D.tut && (tutIndex() === 0 || tutIndex() === 9)) { drag = { kind: 'tutTap', sx: p.x, sy: p.y }; return; }
   for (const s of shelfLayout()) if (inRect(p, s)) { drag = { kind: s.pasta ? 'pasta' : 'item', k: s.k, sx: p.x, sy: p.y }; A.pick(); return; }
   if (D.cur && D.cur.st === 'wait' && !D.tut && inRect(p, CARD)) { drag = { kind: 'card', sx: p.x, sy: p.y }; return; }
-  const hp = heatHit(PANH, p), hq = heatHit(POTH, p);
-  if (hp >= 0 || hq >= 0) { drag = { kind: 'heat', sx: p.x, sy: p.y }; if (hp >= 0) { if (hp !== D.pan.lv) knob(hp); } else { D.potLv = hq; A.knob(); } return; }
+  if (inDial(PANH, p) || inDial(POTH, p)) { drag = { kind: 'heat', pan: inDial(PANH, p), sx: p.x, sy: p.y }; turnDial(drag.pan, p); return; }
   if (inLadle(p)) { drag = { kind: 'ladle', sx: p.x, sy: p.y, full: false }; A.pick(); return; }
   if (D.pot && inPot(p)) { drag = { kind: 'pot', sx: p.x, sy: p.y }; D.pot.drag = true; A.pick(); return; }
   if (inPan(p)) { drag = { kind: 'pan', sx: p.x, sy: p.y, ly: p.y, dir: 0, run: 0, lift: false }; return; }
@@ -2202,18 +2216,18 @@ function dayUp(p) {
   if (d.kind === 'early') { if (inRect(p, EARLY) && canClose()) earlyClose(); return; }
   if (d.kind === 'tutTap') { if (tutIndex() === 0) D.tut.intro = true; else endTutorial(); A.tap(); return; }
   if (d.kind === 'item' || d.kind === 'pasta') {
-    if (!d.moved) { fx(itemName(d.k) + ' · ' + has(d.k) + '개', '#f4ebd6', d.sx, SHELF_Y - 18); return; }
+    if (!d.moved) { fx(itemName(d.k) + ' x' + has(d.k), '#f4ebd6', d.sx, SHELF_Y - 18); return; }
     if (d.kind === 'item') { if (inPan(p)) panAdd(d.k); }
     else if (inPot(p)) potAdd(d.k);
-    else if (inPan(p)) { fx('면은 냄비부터', '#ff8a7a'); A.wrong(); }
+    else if (inPan(p)) { fx('Boil it first', '#ff8a7a'); A.wrong(); }
   } else if (d.kind === 'plate') {
     if (!d.moved) return;
-    if (p.y < KIT_Y - 2) serve(); else if (inRect(p, TRASH)) { D.plate = null; A.splash(); fx('버림', '#ff8a7a'); }
+    if (p.y < KIT_Y - 2) serve(); else if (inRect(p, TRASH)) { D.plate = null; A.splash(); fx('Thrown out', '#ff8a7a'); }
   } else if (d.kind === 'ladle') { if (d.full && inPan(p)) panAdd('water'); }
   else if (d.kind === 'pot') {
     if (D.pot) D.pot.drag = false;
     if (!d.moved) return;
-    if (inPan(p)) drain(); else if (inRect(p, TRASH)) { dumpPot(); fx('면 버림', '#ff8a7a', POT.x, POT.y - 52); }
+    if (inPan(p)) drain(); else if (inRect(p, TRASH)) { dumpPot(); fx('Thrown out', '#ff8a7a', POT.x, POT.y - 52); }
   } else if (d.kind === 'pan') {
     if (p.y < KIT_Y - 2) { if (plateUp()) serve(); }
     else if (inRect(p, TRASH)) dumpPan();
