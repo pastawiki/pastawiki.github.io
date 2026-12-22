@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#120c08">
 <title>Pasta Simulator</title>
 <style>
+/* PWGame: Pretendard(Copyright (c) 2021 Kil Hyung-jin, SIL Open Font License 1.1, https://openfontlicense.org)에서 영문만 뽑아 폭을 90%로 줄인 글꼴. 어느 기기에서나 같은 크기로 보이게 파일 안에 넣었다 */
+@font-face{font-family:PWGame;font-weight:500;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:PWGame;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAABWcAA0AAAAAKSQAABVGAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAAGlIcKgZgP1NUQVREAIFYCsFMszoBNgIkA4MgC4FSAAQgBYRwByAbWyAjEcHGARDQ2pHsrxJ4EiF+C72MCFXV0KpGWDVd7/SsQ6u6hqdNS+dg2AgFsFPhbHN+sr97fJlxGiHJ7A/83P7PYMDYLqNmocio2Bg9aqwLekFvxAYM2gIUnkKLAlb96Zew80VSvraKV/oCLOT5/z/67fvuea9JfLZwpAHotzyaveWBJ5x4CFH9gdsqsWwpHj7QA6Eb6nFmr3TmnmRcMAQYijJFJ/ADsXQb8qTz12GsAHtk24Hy/wfnhvoD1asNran2r8Q/AHCrsFMEws6Y230uzd03vKTwhW+H5S8AJB2CqxyxCxQQVHXVSE11Dt2MmBC+akKbaT/9fLdlaoEL8NpO7I9rOTsqYrTTwZLAZiFY/V62E6AAIABYG7jkflACBBRsEGr2eAnQEiUam4QVwiMAEU0smpRF08IDVidv8igAWAGC2Nzei9WAf3+sNsFSaADw8SOkbfQaHRfZAbvzfANg+34nmx8dozMa2Oro0YZqeqEmWZtUFVwF4qGdw65/N4C3W/3BgfYW0DfTCoAIgYKCYQOAQBi/XB9PhmoUAPwjxh/KFQqaCyooHNhchBBQbBSxLo7ytuURG+1ZtJuj9eDCFla4eHRZ9IxK1FjjjDcBdk7aIqJIwJAtNz6yVG2MI/h4jTEXXnwpmUf/hM2H4gEglq1GtsVngcKTQUSrUI5McgpCOmxSLGIcXHn0cvFlU5NIVUCmWLQYseJQKWmo5AMAMAAA+A4ABkE9WSHAew98+QBKe6M6jRGj+rBVXuM+VpMLMAv3SypjKmUXB/Sr1gQJzaWkafTLCG3SzUxiEY42LEYzbkESC51SBaTgshRDEb0fs0RSPOKBJS4+dVQAuuC/oijUMHVzSGh2LhVZEge7k9FrMIOXtMjiR1LMulhsaouP4AxcHNAUPTW4oSewCSEQ0Ik+kznPhYtdwvnoxH4q4gp05ohT7zOpxGwxmgO80fz8OMK6YfBg5jAPzE2VpwnRofl5bu1rtLKtgXXHiLqFHfCUtPJtprz/6Ypx9HlljVyhRp7wr/V3hXXLg8gqWoR38msV9KoEa4sxR9jkr5aiMbtKIp+UmJMdFT00VUNFJReMXC+nVdL7Ig1JfxYy6Dk5zQDwDQ4y6bRoMcW6cKegtYi0jFSP62diMdAyGPZHJLJxRoOZhxbh+w0YBI0t/VMLkUFx9/x01ferxC7cEUi1nCYICAVNZju48ayFkAxn2eaItKQM+aWnSIzYSquN6c9kFwrkjCj1Sf8A92I3Dw2KDtCQRAlO2lBzpgj1zoBF3XZKaCO6+MqAYOugqQCNBh/OEJIUyl0l3X/qYeUTEcaReAAL0+Uc9oCqDTnAqtgsYRtxv0vIhbr9uJgGGLnGWFlVLpMAACrPVnpdY72yog2aM/nGEBpuD1EAhrMPQn25LmEC4sdg4UYyuM3NzXTC1sldN3KSBzdqyLAtu4wmgVpJMIM6vfmg3JZjo7hEER0KR170rMTcFw6ksYHAGL/eq3JQrlMMHmX9/bIEyEx0gKU14H1UIGDHSvBQtWNeul/Mqgl1wmibOyzuBo6OYUebzC4ga3qS1ajjEjLIRSpn6qR6zv9UOtwk+cKsSgYNmo5ISiKxy8TKYakB82wl02EhtFDb+nzErdjc06aU1zWWOnU0mMMHcR3+Fa9wNRpV05JSatgUwQBOgK55rxW6f5EBs5ujEO/OYrvbJWFf3VNVEW+n9zxwBrIfQiHzhv3HBjQnTnbJOqTu7lX1MDPh7Gm3ScnBfnAFN3N6mmLWgEGia8M+7FMyskSviqISCC9+LuC7oXhoYar6F31vr8qb2z0YaSpbZGhq4ZU/8cuYN2ZbI2+sLrHFKOUZAwLGN6zDcMpgai7MzBobsE2uq0uLdzf4oD60EpEqGo/l67B1nfjZIYq10Fyzcon3yfmhJi8Ipx39RiqFvmcnaFCKcLa4cdkDG/qA1UfqrjiVM/m4UMUe/F7+wLp19bG2Nf7fFatr6kgXj+q7e6ri/EphSm0MENPxKYTUQFKbRiTQxVlyUFmuAAyfKutqAHRZ0SEV2DHBKMOJEa5SM0PTJmSTNAC0rrnJfFtLfrxlcnzIxdztapyhBF5qLBW7ylMn2gSSacP72b68Ar2UiauZ8GRA+Lo/kYOaMexOhvCS5zInOPw2pztY31CbvjK+wDj65+EGZPYBmU9JYvvL2HgVUkqw+FvEwAFCR9nhzQp+B2ajFA4WuTQRQBfTbacW1eIq2xh0Tc74UosrbezQ/DWueKgAV6vjZTu+jjWvZgWsCWgAG6mEmvuBNa/scej0xQyIHmgpQk3EbNSAm1fEWLO50YcwkItbGHvYVurs2Vmwf2J16LyWk3uoQpm41qhku+CFtq3p0h2G6qITnxf1Bk8cTYrS5UUyZzc8luSHkeWh3bFh0vSQ5DulE/GZpCgVhA4cLxysUN/Zuk09PWjKF9YlSk2I2NUG397z4p/OPWNu49vlT5/vlLmOjQ6+ahr6zXW/m6NMVN2YDM9seGsO5au/2bNH9c2h3DVSm5ybnkcHOfcfDHFWjty+hAc7Kx6bvdJ5jZ4yR8nVzZefz4mceameMEfIxEPogeOFg+bUO1sHVXeGKgzaNhF3k6Ze+YR4+kIPYWHzgdOLTg7LHj7ZJXc/PtL/V9Pgz27dBFe2OM8UraMtfEZMhjPYWZ0zYzLxsMrU6Kgx1tebTN9+Zm6tv6gtv7wJ7xCs4IVQpPIyML4u0XqL2w/N3KftK6eI3OK0T87uwjOGPR4xnwLLT1kXn5hxXrx/Rgp2VvtTyKKo0VOLWOO4M/Z+Dhh56XtjCDdkpOt/+G4exA06wSn3UcL4TsWT5ztlhLHRMfcxNfn86U65+zj2n9uFW03KmeFhQmgKi0AUBhTI1B+Ahf7JxvJfe/vMP003DvBfe8pKkqLKhcKospIE+eVjeIhG/Vd7pKLvR8rClq9FNZ8HaxxNdG1goqpspqe7/LsZ05bMf8kKAyVKx49W5RsjFe95WGKfH/j9c5WpC44QUoBvUuR6VK88S/rqKxhprb/x0Lhz1/PStZO2Q/ZoLivXHCHgGknxyhhKBFNPFhG6/Y+QT13d3rzm1r3yru4fy+pvotbaCWIVucFge8oaOt8zjoz3gpBjHdmx4fd/1u/Z+3p92+87RvADSlZLg1AmZ72MFuUAdKcj7o/lpMQeJglQT6wBTif+weH//ufjt53DOe2fC1zCsTo6b76IRdMYCHQ/jcO+iuya2jpFdXqFS63HDk31TkUB4V9rqBmJ+hTheeMAGo/2PHEAtCeCbrzvnn9wcj6nIOCrVAeunZxPC+IxPUOSNNFROVSUluxD5xAjWSqadQGjKxo6m77ack5SeWD1L++3YqqkIlMIX9cnUPUVH/l8eA92X4d9ui3qNN23HzuW6HiEJjNRxeaTq0venRw3vD/RXCU0xbFkNU4j9tM/MTUKSr9eH96jkbKYOWJKT14epV8jgxSPQ9Ufvu/sX32twHQB3fiuhqwUhkXSteKYvmJDdL9WwqCIgsIV9e/sGssuXDas2/xjV9UHYHqeNL47sdosNVHpqloMEZufC9gIsoEhM8WJKk82F78/diyP0qMRs5gaaXiPXh/er1EwmVoZZTOkLLXWLMx0dLd+21gzd0IVey6RGVWUHZ9A09Niy4E+qohtKExhk/graN8uuOVVD5yX1w782F7zDgJ99Zl3M7tGwsUO8Q9ql9MZScxmbG+lZHu3FLIz7K8UJCvzyvLKPkOYHHEFRVR5os7w59hx49yJJoy9T5EdwZ7GCNvqLs5ou9bfVpmHex/mUro1ovrt3K3Vhm/UiGIFlI1gcWWWbIOwPvqBkrLiwVzlmTUnsc2sIJ0sgkpVR1MKuWA/QMPSsDCTHxzIZgQGBjEDA9jBQQEcaYMCfRWH+4tZEk2rbkrbsVdQ66p48dei0IS64AonvwKlK7YEmbuDknZGHSLSjt9zJpTWKw+W9tOxicNHqbWkWJhZ+3AZ56XvKslnllEE2QtYiSq7LoKTsylNcqjmR9zeTHUOO4JH9lcnDNsejvaTsYJJJD4lJDu566aHBfsMb91gaVmRnV3SSiOpcanRpAIepHhYq9//2NHXT4nlvfWQ5YM0/X3oSvWH8f/lkrfkpLLY2lTKQF4uZQs0bJavI2+tzUDsTjvVMlRmqth8YrXh3cnxwvcnk9E/hoOdrmJqFWQHMsNiItjciM13/n4Uk0Im4znmh5y2f5Q7WLCczSsE+a8r6hJuWf4qgzp0GGPPwngmaqkxRSwjFrzyG0LZHlVEu08Z+LHAbq9NvTUlZXuuZ7a0XFKWDeGMyEgGXUjhL2vxCaPHsPB7fTtWdm+HOkPB0DnF6qZTiqJBu6I3HWoGBJzQC+4Kztj+E2JquSpn2L08L8vvY8o2QpEnkE7SHGkLN3E++qGKsryBPOXZ1Sew61KCtJLIqOjUqKhiLn+onn7J8+30y7AjbFEBbTlyA8EhU4gHoB7T8MO/Ou6e35e9Pzhu/cHJ5SRt2ZFx3OHxZfD2yrnV7is8fb1cbjRcaiB4ey3xJMDq/mfX9/gR/5/9M7IYrVmGTBFxyCOix5LpU6Ebx7cOSEF/7MFWx4nf3K7faMPM/B4N6qnZ1ZLZ0b37X46ulr78bZVtGNm/7+WIFQpxdl/iXZNZLKKYdHfffojmcpEYUH/hMOSyySFkAmE8Aij4YeouRyDWB+VRaTFaTURiUk5MRBEb1WGZnKj8pGOi1HJtdWrCzr4rbe23p7HkuUOQMejqlqAoJCXTiyKpGRhsYnZFpKjhbgM9nxKT7mBPVqeREuJ1YfHKxWjbxqYr0yUb2r4yVp5DVaGktOYKJR+P0yHrs9hdqCxUffP1J+V93fdL19wA+e8+lvNnhSadDnF+Tazn2xr+WwA7qw0YB+158alaCpVpYCRUCyWJ1SVMNh8KEr/+D21hes8xfcuwaR0sde3l+tIfYSP0rH58d11v2/fljTdAfvxVq/bV2X3NX5Q3XUHqcPtihCr/mPQ6U/LX0IO7V5jVTOHVnK8zTLf3Nz25t663D2Y7epP/9hMk1BgYTLqRlVyD4gE7yRO5TIYBU1cLoY+tjmvnht75FIwsAcWGTNG25nwZgmPhS7OS2qXmuuMT+etbJ/Mj0SxNbl82zcbjZEhLvnhbZnXrhefG/s201nLhUW9KQr4hjsEgTLKkJFF1xTFsFqzF67zG4iPSMynxCYSSxFMjMzIj8/chKzIiAzg2b+F1i+71+f3rvjA3XXVqwB2IFSkDY9IbzLTv+pDf87NbKHzLuTrjNLT2NT6+t64P+mY39SS99gPu/IWlmEVnlnCSa4F1l1RdzGYyjOzEaij/CgsQc0ODgjj0E4eRNByyabjk5auE3w+EGVQU9yICC+k9/jqewYF+5CCRe2BwEyLo/H4qy+8SN3/XsMCcEzLBChIROYEpE4PXZwOTxClIiQgU8gPDQgVBJEWQFnyE2isuXMipXXs9p3S8oa7goLZvM5nnpQPOkt+XNPgPcDPbh3R5B7GXsMlB1yxvxAlIgGR1e4Mz4dttyn336u81vs9/O+zsfriEjUS1727j3foYrsM9KUSesn7uVMis/rx573vzi6LpXrJU6xcoND2zPgf//fjEI/b2M0D5//YBaVZu/aqcVUL0Xw/Tpt8fPFKfLqQUWZIE5UePCkyWxBTDwvqpnp/ABVy7fwS3gwKtq1s+Fc6qVfcPlfz/eNzQr0JpiKda5CrnWW5xT3YK1cG+mbT7It+MZJLCjhO3OTyLwlXgmSoNEd4bPkYtOYpE6e8j98Fzf+GDFsiWy0IE3/IB8gBwB5+++vUV2F1/de8VeKeeReMXWa/kRbMuLNPldKoNuKpar/pf5fu9MLUG0dnIgU8+PfrZ0Y36H1xfHHM+jByGK/nrpSebs2RRsgDcQwfzjfZb/+DkwbGKZo341J/NyV7ZV8NCrq/MSkryyr4eHHbVKytmnDZ7xsKbnJjkXT+dDT/1K2d2mAwcKKekpEVfLyB7eYckMrwaFHCw5c0fn+ze9edwi+vYxTqX2d7DkAs7CYJFk/wlh5ZmPWB9Zq0E5lpVYktxqTz5zRlCmJDsdbqC7rf/g3+ArzJWFs54MBWwmbAEtbrMPo4nrKNsEhszrLt0xuKhbMWQLj/9gJqDmRH93uEZFa5KDadqxlaZ7nbcbYmcSh+ixyEhNcsHWcnjydrWm8aSs3Dry/fgQH8P3m1aIzgQjLY1td+Lp2/lgdj7T+/LTa1vWgGrspbOlf5SOl8K2109Ct1NvuWFBI+4ibP/wvaLNQx3InT5dhe6f3ynYeMfEWnLhJ7M5TkrIummuAN/36yk0imaFezl9BXa5ZEp5bFn/r1ZEQcrCq5JyJLU2z84mV/saFu6ve05OKLTLLyxNr1G365jjdZY2CNtOh1ooU3HGd1TyViqiaqkR3toUmgeOVH+gVHLsr+9Va0Kcjayx2qquI7aDeyRXZXMNe7NFA4T2ULk0myngq1fUO2sX4D9rQ8zhukSyFFEBOc25PVa8oKi1i3IPF7d9CPpnJP+xaAwQDY+KNd2w7yeya4mfCwpHQj2owDg8DMW/plMEXXg9g1qFV8Mx+AQZXIb6wiwOxOQLcwzVtpEwJwkEicf8BiyW71M1q/555Y2/MG8st3mip1mmbSsAuVMl91sxMpeCdOVWd+wdiKszF9I0waI2UkTW0hIMXOcgQ4/dnySjYOWJdekSob6UQ7RXrctiT52136GlaqNFCTlCdFrgx57fGulH0ocR/hEknBte3jwmE949ZwgOsz+R26uSWu9tBTJyjaZuUCR9UqyN2H9pRAlcqcNDJiGKwoBmJSxWvu+lEu7/cDGrIUfI9zWNjtRdfO3b1zrIQgDkcAfnNvkX09wdhinpFZZq+u1oCWWliPYo8cXPgo5aQjgoPPO1o+2Rsx6rrfeKmuz+WhtNlCzuw7K4jzWGrab7nEESTK6FQWRtNUGHn8rGkEasHcuiXQqoo4teNG1yw0FhpokW3GAqbvDcYXUUyxmFRpUMSpmUI3oMNlIFBLVEtEmKRPhX2BrmGJIShgT23LpeHKVK6QkKT4iZb5pFfP5RHEoKNfOpNbUDIwsiLjMTMBE9QVFtE4LKouFpEwk3w8xsbRCASISUmCgSqhmUItRERBLkKkgxbSaikuDMD6tZJyFkbktRCCvKRFV6ZByJCG5askbXRXylDGFOkYMSIAgBQYFhUuQgPwKC1KRkPBJsMj3N/RJdcKT4UmZiHmDFB89eRkusXpkusI4EuZ2TJkCAlPmOqG3tTjewoIO) format('woff2')}
 html,body{margin:0;height:100%;background:#120c08;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
@@ -269,30 +272,29 @@ function baked(key, w, h, fn) {
 }
 const snap = v => Math.round(v * PX) / PX;
 function blit(c, x, y) { X.imageSmoothingEnabled = false; X.drawImage(c, snap(x - 1), snap(y - 1), c.width / PX, c.height / PX); }
-const FONT = 'Roboto,"Segoe UI",system-ui,sans-serif';
-// 글자 크기는 코드에 적힌 값의 FS배. 15px 아래는 굵게.
-const FS = 1.25;
-const pxOf = (size, lo = 12) => Math.max(lo, Math.round(size * FS * 2) / 2);
-const fontOf = (size, bold, lo) => `${bold || pxOf(size, lo) < 15 ? 'bold ' : ''}${pxOf(size, lo)}px ${FONT}`;
+const FONT = 'PWGame,Roboto,"Segoe UI",sans-serif';
+// 글자 크기는 네 단계뿐: 작은 글 9.5, 본문 12, 제목 16, 큰 제목 22. 코드에 적힌 size는 어느 단계인지만 정한다.
+// 볼드는 제목(16 이상)과 o.h(버튼, 탭)만. 칸에 안 들어가면 글자를 줄이지 말고 칸을 고친다(넘치면 OVER에 남는다)
+const pxOf = size => size < 10 ? 9.5 : size < 13.5 ? 12 : size < 15.5 ? 16 : 22;
+const fontOf = (size, h) => `${h || pxOf(size) >= 16 ? 700 : 500} ${pxOf(size)}px ${FONT}`;
+const OVER = window.OVER = new Set();
 const MC = document.createElement('canvas').getContext('2d'), TW = new Map();
-function tw(s, size = 12, bold, lo) {
-  s = String(s); const k = s + '|' + size + '|' + (bold ? 1 : 0) + '|' + lo; let w = TW.get(k);
-  if (w === undefined) { MC.font = fontOf(size, bold, lo); w = Math.ceil(MC.measureText(s).width) + 1; if (TW.size > 2000) TW.clear(); TW.set(k, w); }
+function tw(s, size = 12, h) {
+  s = String(s); const f = fontOf(size, h), k = f + '|' + s; let w = TW.get(k);
+  if (w === undefined) { MC.font = f; w = Math.ceil(MC.measureText(s).width * 2) / 2; if (TW.size > 2000) TW.clear(); TW.set(k, w); }
   return w;
 }
-// o.max: 이 폭을 넘으면 글자를 줄여서 맞춘다
-// 글자 위쪽 정렬: 폰마다 글꼴 높이가 달라서 'top' 기준선 대신 '가'의 실제 높이로 가운데를 맞춘다
 const ASC = new Map();
 function ascOf(font) { let a = ASC.get(font); if (a === undefined) { MC.font = font; const m = MC.measureText('H0'); a = [m.actualBoundingBoxAscent || 0, m.actualBoundingBoxDescent || 0]; ASC.set(font, a); } return a; }
+if (document.fonts && document.fonts.load) Promise.all([500, 700].map(w => document.fonts.load(w + ' 12px PWGame'))).then(() => { TW.clear(); ASC.clear(); }).catch(() => { });
 function T(s, x, y, o = {}) {
-  s = String(s); let size = o.size || 12, lo = o.lo, w = tw(s, size, o.bold, lo), sx = 1;
-  if (o.max && w > o.max) { lo = Math.min(lo || 9.5, 9.5); size = size * o.max / w; w = tw(s, size, o.bold, lo); }
-  if (o.max && w > o.max) { sx = o.max / w; w = o.max; }
+  s = String(s); const size = o.size || 12, w = tw(s, size, o.h);
+  if (o.max && w > o.max + .5) OVER.add(`${s} ${w}>${o.max}`);
   const col = o.col || '#f4ebd6';
   let dx = x; if (o.al === 'c') dx = x - w / 2; else if (o.al === 'r') dx = x - w;
-  const font = fontOf(size, o.bold, lo), sh = o.sh, fp = pxOf(size, lo), [as, ds] = ascOf(font), by = y + (fp + as - ds) / 2;
+  const font = fontOf(size, o.h), sh = o.sh, box = o.lo || Math.max(12, size * 1.25), [as, ds] = ascOf(font), by = y + (box + as - ds) / 2;
   TQ.push(() => {
-    Y.save(); Y.font = font; Y.textBaseline = 'alphabetic'; Y.textAlign = 'left'; Y.translate(dx, by); if (sx !== 1) Y.scale(sx, 1);
+    Y.save(); Y.font = font; Y.textBaseline = 'alphabetic'; Y.textAlign = 'left'; Y.translate(dx, by);
     if (sh) { Y.fillStyle = sh; Y.fillText(s, .8, .8); } Y.fillStyle = col; Y.fillText(s, 0, 0); Y.restore();
   });
   return w;
@@ -306,7 +308,7 @@ const DG = { '0': '111101101101111', '1': '010110010010111', '2': '1110011111001
 function N(s, x, y, col, sc = 1, al = 'l') {
   s = String(s);
   if (sc === 1) return T(s, x, y - 3.5, { size: 10, col, al: al === 'l' ? undefined : al, bold: true });
-  if (sc <= 3) return T(s, x, y - sc * 1.6, { size: sc * 4.6, col, al: al === 'l' ? undefined : al, bold: true });
+  if (sc <= 3) return T(s, x, y - sc * 1.6, { size: 11, col, al: al === 'l' ? undefined : al, bold: true });
   const w = s.length * 4 * sc - sc; let dx = al === 'r' ? x - w : al === 'c' ? x - Math.floor(w / 2) : x;
   X.fillStyle = col; dx = Math.round(dx); y = Math.round(y);
   for (const ch of s) { const g = DG[ch]; if (g) for (let i = 0; i < 15; i++) if (g[i] === '1') X.fillRect(dx + (i % 3) * sc, y + Math.floor(i / 3) * sc, sc, sc); dx += 4 * sc; }
@@ -1021,11 +1023,16 @@ function freshRun(sel) {
     total: { served: 0, earned: 0, perfect: 0, left: 0, maxCombo: 0 },
     pool: metaPool()
   };
-  // 판마다 메뉴 10개를 무작위로 뽑는다. 재료 종류는 21개까지(선반 다섯 줄). 시작 메뉴는 그중 9단계 이하
-  const all = shuffle(S.pool.slice()), set = [], ing = new Set(), nStart = 2 + (hasMeta('slot') ? 1 : 0);
-  const fit = q => { const n = new Set([...ing, ...REC[q].use, ...Object.keys(REC[q].prep || {})]); if (n.size > 21) return false; n.forEach(k => ing.add(k)); set.push(q); return true; };
-  const start = sel ? sel.slice() : all.filter(easyStart).slice(0, nStart); start.forEach(fit);
-  for (const q of all) if (set.length < 10 && !set.includes(q)) fit(q);
+  // 판마다 메뉴 10개를 무작위로 뽑는다. 재료 종류는 20개까지(선반 다섯 줄). 시작 메뉴는 그중 9단계 이하
+  const nStart = 2 + (hasMeta('slot') ? 1 : 0), avail = S.pool.slice(); let set = [], start = [];
+  // 재료 제한 때문에 메뉴가 적게 뽑히면 다시 뽑는다
+  for (let t = 0; t < 60 && set.length < 10; t++) {
+    const all = shuffle(avail.slice()), got = [], ing = new Set();
+    const fit = q => { const n = new Set([...ing, ...REC[q].use, ...Object.keys(REC[q].prep || {})]); if (n.size > 20 && got.length >= nStart) return; n.forEach(k => ing.add(k)); got.push(q); };
+    const st = sel ? sel.slice() : all.filter(easyStart).slice(0, nStart); st.forEach(fit);
+    for (const q of all) if (got.length < 10 && !got.includes(q)) fit(q);
+    if (got.length > set.length) { set = got; start = st; }
+  }
   S.pool = set; start.forEach(q => learnStart(q)); S.order = set.filter(q => !start.includes(q));
   // 수첩
   if (hasMeta('lv')) set.forEach(q => S.dish[q] = 5);
@@ -1436,8 +1443,12 @@ function turnDial(pan, p) { const lv = dialLv(pan ? PANH : POTH, p); if (lv < 0)
 function shelfLayout() {
   const ks = Object.keys(ITEMS).filter(k => ITEMS[k].pasta ? has(k) > 0 || (D && D.cur && D.cur.pasta === k) : S.known.some(r => REC[r].use.includes(k)));
   if (S.known.includes('ragu')) ks.push('ragu');
-  const cols = ks.length > 25 ? 6 : 5, cwid = 237 / cols, rows = Math.max(1, Math.ceil(ks.length / cols)), rh = Math.min(35, Math.floor((H - SHELF_Y - 4) / rows));
-  return ks.map((k, i) => ({ k, pasta: !!(ITEMS[k] && ITEMS[k].pasta), x: 2 + (i % cols) * cwid, y: SHELF_Y + 4 + Math.floor(i / cols) * rh, w: cwid - 1.5, h: rh - 2, big: rh >= 33 }));
+  // 칸 폭은 이름에 맞춘다. 한 줄에 들어가는 만큼 놓고 남는 폭은 고르게 나눈다
+  const rowsL = [[]]; let u = 0;
+  ks.forEach(k => { const w = Math.max(36, tw(shortName(k), 9) + 5); if (u + w > 237) { rowsL.push([]); u = 0; } rowsL[rowsL.length - 1].push([k, w]); u += w; });
+  const rh = Math.min(35, Math.floor((H - SHELF_Y - 4) / rowsL.length)), out = [];
+  rowsL.forEach((row, ri) => { const sum = row.reduce((a, q) => a + q[1], 0), ex = Math.min(9, (237 - sum) / row.length); let x = 2; row.forEach(([k, w]) => { out.push({ k, pasta: !!(ITEMS[k] && ITEMS[k].pasta), x, y: SHELF_Y + 4 + ri * rh, w: w + ex - 1.5, h: rh - 2, big: rh >= 33 }); x += w + ex; }); });
+  return out;
 }
 // 만들 수 있는 메뉴가 하나도 없으면 조기 마감
 const EARLY = { x: 4, y: 100, w: 66, h: 17 };
@@ -1466,16 +1477,16 @@ function drawDay() {
   if (canClose()) { const e = EARLY, bl = (frame >> 4) % 2; R(e.x, e.y, e.w, e.h, '#3a2618'); R(e.x + 1, e.y + 1, e.w - 2, e.h - 2, bl ? '#c9302c' : '#b02a26'); R(e.x + 1, e.y + 1, e.w - 2, 1, '#ffffff44'); T('Close early', e.x + e.w / 2, e.y + 3, { size: 9, col: '#fff3d8', bold: true, al: 'c' }); }
   // 주문 말풍선 + 참을성
   if (c && c.st === 'wait') {
-    const v = D.V.get(c.id), bx = 50, by = 21;
+    const v = D.V.get(c.id), bx = 42, by = 21;
     if (!v.walking) {
       const cr = c.type === 'critic';
-      panel(bx, by, 97, 38, cr ? '#2b2b2b' : '#fffaf0', '#c9b89a');
+      panel(bx, by, 105, 38, cr ? '#2b2b2b' : '#fffaf0', '#c9b89a');
       R(bx + 3, by + 3, 3, 32, REC[c.order].col);
-      T(REC[c.order].n, bx + 9, by + 2, { size: 11, col: cr ? '#F2C24B' : '#2a1d16', bold: true, max: 85 });
-      T(ITEMS[c.pasta].n, bx + 9, by + 18, { size: 10, col: cr ? '#e8dcc0' : '#8a4a20', bold: true, max: 85 });
-      const r = Math.max(0, 1 - c.food / c.patMax); R(bx + 9, by + 34, 83, 2, '#00000022'); R(bx + 9, by + 34, Math.round(83 * r), 2, r > .5 ? '#5CC98A' : r > .25 ? '#e0a020' : '#E5675C');
+      T(REC[c.order].n, bx + 9, by + 2, { size: 9, col: cr ? '#F2C24B' : '#2a1d16', max: 93 });
+      T(ITEMS[c.pasta].n, bx + 9, by + 18, { size: 10, col: cr ? '#e8dcc0' : '#8a4a20', max: 93 });
+      const r = Math.max(0, 1 - c.food / c.patMax); R(bx + 9, by + 34, 91, 2, '#00000022'); R(bx + 9, by + 34, Math.round(91 * r), 2, r > .5 ? '#5CC98A' : r > .25 ? '#e0a020' : '#E5675C');
       if (c.reg) {
-        T(regOf(c).n, 3, 20, { size: 9, col: '#f0b0c8', bold: true, sh: '#1a0f0a', max: 45 });
+        T(regOf(c).n, 3, 20, { size: 9, col: '#f0b0c8', bold: true, sh: '#1a0f0a', max: 38 });
         for (let i = 0; i < C.hearts; i++) { const on = i < (S.reg[c.reg] || 0), hx = 4 + i * 9, col = on ? '#E5675C' : '#1a0f0a'; R(hx, 35, 2, 2, col); R(hx + 4, 35, 2, 2, col); R(hx, 36, 6, 2, col); R(hx + 1, 38, 4, 1, col); R(hx + 2, 39, 2, 1, col); }
       }
       if (cr) T('Critic', bx - 3, by + 2, { size: 9, col: '#F2C24B', al: 'r', bold: true, sh: '#1a0f0a' });
@@ -1549,12 +1560,11 @@ function drawCard() {
   const Rc = REC[c.order], st = stepsOf(), P = D.pan, hide = cardHidden(c);
   if (hide) {   // 덮은 카드: 이름만
     panel(k.x, k.y, k.w, k.h, '#b02018', '#7a140e'); R(k.x + 4, k.y + 4, k.w - 8, 1, '#e0a0a0'); R(k.x + 4, k.y + k.h - 5, k.w - 8, 1, '#e0a0a0'); R(k.x + 4, k.y + 4, 1, k.h - 8, '#e0a0a0'); R(k.x + k.w - 5, k.y + 4, 1, k.h - 8, '#e0a0a0');
-    T(Rc.n, k.x + k.w / 2, k.y + 38, { size: 11, col: '#fff3d8', bold: true, al: 'c', max: k.w - 14 }); return;
+    wrap(Rc.n, k.w - 16, 11).forEach((l, i, a) => T(l, k.x + k.w / 2, k.y + 41 + (i - (a.length - 1) / 2) * 15, { size: 11, col: '#fff3d8', al: 'c' })); return;
   }
   panel(k.x, k.y, k.w, k.h, '#f4ebd6', '#8a7a62');
   if (!D.tut) for (let i = 0; i < 8; i++) R(k.x + k.w - 1 - i, k.y + k.h - 8 + i, i + 1, 1, '#c9b89a');   // 접힌 귀퉁이
-  T(Rc.n, k.x + 4, k.y + 1, { size: 10, col: '#2a1d16', bold: true, max: k.w - 8 });
-  const col = st.length > 9 ? 4 : 3, cw = col === 4 ? 20 : 27, chh = 23, ox = k.x + 3, oy = k.y + 19;
+  const col = st.length > 9 ? 4 : 3, cw = col === 4 ? 20 : 27, chh = 23, ox = k.x + 3, oy = k.y + 11;
   st.forEach((s, i) => {
     const x = ox + (i % col) * (cw + (col === 4 ? .5 : 1)), y = oy + Math.floor(i / col) * (chh + 1), done = i < P.step, cur = i === P.step;
     R(x, y, cw, chh, done ? '#cfe3c4' : cur ? '#fff3b0' : '#e8dcc0');
@@ -1833,16 +1843,15 @@ function drawBurner(p, rad, lv) {
 function drawKnob() { drawDial(POTH, D.potLv, 'pot'); drawDial(PANH, D.pan.lv, 'pan'); }
 function drawShelf() {
   R(0, SHELF_Y, W, H - SHELF_Y, '#6b4a33'); R(0, SHELF_Y, W, 3, '#8a6a4a');
-  const L = shelfLayout(), fitAll = 9.5;
+  const L = shelfLayout();
   L.forEach(s => {
     const n = has(s.k), empty = n < 1, want = D.cur && D.cur.st === 'wait' && s.k === D.cur.pasta;
     R(s.x, s.y, s.w, s.h, drag && drag.moved && drag.k === s.k ? '#8a6a4a' : s.pasta ? '#4a3424' : '#5a3e2a');
     if (want) { R(s.x, s.y, s.w, 1, '#F2C24B'); R(s.x, s.y + s.h - 1, s.w, 1, '#F2C24B'); R(s.x, s.y, 1, s.h, '#F2C24B'); R(s.x + s.w - 1, s.y, 1, s.h, '#F2C24B'); }
     // 위: 아이콘(가운데)과 개수(오른쪽 위), 아래: 이름. 칸이 낮으면 글자를 줄인다
-    const nm = shortName(s.k), lh = Math.min(s.big ? 11 : 9.5, fitAll), ih = s.h - (s.big ? 12 : 9.5), sc = s.big && ih >= 20 ? 1.25 : 1, isz = 16 * sc;
-    icon(s.k, s.x + (s.w - isz) / 2 + sc, s.y + Math.max(0, (ih - isz) / 2) + sc, sc);
-    T(String(n), s.x + s.w - 1, s.y, { size: 7.6, lo: 9.5, col: empty ? '#ff8a7a' : '#f4ebd6', al: 'r', bold: true, sh: '#1a0f0a' });
-    T(nm, s.x + s.w / 2, s.y + s.h - (s.big ? 12 : 9.5) + ((s.big ? 12 : 9.5) - lh) / 2, { size: lh / FS, lo: lh, col: s.pasta ? '#F2C24B' : '#f4ebd6', al: 'c', bold: true, max: s.w - 2 });
+    icon(s.k, s.x + (s.w - 16) / 2 + (s.big ? 0 : 1), s.y + (s.big ? 3 : 0) + 1);
+    T(String(n), s.x + s.w - 2, s.y, { size: 9, lo: 10, col: empty ? '#ff8a7a' : '#f4ebd6', al: 'r', sh: '#1a0f0a' });
+    T(shortName(s.k), s.x + s.w / 2, s.y + s.h - (s.big ? 11 : 10), { size: 9, lo: 10, col: s.pasta ? '#F2C24B' : '#f4ebd6', al: 'c', max: s.w - 1, sh: '#2a1a10' });
     if (empty) R(s.x, s.y, s.w, s.h, '#00000077');
   });
 }
@@ -1906,19 +1915,15 @@ function drawNight() {
   hud(`Week ${S.week}, night ${dow()}`);
   R(4, 22, W - 8, 78, '#2f3a32'); R(4, 22, W - 8, 2, '#5a4632'); R(4, 98, W - 8, 2, '#5a4632');
   const left = 7 - dow();
-  T('Rent', 10, 25, { size: 11, col: '#cfd8cc' }); N(fmt(S.rent + S.rentExtra), 46, 29, '#f4ebd6', 2);
-  T(left === 0 ? 'Tomorrow' : `In ${left + 1} days`, W - 10, 25, { size: 11, col: left <= 1 ? '#ff8a7a' : '#cfd8cc', al: 'r' });
-  T(expectedCust() >= 12 ? 'Busy day tomorrow' : expectedCust() >= 8 ? 'Normal day tomorrow' : 'Slow day tomorrow', 10, 40, { size: 11, col: '#cfd8cc', max: 224 });
-  T(`Popular: ${REC[S.trend].n}${S.special ? '   Special: ' + REC[S.special].n : ''}`, 10, 54, { size: 11, col: '#cfd8cc', max: 224 });
+  T('Rent ' + fmt(S.rent + S.rentExtra), 10, 24, { size: 12, col: '#f4ebd6' });
+  T(left === 0 ? 'Tomorrow' : `In ${left + 1} days`, W - 10, 24, { size: 12, col: left <= 1 ? '#ff8a7a' : '#cfd8cc', al: 'r' });
   const ev = S.event && EVENTS.find(e => e.id === S.event);
-  let ly = 68;
-  if (ev) { T(ev.t(), 10, ly, { size: 11, col: '#F2C24B', max: 224 }); ly += 14; }
-  if (S.newRec) { T('New dish: ' + REC[S.newRec].n, 10, ly, { size: 11, col: '#9fe0b0', bold: true, max: 224 }); ly += 14; }
-  if (S.notes.length && ly < 90) T(S.notes.slice(0, 3).join(' · '), 10, ly, { size: 10, col: '#ff8a7a', max: 224 });
+  [[expectedCust() >= 12 ? 'Busy day tomorrow' : expectedCust() >= 8 ? 'Normal day tomorrow' : 'Slow day tomorrow', '#cfd8cc'], [`Popular: ${REC[S.trend].n}`, '#cfd8cc'], S.special && [`Special: ${REC[S.special].n}`, '#ff8a7a'], ev && [ev.t(), '#F2C24B'],
+    S.newRec && ['New dish: ' + REC[S.newRec].n, '#9fe0b0'], S.notes.length && [S.notes.slice(0, 2).join(', '), '#ff8a7a']].filter(Boolean).slice(0, 5).forEach(([t, c], i) => T(t, 10, 40 + i * 11.5, { size: 9, lo: 11, col: c, max: 224 }));
   [['market', 'Market'], ['menu', 'Menu'], ['shop', 'Shop']].forEach(([id, nm], i) => {
     const x = 4 + i * 57, on = page === id;
     R(x, 104, 55, 22, on ? '#8a6a4a' : '#3a2a20'); R(x, 104, 55, 2, on ? '#b08a62' : '#4a3628');
-    T(nm, x + 27.5, 106, { size: 12, col: on ? '#fff3d8' : '#b8a88c', bold: true, al: 'c' });
+    T(nm, x + 27.5, 108, { size: 12, h: 1, col: on ? '#fff3d8' : '#b8a88c', bold: true, al: 'c' });
     hit(x, 104, 55, 22, () => { page = id; recView = null; A.tap(); });
   });
   if (S.newRec && page !== 'menu' && frame % 60 < 45) T('New dish', 236, 107, { size: 10, col: '#9fe0b0', al: 'r', bold: true });
@@ -1926,38 +1931,28 @@ function drawNight() {
   if (page === 'market') drawMarket(); else if (page === 'shop') drawShop(); else drawMenu();
   const ok = S.known.some(r => canMake(r) > 0);
   R(60, 384, 120, 36, '#6b4a33'); R(62, 386, 116, 32, ok ? '#c9302c' : '#5a4632'); R(62, 386, 116, 2, '#ff6a5a55');
-  T(ok ? 'Open' : 'No ingredients', 120, 392, { size: 13, col: '#fff3d8', bold: true, al: 'c' });
+  T(ok ? 'Open' : 'No ingredients', 120, 394, { size: 13, h: 1, col: '#fff3d8', bold: true, al: 'c' });
   R(118, 377, 4, 7, '#3a2a20');
   hit(60, 380, 120, 42, () => { if (!ok) { A.wrong(); page = 'market'; return; } A.bell(); startDay(); });
 }
 // 시장엔 아는 메뉴 재료와 가진 재료만 나온다
 let mkY = 0, mkMax = 0;
 function drawMarket() {
-  const ks = Object.keys(ITEMS).filter(k => usedByKnown(k) || has(k) > 0);
-  const rows = Math.ceil(ks.length / 3), ch = rows <= 5 ? 46 : 33, full = ch >= 44, vis = Math.floor(248 / (ch + 2)), over = Math.max(0, rows - vis);
+  const ks = Object.keys(ITEMS).filter(k => usedByKnown(k) || has(k) > 0), ch = 33, rows = Math.ceil(ks.length / 2), vis = 7, over = Math.max(0, rows - vis);
   mkMax = over * (ch + 2); mkY = Math.max(0, Math.min(mkMax, mkY)); const top = Math.round(mkY / (ch + 2));
   if (over) { R(237, 130, 2, 244, '#1d1510'); R(237, 130 + 244 * top / rows, 2, 244 * vis / rows, '#F2C24B'); }
   ks.forEach((k, i0) => {
-    const i = i0 - top * 3; if (i < 0 || i >= vis * 3) return;
-    const x = 4 + (i % 3) * 78, y = 130 + Math.floor(i / 3) * (ch + 2), I = ITEMS[k], so = S.soldout[k], p = S.prices[k], afford = S.money >= p;
-    R(x, y, 76, ch, '#4a3424'); R(x, y + ch - 2, 76, 2, '#3a2618');
-    const iy = full ? y + 1 : y + Math.floor((ch - 28) / 2);
-    icon(k, x + 2, iy, 2);
-    R(x + 18, iy + 16, 14, 12, '#1d1510'); T(String(has(k)), x + 31, iy + 15, { size: 9, col: has(k) ? '#f4ebd6' : '#ff8a7a', al: 'r', max: 13 });
-    const pc = S.spike === k ? '#ff8a7a' : afford ? '#F2C24B' : '#8a7a62';
-    if (full) {
-      T(fmt(p), x + 34, y + 2, { size: 11, col: pc, bold: true, max: 40 });
-      T(`+${I.pack}`, x + 34, y + 16, { size: 9, col: '#b8a88c', max: 40 });
-      T(I.n, x + 3, y + 29, { size: 10, col: '#f4ebd6', bold: true, max: I.fresh ? 44 : 70 });
-      if (I.fresh) T('Fresh', x + 74, y + 30, { size: 9, col: '#7fd99a', al: 'r' });
-    } else {
-      T(I.n, x + 34, y + 1, { size: 10, col: '#f4ebd6', bold: true, max: 40 });
-      T(fmt(p), x + 34, y + ch / 2 + 1, { size: 10, col: pc, bold: true, max: 40 });
-      if (I.fresh) R(x + 71, y + 3, 3, 3, '#5CC98A');
-    }
-    if (so) { R(x, y, 76, ch, '#000000aa'); T('Sold out', x + 38, y + ch / 2 - 9, { size: 12, col: '#ff8a7a', bold: true, al: 'c' }); return; }
-    if (!afford) R(x, y, 76, ch, '#00000055');
-    hit(x, y, 76, ch, () => { if (buy(k)) { A.coin(); flash(x, y, 76, ch); } else A.wrong(); });
+    const i = i0 - top * 2; if (i < 0 || i >= vis * 2) return;
+    const w = 114, x = 4 + (i % 2) * (w + 2), y = 130 + (i >> 1) * (ch + 2), I = ITEMS[k], p = S.prices[k], afford = S.money >= p;
+    R(x, y, w, ch, '#4a3424'); R(x, y + ch - 2, w, 2, '#3a2618');
+    icon(k, x + 4, y + 4, 1.5);
+    T(I.n, x + 32, y + 1, { size: 11, col: '#f4ebd6', max: w - 34 });
+    T(fmt(p), x + 32, y + 16, { size: 11, col: S.spike === k ? '#ff8a7a' : afford ? '#F2C24B' : '#8a7a62' });
+    T(`+${I.pack}`, x + 68, y + 16, { size: 9, lo: 13, col: '#b8a88c' });
+    T('x' + has(k), x + w - 5, y + 16, { size: 11, col: has(k) ? '#f4ebd6' : '#ff8a7a', al: 'r' });
+    if (I.fresh) R(x + w - 5, y + 3, 3, 3, '#5CC98A');
+    if (!afford) R(x, y, w, ch, '#00000055');
+    hit(x, y, w, ch, () => { if (buy(k)) { A.coin(); flash(x, y, w, ch); } else A.wrong(); });
   });
 }
 // 가게 꾸미기
@@ -1978,22 +1973,22 @@ function drawShop() {
     T(kn ? c.n : '?', x + 56, y - 1, { size: 9, col: on ? '#F2C24B' : '#8a7a62', bold: true, al: 'c', max: 108 });
     if (kn) T(c.d, x + 56, y + 10, { size: 8, lo: 9.5, col: on ? '#cfe3c4' : '#6b5a48', al: 'c', max: 108 });
   });
-  if (shopMsg) { flushPix(); const k = shopMsg; R(20, 190, 200, 44, '#F2C24B'); R(22, 192, 196, 40, '#2a1d14'); T(k.s, 120, 202, { size: 12, col: '#F2C24B', bold: true, al: 'c', max: 188 }); if (++k.t > 110) shopMsg = null; }
+  if (shopMsg) { flushPix(); const k = shopMsg; R(8, 190, 224, 44, '#F2C24B'); R(10, 192, 220, 40, '#2a1d14'); T(k.s, 120, 202, { size: 12, col: '#F2C24B', bold: true, al: 'c', max: 214 }); if (++k.t > 110) shopMsg = null; }
 }
 let flashes = [];
 function flash(x, y, w, h) { flashes.push({ x, y, w, h, t: 0 }); }
 // 레시피: 아는 메뉴는 손님이 다 시킨다. 면은 그중 가진 걸로 골라 시킨다
 let recView = null;
 function drawRecipe(r) {
-  const Rc = REC[r], st = Rc.st, old = S.lastSpecial === r, sp = S.special === r, cw = 54, ch = 47;
+  const Rc = REC[r], st = Rc.st, old = S.lastSpecial === r, sp = S.special === r, cw = 71, nr = Math.ceil(st.length / 3), ch = Math.min(46, Math.floor(166 / nr) - 2), k0 = nr > 3 ? 1.35 : 1.6;
   panel(6, 130, 228, 246, '#f4ebd6', '#8a7a62'); R(6, 130, 4, 246, Rc.col);
-  T(Rc.n, 16, 132, { size: 13, col: '#2a1d16', bold: true, max: 140 }); T(fmt(priceOf(r)), 228, 134, { size: 11, col: '#8a4a20', al: 'r', bold: true });
+  T(Rc.n, 16, 133, { size: 14, col: '#2a1d16', max: 165 }); T(fmt(priceOf(r)), 228, 134, { size: 11, col: '#8a4a20', al: 'r', bold: true });
   T(Rc.pastas.map(k => ITEMS[k].n).join(' · '), 16, 151, { size: 10, col: '#6b5a48', max: 212 });
   st.forEach((x, i) => {
-    const X0 = 15 + (i % 4) * cw, Y0 = 171 + (i >> 2) * (ch + 2), k = x.a === 'add' ? x.k : x.a === 'pasta' ? Rc.pastas[0] : x.a;
+    const X0 = 15 + (i % 3) * cw, Y0 = 171 + Math.floor(i / 3) * (ch + 2), k = x.a === 'add' ? x.k : x.a === 'pasta' ? Rc.pastas[0] : x.a;
     R(X0, Y0, cw - 2, ch, '#e8dcc0'); T(i + 1, X0 + 3, Y0, { size: 8, lo: 9.5, col: '#a08a6a', bold: true });
-    icon(k, X0 + 13, Y0 + 5, 1.6);
-    T(x.a === 'add' ? itemName(k) : { cook: 'Cook', pasta: 'Pasta', toss: 'Mantecare', off: 'Heat off' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 15, { size: 9, col: '#2a1d16', bold: true, al: 'c', max: cw - 5 });
+    icon(k, X0 + (cw - 2 - 16 * k0) / 2 + k0, Y0 + 2 + k0, k0);
+    T(x.a === 'add' ? itemName(k) : { cook: 'Cook', pasta: 'Pasta', toss: 'Mantecare', off: 'Heat off' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 13, { size: 9, lo: 12, col: '#2a1d16', al: 'c', max: cw - 4 });
   });
   btn(16, 340, 100, 30, sp ? 'Remove special' : old ? 'Special yesterday' : 'Make it special', () => { if (old) { A.wrong(); return; } S.special = sp ? null : r; A.coin(); }, old ? '#a0968c' : '#c9302c');
   btn(124, 340, 100, 30, 'Close', () => { recView = null; A.tap(); }, '#6b4a33');
@@ -2005,19 +2000,17 @@ function drawMenu() {
   S.known.forEach((r, i) => {
     const Rc = REC[r], w = two ? 113 : 228, x = 6 + (two ? i % 2 * 115 : 0), y = 130 + (two ? i >> 1 : i) * rh, mk = canMake(r), rx = x + w - 3;
     R(x, y, w, rh - 2, mk ? '#2f3a32' : '#3a2020'); R(x, y, 3, rh - 2, Rc.col);
-    const lv = lvOf(r), nw = T(Rc.n + (lv > 1 ? ' Lv.' + lv : ''), x + 7, y, { size: 10.5, col: '#f4ebd6', bold: true, max: two ? 80 : 130 });
-    const sp = S.special === r, old = S.lastSpecial === r;   // 어제 특선은 오늘 못 고른다
+    const lv = lvOf(r), sp = S.special === r, tag = sp ? ['Special', '#ff8a7a'] : S.trend === r ? ['Popular', '#F2C24B'] : null, ct = mk ? mk + (mk > 1 ? ' plates' : ' plate') : 'Out of stock', cc = mk ? '#9fe0b0' : '#ff8a7a';
     if (sp) { R(x, y, w, 1, '#F2C24B'); R(x, y + rh - 3, w, 1, '#F2C24B'); R(x + w - 1, y, 1, rh - 2, '#F2C24B'); }
     hit(x, y, w, rh - 2, () => { recView = r; A.tap(); });
-    if (sp) T('Special', x + 9 + nw, y + 1, { size: 9, col: '#ff8a7a', bold: true, max: 24 });
-    else if (S.trend === r) T('Popular', x + 9 + nw, y + 1, { size: 9, col: '#F2C24B', bold: true, max: 24 });
-    const pr = fmt(priceOf(r)), ct = mk ? mk + (mk > 1 ? ' plates' : ' plate') : 'Out of stock', cc = mk ? '#9fe0b0' : '#ff8a7a', ps = Rc.pastas.map(k => ITEMS[k].n + (MATCH[r] === k && M.found.includes('m:' + r) ? '★' : '')).join(' · ');
     if (two) {
-      T(pr, x + 7, y + 13, { size: 9, col: '#F2C24B', bold: true }); T(ct, rx, y + 13, { size: 9, col: cc, al: 'r', bold: true });
-      T(ps, x + 7, y + 26, { size: 8, lo: 9.5, col: '#b8a88c', max: w - 12 });
+      T(Rc.n, x + 7, y, { size: 11, col: '#f4ebd6', max: w - 9 });
+      T(fmt(priceOf(r)), x + 7, y + 13, { size: 11, col: '#F2C24B' }); T(ct, rx, y + 13, { size: 9, lo: 14, col: cc, al: 'r' });
+      T('Lv.' + lv, x + 7, y + 26, { size: 9, lo: 12, col: '#b8a88c' }); if (tag) T(tag[0], rx, y + 26, { size: 9, lo: 12, col: tag[1], al: 'r' });
     } else {
-      T(ps, x + 7, y + rh - 16, { size: 9, col: '#b8a88c', max: 150 });
-      T(pr, rx, y, { size: 10, col: '#F2C24B', al: 'r' }); T(ct, rx, y + rh - 16, { size: 9, col: cc, al: 'r', bold: true });
+      const nw = T(Rc.n, x + 7, y, { size: 11, col: '#f4ebd6' }); T((tag ? tag[0] + '  ' : '') + 'Lv.' + lv, x + 14 + nw, y, { size: 9, lo: 14, col: tag ? tag[1] : '#b8a88c' });
+      T(Rc.pastas.map(k => ITEMS[k].n + (MATCH[r] === k && M.found.includes('m:' + r) ? '★' : '')).join(' · '), x + 7, y + rh - 16, { size: 9, lo: 13, col: '#b8a88c', max: 155 });
+      T(fmt(priceOf(r)), rx, y, { size: 11, col: '#F2C24B', al: 'r' }); T(ct, rx, y + rh - 16, { size: 9, lo: 13, col: cc, al: 'r' });
     }
   });
   let y = 130 + rows * rh + 2;
@@ -2039,7 +2032,7 @@ function drawSummary() {
   const d = summary, rentDay = dow() === 7, due = S.rent + S.rentExtra;
   const h = 210, y0 = 40 + Math.max(0, 60 - (frame - d.f0) * 3);
   R(40, y0, 160, h, '#fbf6ea'); for (let x = 40; x < 200; x += 6) R(x, y0 + h, 3, 3, '#fbf6ea');
-  T('Receipt', 120, y0 + 8, { size: 13, col: '#2a1d16', bold: true, al: 'c' });
+  T('Receipt', 120, y0 + 6, { size: 14, col: '#2a1d16', bold: true, al: 'c' });
   T(`Week ${S.week}, day ${dow()}`, 120, y0 + 26, { size: 10, col: '#8a7a62', al: 'c' });
   const rows = [['Plates', String(d.served)], ['Perfect', String(d.perfect)], ['Best combo', String(d.maxCombo)], ['Lost customers', String(d.left)], ['Fame', S.pop + ' (prices +' + Math.round(fame() * 100) + '%)']];
   rows.forEach(([a, b], i) => { T(a, 52, y0 + 46 + i * 19, { size: 11, col: '#4a3a2a' }); T(b, 188, y0 + 46 + i * 19, { size: 11, col: '#2a1d16', al: 'r' }); });
@@ -2096,7 +2089,7 @@ function drawPerk() {
   });
   if (hasMeta('reroll') && !S.rolled) btn(60, 390, 120, 30, 'Reroll', () => { S.rolled = true; A.tap(); rollPerks(); }, '#6b4a33');
 }
-function btn(x, y, w, h, s, fn, col = '#c9302c') { R(x, y, w, h, '#3a2618'); R(x + 2, y + 2, w - 4, h - 4, col); R(x + 2, y + 2, w - 4, 2, '#ffffff33'); T(s, x + w / 2, y + h / 2 - 9, { size: 12, col: '#fff3d8', bold: true, al: 'c', max: w - 8 }); hit(x, y, w, h, fn); }
+function btn(x, y, w, h, s, fn, col = '#c9302c') { R(x, y, w, h, '#3a2618'); R(x + 2, y + 2, w - 4, h - 4, col); R(x + 2, y + 2, w - 4, 2, '#ffffff33'); T(s, x + w / 2, y + h / 2 - 7.5, { size: 12, col: '#fff3d8', h: 1, al: 'c', max: w - 8 }); hit(x, y, w, h, fn); }
 function drawFacade(closed) {
   const lit = closed || Math.floor(frame / 30) % 7 !== 0;
   drawSpr(sprC('facade|' + (closed ? 1 : 0) + '|' + (lit ? 1 : 0), () => facadePix(closed, lit)), 0, 30);
