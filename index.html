@@ -5,7 +5,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#0D0F14;color:#F0F1F5;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
-img{display:block;border-radius:22px}
+#ic{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ic:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:24px}
+#ic img{display:block;transform-origin:50% 100%;-webkit-user-drag:none}
+#ic img.b{animation:b .7s linear}
+@keyframes b{0%{transform:scale(1)}12%{transform:scale(1.22,.68)}30%{transform:translateY(-22px) scale(.84,1.22)}46%{transform:scale(1.16,.82)}60%{transform:translateY(-6px) scale(.94,1.08)}74%{transform:scale(1.06,.95)}87%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#ic img.b{animation:none}}
 h1{margin:18px 0 2px;font-size:28px;line-height:1.3}
 p{margin:0 0 32px;color:#9A9DAA}
 nav{width:100%;max-width:300px;display:grid;gap:12px}
@@ -16,6 +21,12 @@ a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .en,html[lang=en] .ko{display:none}html[lang=en] .en{display:inline}
 </style>
 <script>if((navigator.language||'').slice(0,2).toLowerCase()!=='ko'){document.documentElement.lang='en';document.title='PastaWiki'}</script></head>
-<body><img src="/img/icon.png" alt="" width="96" height="96"><h1><span class="ko">파스타위키</span><span class="en">PastaWiki</span></h1><p><span class="ko">이탈리아 파스타 도감</span><span class="en">An Italian pasta field guide</span></p>
+<body><button id="ic" type="button" aria-label="PastaWiki"><img src="/img/icon-fusilli.webp" alt="" width="96" height="96"></button><h1><span class="ko">파스타위키</span><span class="en">PastaWiki</span></h1><p><span class="ko">이탈리아 파스타 도감</span><span class="en">An Italian pasta field guide</span></p>
 <nav><a href="https://play.google.com/store/apps/details?id=com.pastawiki.app"><span class="ko">Play 스토어</span><span class="en">Google Play</span></a><a href="mailto:6351608@gmail.com"><span class="ko">문의하기</span><span class="en">Contact</span></a><a href="/rules/"><span class="ko">이용 규칙</span><span class="en">Rules</span></a><a href="/privacy/"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a></nav>
+<script>
+// 아이콘을 더하려면 img/에 넣고 이 줄에 주소만 추가
+var I=['/img/icon-fusilli.webp','/img/icon-farfalle.webp','/img/icon-rigatoni.webp'],m=document.querySelector('#ic img'),k=0;
+I.forEach(function(u){new Image().src=u});
+document.getElementById('ic').onclick=function(){var n=Math.floor(Math.random()*(I.length-1));if(n>=k)n++;k=n;m.classList.remove('b');void m.offsetWidth;m.classList.add('b');setTimeout(function(){m.src=I[k]},85)};
+</script>
 </body></html>
