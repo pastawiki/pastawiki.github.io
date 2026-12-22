@@ -46,7 +46,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <p class="lang"><a href="#en">English</a></p>
 
 <h1>개인정보 처리방침</h1>
-<p class="lead">시행일: 2026년 12월 15일 (초안)</p>
+<p class="lead">시행일: 2026년 12월 29일 (바뀐 곳: 2-10 모두의 레시피 추가)</p>
 
 <p>파스타위키 운영자 FToaster(Google Play 개발자 이름, 이하 "운영자")는 안드로이드 앱 "파스타위키"(이하 "앱")를 쓰는 분의 개인정보를 이 방침에 따라 처리합니다. 앱이 실제로 어떤 정보를 어디에 두고 무엇에 쓰는지 있는 그대로 적었습니다.</p>
 
@@ -82,6 +82,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><td>2-7. 알림<br>(모두의 파스타에 처음 글을 올릴 때 알림 허용을 물음)</td><td>Firebase Cloud Messaging 기기 토큰, Firebase 설치 ID, 앱 언어, 마지막으로 앱을 연 시각, 익명 번호. 알림을 보내는 운영자 스크립트(Google Apps Script)는 사용자별 알림 상태(익명 번호별로 글마다 마지막으로 센 ♥ 수, 보낸 알림 수)를 스크립트 저장소(Script Properties)에 보관합니다.</td><td>"내 게시글이 하트를 받았습니다" 알림 보내기</td><td>토큰: 알림 전송이 실패하면(앱 삭제 등으로 토큰이 쓸 수 없을 때) 삭제, 또는 요청 시 삭제. 알림 상태: 요청 시 또는 서비스 종료 시 삭제</td></tr>
 <tr><td>2-8. 앱 안 문의<br>("문의하기", 브랜드 카드 맨 뒤 "브랜드 추가")</td><td>종류(문의/브랜드 추가), 브랜드 이름, 적은 내용(1000자 이내), 보낸 시각, 익명 번호</td><td>문의 확인, 도감에 넣을 브랜드 검토. 관리자만 봅니다. 익명이라 답장은 하지 않습니다.</td><td>관리자가 확인한 뒤 직접 지웁니다.</td></tr>
 <tr><td>2-9. 기기 키<br>(앱 1.8부터. 익명 계정이 있을 때만)</td><td>기기 키: 휴대폰이 앱마다 주는 기기 번호(Android ID)를 되돌릴 수 없게 바꾼(SHA-256) 값. 원래 번호는 보내지 않습니다. 기기 종류(안드로이드), 보낸 시각, 익명 번호</td><td>앱을 지웠다 깔아 익명 번호가 바뀌어도 같은 기기임을 알아보기 위해. ♥를 계정을 바꿔 가며 여러 번 누르는 등의 부정 사용 방지, 운영자 테스트 기기 구분. 관리자만 봅니다.</td><td>삭제 요청 또는 서비스 종료 시까지</td></tr>
+<tr><td>2-10. 모두의 레시피<br>(내 레시피에서 "제출하기"를 누르고 동의했을 때, 또는 검토 의견을 남길 때)</td><td>레시피: 랜덤 이름, 요리 이름, 소개, 재료, 만드는 순서, 팁, 사진, 보낸 시각, 고친 횟수, 자동 번역문, 익명 번호. 의견: 추천/고칠 점과 고른 이유, 남긴 시각, 익명 번호</td><td>관리자 확인, 다른 사용자의 검토, 등록된 레시피를 앱에서 보여 주기, 부정한 의견 거르기</td><td>등록 전: 내가 지우거나 관리자가 지울 때까지. 등록 후: 이름·사진·익명 번호는 내가 빼면 바로 지우고, 레시피 글은 서비스 종료 시까지 남습니다. 의견: 내가 취소하거나 레시피가 지워질 때까지</td></tr>
 </table></div>
 <p>모두의 파스타에 올린 글은 관리자가 확인한 뒤 앱을 쓰는 모든 사람에게 공개됩니다. 검토 중이거나 올라가지 못한 글은 본인과 관리자만 볼 수 있습니다. 공개된 글은 다른 사용자가 화면을 캡처하는 등으로 복제할 수 있으니, 얼굴·이름·연락처 같은 개인 정보는 올리지 마세요.</p>
 
@@ -105,10 +106,10 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 
 <div class="tw"><table>
 <tr><th>받는 곳</th><th>하는 일</th><th>항목</th><th>위치</th></tr>
-<tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>익명 계정, 요리 기록·모두의 파스타 데이터 저장</td><td>2-1 ~ 2-6, 2-8, 2-9의 항목</td><td>Firestore 데이터는 서울 리전. 인증 처리는 Google의 해외 서버(미국 등)에서 이뤄질 수 있음</td></tr>
+<tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>익명 계정, 요리 기록·모두의 파스타 데이터 저장</td><td>2-1 ~ 2-6, 2-8 ~ 2-10의 항목</td><td>Firestore 데이터는 서울 리전. 인증 처리는 Google의 해외 서버(미국 등)에서 이뤄질 수 있음</td></tr>
 <tr><td>Google LLC (Google Drive)</td><td>요리 기록 사진 보관(운영자 계정, 비공개)</td><td>2-2의 사진</td><td>Google 서버(미국 등)</td></tr>
 <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>알림 전달</td><td>2-7의 항목</td><td>Google 서버(미국 등)</td></tr>
-<tr><td>Google LLC (Google Apps Script)</td><td>10분마다 새 ♥를 세어 알림을 보내는 운영자 스크립트 실행, 사용자별 알림 상태 보관</td><td>2-3, 2-4, 2-7, 2-8, 2-9의 항목</td><td>Google 서버(미국 등)</td></tr>
+<tr><td>Google LLC (Google Apps Script)</td><td>10분마다 새 ♥를 세어 알림을 보내는 운영자 스크립트 실행, 사용자별 알림 상태 보관</td><td>2-3, 2-4, 2-7 ~ 2-10의 항목</td><td>Google 서버(미국 등)</td></tr>
 <tr><td>Google LLC (AdMob)</td><td>광고 표시</td><td>3의 항목</td><td>Google 서버(미국 등)</td></tr>
 </table></div>
 <p>전송 시기와 방법: 해당 기능을 쓸 때 인터넷(HTTPS 암호화)으로 보냅니다. 보관 기간은 2와 3에 적은 것과 같습니다. 국외 이전을 원하지 않으면 요리 기록 보내기를 끄고, 모두의 파스타에 글·♥·신고를 하지 않고, 알림을 허용하지 않으면 됩니다. 광고 관련 전송은 광고 ID 삭제로 줄일 수 있지만 광고가 있는 앱의 특성상 완전히 막을 수는 없습니다.</p>
@@ -120,6 +121,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <li>요리 기록 지우기: 요리 기록에서 기록을 지우면 서버로 보낸 사진과 기록도 함께 지워집니다(드라이브로 옮긴 사진은 하루 안에 지워집니다). 기록을 고치면 서버 내용도 바뀝니다.</li>
 <li>요리 기록 보내기 끄기: 요리 기록 화면 맨 아래 스위치를 끄면 "이미 보낸 기록 N개도 지울까요?"를 묻습니다. 확인을 누르면 서버에서 지워집니다. 남겨 두더라도 대표 사진 허락은 취소되고, 이미 앱에 실린 사진은 다음 업데이트 때 뺍니다.</li>
 <li>모두의 파스타 글 지우기: 내 글의 ⋯ 메뉴 › "내 글 지우기". 검토 중이거나 올라가지 못한 글도 지울 수 있습니다.</li>
+<li>모두의 레시피: 등록 전에는 내 레시피 화면의 "지우기", 등록 후에는 모두의 레시피 화면의 "내 이름과 사진 빼기". 의견은 같은 버튼을 다시 누르면 취소됩니다.</li>
 <li>♥ 취소: 다시 누르면 취소됩니다.</li>
 <li>알림 끄기: 휴대폰 설정 › 앱 › 파스타위키 › 알림.</li>
 </ul>
@@ -167,7 +169,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 
 <section id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="lead">Effective: December 15, 2026 (draft)</p>
+<p class="lead">Effective: December 29, 2026 (new: 2-10, Community recipes)</p>
 <p class="lang"><a href="#">한국어</a></p>
 
 <p>FToaster, the operator of PastaWiki (Google Play developer name; "we"), processes the information of people who use the Android app "PastaWiki" (the "app") as described here. We describe only what the app actually does.</p>
@@ -204,6 +206,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <tr><td>2-7. Notifications<br>(asked when you first post)</td><td>Firebase Cloud Messaging device token, Firebase installation ID, app language, last time you opened the app, anonymous ID. Our notification script (Google Apps Script) keeps per-user notification state (for each anonymous ID, the last ♥ count per post and the number notified) in its script storage (Script Properties).</td><td>Notify you when your post gets ♥</td><td>Token: deleted when a send fails (the token no longer works, e.g. after uninstall) or on request. Notification state: deleted on request or when the service ends</td></tr>
 <tr><td>2-8. In-app messages<br>("Contact", and "Add a brand" at the end of the brand cards)</td><td>Type (message/brand request), brand name, your text (up to 1000 characters), time sent, anonymous ID</td><td>Read your message, consider brands for the guide. Only moderators see them. They are anonymous, so we cannot reply.</td><td>A moderator deletes them manually after reading.</td></tr>
 <tr><td>2-9. Device key<br>(from app 1.8, only if you have an anonymous account)</td><td>Device key: the per-app device number your phone provides (Android ID), turned into an irreversible hash (SHA-256). The original number is never sent. Device type (Android), time sent, anonymous ID</td><td>To recognize the same device even after reinstalling changes your anonymous ID. Preventing abuse such as giving ♥ many times by switching accounts, and telling our test devices apart. Only moderators see it.</td><td>Until you ask us to delete it or the service ends</td></tr>
+<tr><td>2-10. Community recipes<br>(when you tap "Submit" on your recipe and agree, or leave an opinion in review)</td><td>Recipe: random name, dish name, description, ingredients, steps, tip, photo, time sent, number of edits, automatic translations, anonymous ID. Opinion: recommend/needs fixing and the reason chosen, time, anonymous ID</td><td>Moderator check, review by other users, showing approved recipes in the app, filtering unfair opinions</td><td>Before approval: until you or a moderator deletes it. After approval: your name, photo and anonymous ID are deleted as soon as you remove them; the recipe text stays until the service ends. Opinions: until you cancel them or the recipe is deleted</td></tr>
 </table></div>
 <p>Community posts become visible to everyone using the app after a moderator approves them. Posts under review or rejected are visible only to you and moderators. Others can copy public posts (for example by screenshot), so please do not post faces, names or contact details.</p>
 
@@ -227,10 +230,10 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 
 <div class="tw"><table>
 <tr><th>Provider</th><th>Role</th><th>Data</th><th>Location</th></tr>
-<tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>Anonymous accounts; storing cooking logs and Community data</td><td>Items 2-1 to 2-6, 2-8, 2-9</td><td>Firestore data in Seoul. Authentication may be processed on Google servers abroad (e.g. USA)</td></tr>
+<tr><td>Google LLC (Firebase Authentication, Cloud Firestore)</td><td>Anonymous accounts; storing cooking logs and Community data</td><td>Items 2-1 to 2-6, 2-8 to 2-10</td><td>Firestore data in Seoul. Authentication may be processed on Google servers abroad (e.g. USA)</td></tr>
 <tr><td>Google LLC (Google Drive)</td><td>Storing cooking log photos (operator account, private)</td><td>Photos in item 2-2</td><td>Google servers (e.g. USA)</td></tr>
 <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>Delivering notifications</td><td>Item 2-7</td><td>Google servers (e.g. USA)</td></tr>
-<tr><td>Google LLC (Google Apps Script)</td><td>Runs our script that counts new ♥ every 10 minutes, sends notifications and keeps per-user notification state</td><td>Items 2-3, 2-4, 2-7, 2-8, 2-9</td><td>Google servers (e.g. USA)</td></tr>
+<tr><td>Google LLC (Google Apps Script)</td><td>Runs our script that counts new ♥ every 10 minutes, sends notifications and keeps per-user notification state</td><td>Items 2-3, 2-4, 2-7 to 2-10</td><td>Google servers (e.g. USA)</td></tr>
 <tr><td>Google LLC (AdMob)</td><td>Showing ads</td><td>Section 3</td><td>Google servers (e.g. USA)</td></tr>
 </table></div>
 <p>Data is sent over the internet (HTTPS) when you use each feature and kept as described in sections 2 and 3. To avoid transfers, keep sending off, do not post, ♥ or report in the Community, and do not allow notifications. Ad-related transfers can be reduced by deleting your advertising ID but cannot be fully avoided in an ad-supported app.</p>
@@ -242,6 +245,7 @@ hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}
 <li>Delete a cooking log: its photos and record on the server are deleted too (photos already moved to Drive are deleted within a day). Editing a log updates the server copy.</li>
 <li>Turn off sending: the switch at the bottom of the cooking log screen asks "Also delete the N records already sent?". Confirm to delete them from the server. Even if you keep them, permission to feature is withdrawn and any photo used in the app is removed in the next update.</li>
 <li>Delete a Community post: ⋯ menu on your post › "Delete my post" (works for posts under review or rejected too).</li>
+<li>Community recipes: "Delete" on your recipe before approval, "Remove my name and photo" on the community recipe after approval. Tap the same button again to cancel an opinion.</li>
 <li>Remove a ♥: tap it again.</li>
 <li>Turn off notifications: phone Settings › Apps › PastaWiki › Notifications.</li>
 </ul>
