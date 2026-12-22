@@ -27,7 +27,10 @@ const C = {
   baseCust: 6, custPerWeek: 1, popPerCust: 8, custMax: 14,   // 손님 한 명 20~30초
   lineMax: 3, arriveK: 0, dayTicks: 165, tickMs: 900, open: 9, close: 20,   // 9시~20시를 165칸(약 2분 30초)에. 20시 넘으면 새 손님 없음
   foodWait: 80, patDecay: .05, gapK: 150,    // 평균 gapK/손님많음 칸마다 한 명씩 온다
-  zone: [70, 86], burnt: 130, goodPad: 16, potSpeed: .5,  // 면 삶기(냄비 테두리 게이지)
+  zone: [75.3, 80.7],                            // 알덴테. 전엔 70~86이라 너무 넓었다(2026-12-22)
+  potLv: [0, .4, 1, 1.7],                        // 냄비 불 약 중 강: 익는 속도
+  panUp: [0, .55, 1, 1.9], panCook: [0, .5, 1, 1.8], panCap: [0, 60, 105, 105],   // 팬 불 약 중 강: 달아오르는 속도, 볶아지는 속도, 온도 한계(약불은 안 탄다)
+  burnt: 130, goodPad: 16, potSpeed: .5,  // 면 삶기(냄비 테두리 게이지)
   heatUp: 1.2, coolOff: 1.6, tossCool: 13,     // 팬 불: 켜면 오르고, 끄면 식고, 흔들면 식는다
   heatOk: [30, 85], fire: 100, burnK: .25,
   hotAdd: 50, curdleBad: 70,                   // 불 끈 뒤 치즈·계란·바질은 이 온도 아래에서
@@ -114,7 +117,7 @@ for (const r in REC) REC[r].use = REC[r].st.filter(x => x.a === 'add').map(x => 
 const REGS = [
   { id: 'nonna',  n: '순자 할머니', fav: 'pomo', look: { shirt: '#B07CE8', hair: '#c8c0b4', skin: '#f1c9a5', style: 'long' }, d: '완벽하면 팁 +1,500', f: s => s.tipAdd += 1500 },
   { id: 'rider',  n: '민수', fav: 'arrab', look: { shirt: '#3FB8C9', hair: '#1a1a1a', skin: '#c68d64', style: 'short' }, d: '매일 손님 +2', f: s => s.crowd += 2 },
-  { id: 'hana',   n: '하나', fav: 'aglio', look: { shirt: '#E8E1D5', hair: '#8c2f1e', skin: '#f1c9a5', style: 'long' }, d: '알덴테 넓게', f: s => s.zoneAdd += 5 },
+  { id: 'hana',   n: '하나', fav: 'aglio', look: { shirt: '#E8E1D5', hair: '#8c2f1e', skin: '#f1c9a5', style: 'long' }, d: '알덴테 넓게', f: s => s.zoneAdd += 1.7 },
   { id: 'butcher', n: '덕배', fav: 'amatri', look: { shirt: '#E5675C', hair: '#2a1d16', skin: '#e0ac85', style: 'bald' }, d: '재료값 -10%', f: s => s.disc += .1 }
 ];
 // 가게 꾸미기: 살수록 홀에 보인다(drawDecor). 3단계까지, 값은 c × SHOPX
@@ -140,8 +143,8 @@ const META_POOL = ['vongole', 'funghi', 'genovese'];
 const UNLOCK = ['arrab', 'cacio', 'carbo', 'amatri', 'funghi', 'vongole', 'ragu', 'genovese'];  // 자동 해금 순서
 const PERKS = [
   { id: 'crowd',  n: '전단지', d: '손님 +2, 줄 1명당 팁 +300', f: s => { s.crowd += 2; s.lineTip = (s.lineTip || 0) + 300; } },
-  { id: 'zone',   n: '주방 타이머', d: '알덴테 넓게', ok: s => s.zoneAdd < 15, f: s => s.zoneAdd += 5 },
-  { id: 'slow',   n: '버너', d: '약한 불', ok: s => s.heatMul > .72, f: s => s.heatMul *= .85 },
+  { id: 'zone',   n: '주방 타이머', d: '알덴테 넓게', ok: s => s.zoneAdd < 5, f: s => s.zoneAdd += 1.7 },
+  { id: 'slow',   n: '버너', d: '팬이 천천히 달아오름', ok: s => s.heatMul > .72, f: s => s.heatMul *= .85 },
   { id: 'pan',    n: '두꺼운 팬', d: '덜 탐', ok: s => s.burnMul > .5, f: s => s.burnMul *= .7 },
   { id: 'fridge', n: '냉장고', d: '재료 안 상함', ok: s => !s.fridge, f: s => s.fridge = true },
   { id: 'cheap',  n: '도매상', d: '재료값 -15%', ok: s => s.disc < .45, f: s => s.disc += .15 },
@@ -1124,13 +1127,13 @@ function buy(k) { const p = S.prices[k]; if (S.soldout[k] || S.money < p) return
 function prepRagu() { const P = REC.ragu.prep; if (!Object.entries(P).every(([k, a]) => has(k) >= a)) return false; for (const [k, a] of Object.entries(P)) S.inv[k] -= a; S.ragu += REC.ragu.yield + S.bigPot; return true; }
 
 /* ---------- 낮: 손님 (한 번에 한 명) ---------- */
-function newPan(on = false, heat = 0) { return { step: 0, prog: 0, tc: 0, items: [], pasta: null, heat, on, burn: 0, fire: false, miss: false, curdle: 0, jump: 0 }; }
+function newPan(lv = 0, heat = 0) { return { lv, step: 0, prog: 0, tc: 0, items: [], pasta: null, heat, burn: 0, fire: false, miss: false, curdle: 0, jump: 0, get on() { return this.lv > 0; }, set on(v) { this.lv = v ? this.lv || 2 : 0; } }; }
 function newCust(type = 'normal') { return { id: ++D.id, type, wait: 0, shirt: pick(SHIRTS), hair: pick(HAIRS), skin: pick(SKINS) }; }
 const newGap = () => Math.max(1, Math.round(C.gapK / D.n * rnd(.5, 1.5)));
 function startDay(tut, resume) {
   const n = expectedCust();   // 손님 많음 정도: 클수록 다음 손님이 빨리 온다
   const criticT = !tut && (S.event === 'critic' || (S.week >= 2 && Math.random() < C.criticP)) ? Math.floor(rnd(.1, .8) * C.dayTicks) : null;
-  D = { t: 0, n, criticT, gapT: 1, cur: null, q: [], pot: null, plate: null, pan: newPan(), earned: 0, served: 0, perfect: 0, left: 0, maxCombo: 0, id: 0, fx: [], pt: [], news: [], gone: [], V: new Map(), acc: 0, sub: 0, tut: tut ? { intro: false, served: false } : null };
+  D = { t: 0, n, criticT, gapT: 1, cur: null, q: [], pot: null, potLv: 2, plate: null, pan: newPan(), earned: 0, served: 0, perfect: 0, left: 0, maxCombo: 0, id: 0, fx: [], pt: [], news: [], gone: [], V: new Map(), acc: 0, sub: 0, tut: tut ? { intro: false, served: false } : null };
   if (resume) Object.assign(D, resume);
   S.combo = 0; scene = 'day'; snapDay();
 }
@@ -1240,7 +1243,7 @@ function payBill(c, q) {
 
 /* ---------- 낮: 주방 ---------- */
 function clearPan() {
-  const P = D.pan; D.pan = newPan(P.on, P.fire ? 20 : P.heat);
+  const P = D.pan; D.pan = newPan(P.lv, P.fire ? 20 : P.heat);
   autoOff();
 }
 function autoOff() { const s = curStep(); if (s && s.a === 'off' && !D.pan.on) advance(); }
@@ -1293,8 +1296,9 @@ function toss() {
   else if (s && s.a === 'cook' && P.heat >= C.heatOk[0]) P.prog += .5;
   A.sizzle(); return true;
 }
-function knob() {
-  const P = D.pan; P.on = !P.on; A.knob();
+// 팬 불 0 끔 1 약 2 중 3 강. 값 없이 부르면 끄고 켜기(봇)
+function knob(lv) {
+  const P = D.pan; if (P.fire) return false; P.lv = lv === undefined ? (P.on ? 0 : 2) : lv; A.knob();
   if (!P.on) autoOff();
   return true;
 }
@@ -1305,7 +1309,7 @@ function plateUp() {
   const P = D.pan, pq = P.pasta.q;
   const q = P.wrong ? 'wrong' : pq === 'bad' || P.burn >= 25 || P.curdle >= 2 ? 'bad' : pq === 'perfect' && P.burn < 8 && !P.miss && !P.curdle ? 'perfect' : 'good';
   D.plate = { q, wrongK: P.wrongK, wrong: P.wrong || 0, order: D.cur.order, pk: P.pasta.k, items: [...new Set(P.items)], burnt: P.burn >= 25, seed: D.cur.id * 31 + 5 };
-  D.pan = newPan(false, P.heat); A.splash(); if (!HEADLESS) A.step();
+  D.pan = newPan(0, P.heat); A.splash(); if (!HEADLESS) A.step();
   return true;
 }
 function serve() {
@@ -1330,14 +1334,14 @@ function dumpPot() { if (!D.pot) return false; D.pot = null; A.splash(); return 
 function step100() {
   if (!D) return;
   const sp = 1 + C.speedPerWeek * (S.week - 1), [z0] = zone(), P = D.pan;
-  if (D.pot && !D.pot.drag) { const b = D.pot; b.prog = Math.min(D.tut ? 78 : C.burnt + 10, b.prog + ITEMS[b.k].speed * C.potSpeed * sp * (D.tut ? .8 : 1)); if (!b.zoned && b.prog >= z0) { b.zoned = true; A.zone(); } }
+  if (D.pot && !D.pot.drag) { const b = D.pot; b.prog = Math.min(D.tut ? 78 : C.burnt + 10, b.prog + ITEMS[b.k].speed * C.potSpeed * C.potLv[D.potLv] * sp * (D.tut ? .8 : 1)); if (!b.zoned && b.prog >= z0) { b.zoned = true; A.zone(); } }
   if (P.jump > 0) P.jump--;
-  if (P.on) P.heat = Math.min(105, P.heat + C.heatUp * S.heatMul * sp); else P.heat = Math.max(0, P.heat - C.coolOff);
+  if (P.on) P.heat = P.heat > C.panCap[P.lv] ? Math.max(C.panCap[P.lv], P.heat - C.coolOff / 2) : Math.min(C.panCap[P.lv], P.heat + C.heatUp * C.panUp[P.lv] * S.heatMul * sp); else P.heat = Math.max(0, P.heat - C.coolOff);
   const full = P.items.length || P.pasta;
   if (!full) { P.heat = Math.min(P.heat, 95); return; }
   if (P.fire) return;
   const s = curStep();
-  if (s && s.a === 'cook' && P.heat >= C.heatOk[0] && P.heat <= C.heatOk[1] + 5) { P.prog += 1; if (P.prog >= s.n) advance(); }
+  if (s && s.a === 'cook' && P.heat >= C.heatOk[0] && P.heat <= C.heatOk[1] + 5) { P.prog += C.panCook[P.lv] || .5; if (P.prog >= s.n) advance(); }
   if (P.heat > C.heatOk[1]) P.burn += (P.heat - C.heatOk[1]) * C.burnK * S.burnMul;
   if (P.heat >= C.fire) { P.fire = true; P.on = false; S.combo = 0; fx('불!', '#ff8a7a'); A.fire(); buzz(120); shake = 12; }
 }
@@ -1412,19 +1416,20 @@ const KIT_Y = 120, SHELF_Y = 286;
 const POT = { x: 56, y: 196, r: 34 }, PAN = { x: 172, y: 196, r: 38 };
 const PLATE = { x: 80, y: 262, r: 18 };
 const inPlate = p => dist(p, PLATE) < PLATE.r + 8;
-const KNOB = { x: 172, y: 262 }, TRASH = { x: 4, y: 242, w: 32, h: 40 };
+const POTH = { x: 41, y: 250, w: 21, h: 28, lv: [1, 2, 3] }, PANH = { x: 151, y: 250, w: 21, h: 28, lv: [0, 1, 2, 3] };   // 불 버튼
+const TRASH = { x: 4, y: 242, w: 32, h: 40 };
 const CARD = { x: 150, y: 21, w: 87, h: 96 };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const inPot = p => dist(p, POT) < POT.r + 14, inPan = p => dist(p, PAN) < PAN.r + 10 || (p.x > PAN.x + 30 && p.x < W && Math.abs(p.y - PAN.y) < 10);
 // 국자: 냄비에서 면수를 떠서(지나가면 담긴다) 팬에 붓는다. 면을 삶는 중일 때만
-const LADLE = { x: 66, y: 268 };
-const inLadle = p => p.x > LADLE.x - 14 && p.x < LADLE.x + 36 && p.y > LADLE.y - 22 && p.y < LADLE.y + 14;
+const LADLE = { x: 116, y: 269 };
+const inLadle = p => p.x > LADLE.x - 14 && p.x < LADLE.x + 33 && p.y > LADLE.y - 22 && p.y < LADLE.y + 14;
 function drawLadle(x, y, full) {
   for (let i = 0; i < 22; i++) R(x + 5 + i, y - 4 - i * .55, 3, 3, i > 17 ? '#4a2e1a' : '#a9b0b8');
   disc(x, y, 9, '#22252a'); disc(x, y, 8, '#a9b0b8'); disc(x, y, 6, full ? '#d8ac72' : '#3a3e44');
   if (full) { disc(x, y, 5, '#f6e3a0'); R(x - 3, y - 2, 3, 1, '#ffffff'); } else R(x - 3, y - 3, 3, 1, '#80878f');
 }
-const inKnob = p => Math.abs(p.x - KNOB.x) < 26 && Math.abs(p.y - KNOB.y) < 16;
+const heatHit = (b, p) => { const i = Math.floor((p.x - b.x) / b.w); return p.y > b.y - 5 && p.y < b.y + b.h + 5 && i >= 0 && i < b.lv.length ? b.lv[i] : -1; };
 // 선반: 가진 면 + 아는 메뉴 재료. 6칸씩, 아이콘 아래 이름
 function shelfLayout() {
   const ks = Object.keys(ITEMS).filter(k => ITEMS[k].pasta ? has(k) > 0 || (D && D.cur && D.cur.pasta === k) : S.known.some(r => REC[r].use.includes(k)));
@@ -1800,13 +1805,18 @@ function plateVec(x, y, pl) {
   drawFood(x, y, 10, { seed: pl.seed || 11, items: pl.items, col: REC[pl.order].col, pk: pl.pk, e: 1, plated: true, cooked: true, cookedK: Object.fromEntries(pl.items.map(k => [k, true])) });
   if (pl.burnt) { const rr = rngOf(7); for (let i = 0; i < 6; i++) { const [px, py, a] = spot(rr, 7); ell(x + px, y + py, 1, .6, a, 'rgba(25,15,10,.85)'); } }
 }
-function drawKnob() {
-  const P = D.pan, k = KNOB;
-  disc(k.x, k.y, 11, '#1e1e22'); disc(k.x, k.y, 9, '#c3c8ce');
-  if (P.on) { const f = P.heat / C.fire, fl = (frame >> 2) % 2; R(k.x - 24, k.y - 4 - fl, 6, 9 + fl, f > .85 ? '#ff8a3d' : '#4a8aff'); R(k.x - 23, k.y, 4, 4, '#ffd24a'); }
-  const a = P.on ? -Math.PI / 4 : -Math.PI * 3 / 4;
-  for (let s = 0; s < 8; s++) R(k.x + Math.cos(a) * s - 1, k.y + Math.sin(a) * s - 1, 2, 2, '#c9302c');
+function drawHeat(b, cur) {
+  const NM = ['끔', '약', '중', '강'], CL = ['#7a6e66', '#3f7fa8', '#d9a640', '#d83a2a'];
+  R(b.x - 2, b.y - 2, b.w * b.lv.length + 3, b.h + 4, '#1e1e22');
+  b.lv.forEach((lv, i) => {
+    const x = b.x + i * b.w, on = lv === cur, w = b.w - 1;
+    R(x, b.y, w, b.h, on ? CL[lv] : '#3a3e44'); R(x, b.y, w, 1, on ? '#ffffff66' : '#5a6068');
+    const c = on ? '#ffffff' : '#a0968c'; T(NM[lv], x + w / 2, b.y + 10, { size: 11, col: c, bold: true, al: 'c' });
+    // 불꽃: 약 1, 중 2, 강 3
+    const fl = on && (frame >> 3) % 2; for (let k = 0; k < lv; k++) { const fx0 = x + w / 2 - lv * 2.5 + k * 5 + 1; R(fx0 + 1, b.y + 3 - fl, 1, 2 + fl, on ? '#ffd24a' : '#5a6068'); R(fx0, b.y + 5, 3, 4, on ? '#ffc850' : '#5a6068'); }
+  });
 }
+function drawKnob() { drawHeat(POTH, D.potLv); drawHeat(PANH, D.pan.lv); }
 function drawShelf() {
   R(0, SHELF_Y, W, H - SHELF_Y, '#6b4a33'); R(0, SHELF_Y, W, 3, '#8a6a4a');
   const L = shelfLayout(), fitAll = L.length ? Math.min(...L.map(s => shortName(s.k).length > 4 ? 99 : Math.floor((s.w - 3) / tw(shortName(s.k), 10 / FS, true, 10) * 20) / 2)) : 10;
@@ -1843,7 +1853,7 @@ function drawTutorial() {
   const box = k => { const b = shelfLayout().find(q => q.k === k); return b ? { x: b.x + b.w / 2, y: b.y + b.h / 2 } : null; };
   let g = null;
   if (i === 1) g = ['drag', box('spaghetti'), POT];
-  else if (i === 2) g = ['tap', KNOB];
+  else if (i === 2) g = ['tap', { x: PANH.x + PANH.w * 2.5, y: PANH.y + 14 }];
   else if (i === 3) { const st = curStep(); if (st && st.a === 'add') g = ['drag', box(st.k), PAN]; }
   else if (i === 10) g = drag && drag.full ? ['drag', POT, PAN] : ['drag', LADLE, POT];
   else if (i === 4 || i === 6) g = ['wiggle', PAN];
@@ -1860,13 +1870,13 @@ function drawTutorial() {
 
 /* --- 메뉴(일시정지): 계속, 저장, 홈으로, 다시 시작 --- */
 let pause = null;
-function menuBtn() { R(2, 2, 32, 15, '#5a4632'); R(2, 2, 32, 1, '#8a6a4a'); T('멈춤', 18, 2, { size: 10, col: '#fff3d8', bold: true, al: 'c' }); }
+function menuBtn() { R(2, 2, 32, 15, '#5a4632'); R(2, 2, 32, 1, '#8a6a4a'); T('메뉴', 18, 2, { size: 10, col: '#fff3d8', bold: true, al: 'c' }); }
 function openPause() { pause = { msg: '', sure: false }; A.tap(); }
 function drawPause() {
   hits = [];
   R(0, 0, W, H, '#000000b0');
   panel(30, 100, 180, 228, '#f4ebd6', '#8a6a4a');
-  T('멈춤', 120, 108, { size: 14, col: '#2a1d16', bold: true, al: 'c' });
+  T('메뉴', 120, 108, { size: 14, col: '#2a1d16', bold: true, al: 'c' });
   const tut = D && D.tut;
   btn(50, 136, 140, 34, '계속하기', () => { A.tap(); pause = null; });
   if (!tut) btn(50, 176, 140, 34, '저장', () => { pause.msg = saveRun() ? '저장됨' : '저장 실패'; A.coin(); }, '#2f6a3f');
@@ -2166,8 +2176,9 @@ function dayDown(p) {
   if (D.tut && (tutIndex() === 0 || tutIndex() === 9)) { drag = { kind: 'tutTap', sx: p.x, sy: p.y }; return; }
   for (const s of shelfLayout()) if (inRect(p, s)) { drag = { kind: s.pasta ? 'pasta' : 'item', k: s.k, sx: p.x, sy: p.y }; A.pick(); return; }
   if (D.cur && D.cur.st === 'wait' && !D.tut && inRect(p, CARD)) { drag = { kind: 'card', sx: p.x, sy: p.y }; return; }
+  const hp = heatHit(PANH, p), hq = heatHit(POTH, p);
+  if (hp >= 0 || hq >= 0) { drag = { kind: 'heat', sx: p.x, sy: p.y }; if (hp >= 0) { if (hp !== D.pan.lv) knob(hp); } else { D.potLv = hq; A.knob(); } return; }
   if (inLadle(p)) { drag = { kind: 'ladle', sx: p.x, sy: p.y, full: false }; A.pick(); return; }
-  if (inKnob(p)) { drag = { kind: 'knob', sx: p.x, sy: p.y }; return; }
   if (D.pot && inPot(p)) { drag = { kind: 'pot', sx: p.x, sy: p.y }; D.pot.drag = true; A.pick(); return; }
   if (inPan(p)) { drag = { kind: 'pan', sx: p.x, sy: p.y, ly: p.y, dir: 0, run: 0, lift: false }; return; }
 }
@@ -2199,7 +2210,6 @@ function dayUp(p) {
     if (!d.moved) return;
     if (p.y < KIT_Y - 2) serve(); else if (inRect(p, TRASH)) { D.plate = null; A.splash(); fx('버림', '#ff8a7a'); }
   } else if (d.kind === 'ladle') { if (d.full && inPan(p)) panAdd('water'); }
-  else if (d.kind === 'knob') { if (!d.moved || inKnob(p)) knob(); }
   else if (d.kind === 'pot') {
     if (D.pot) D.pot.drag = false;
     if (!d.moved) return;
@@ -2268,6 +2278,7 @@ function botAct(k, Tg) {
   if (D.pot && D.pot.prog >= C.burnt) return dumpPot(), true;
   if (D.pot && D.pot.k !== c.pasta && !P.pasta) return dumpPot(), true;
   const pi = Rc.st.findIndex(x => x.a === 'pasta');
+  if (!D.pot) D.potLv = 2; else if (D.potLv > 1 && D.pot.prog > mid - 12 - k.sd) { D.potLv = 1; return true; }
   if (!D.pot && !P.pasta && P.step <= pi) {
     const rem = Rc.st.slice(P.step, pi).reduce((a, x, i) => a + (x.a === 'cook' ? x.n - (i ? 0 : P.prog) + Math.max(0, 30 - P.heat) / C.heatUp : k.gap + 1), 0);
     if (rem <= mid / (ITEMS[c.pasta].speed * C.potSpeed * (1 + C.speedPerWeek * (S.week - 1))) && potAdd(c.pasta)) return true;
@@ -2282,7 +2293,7 @@ function botAct(k, Tg) {
   if (s.a === 'cook') { if (!P.on) return knob(), true; return false; }
   if (s.a === 'pasta') {
     if (!D.pot) return false;
-    if (Tg.b === undefined) Tg.b = mid + gauss() * k.sd;
+    if (Tg.b === undefined) Tg.b = mid + gauss() * k.sd * C.potLv[1];
     if (D.pot.prog >= Tg.b) { delete Tg.b; drain(); return true; }
     if (P.on && P.heat > 60) return knob(), true;
     return false;
