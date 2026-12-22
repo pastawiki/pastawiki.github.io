@@ -1371,7 +1371,7 @@ const TUT_TEXT = [
   'Add to the pan',
   'Shake the pan',
   'Pasta into the pan',
-  'Toss',
+  'Mantecare',
   'Serve',
   'Throw it out',
   'Done',
@@ -1993,7 +1993,7 @@ function drawRecipe(r) {
     const X0 = 15 + (i % 4) * cw, Y0 = 171 + (i >> 2) * (ch + 2), k = x.a === 'add' ? x.k : x.a === 'pasta' ? Rc.pastas[0] : x.a;
     R(X0, Y0, cw - 2, ch, '#e8dcc0'); T(i + 1, X0 + 3, Y0, { size: 8, lo: 9.5, col: '#a08a6a', bold: true });
     icon(k, X0 + 13, Y0 + 5, 1.6);
-    T(x.a === 'add' ? itemName(k) : { cook: 'Cook', pasta: 'Pasta', toss: 'Toss', off: 'Heat off' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 15, { size: 9, col: '#2a1d16', bold: true, al: 'c', max: cw - 5 });
+    T(x.a === 'add' ? itemName(k) : { cook: 'Cook', pasta: 'Pasta', toss: 'Mantecare', off: 'Heat off' }[x.a], X0 + cw / 2 - 1, Y0 + ch - 15, { size: 9, col: '#2a1d16', bold: true, al: 'c', max: cw - 5 });
   });
   btn(16, 340, 100, 30, sp ? 'Remove special' : old ? 'Special yesterday' : 'Make it special', () => { if (old) { A.wrong(); return; } S.special = sp ? null : r; A.coin(); }, old ? '#a0968c' : '#c9302c');
   btn(124, 340, 100, 30, 'Close', () => { recView = null; A.tap(); }, '#6b4a33');
