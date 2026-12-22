@@ -627,7 +627,7 @@ const ING_SPR = {'tomato': ['................', '......1aa1......', '....11baab1
    'onion': ['................', '.......1a1......', '.......1a1......', '......1641......', '.....164441.....', '....16744441....', '...1674644441...', '..167464644441..', '..167464644441..', '..167464644431..', '..166464644331..', '...1664644331...', '....16644331....', '.....111111.....', '......1.1.1.....', '................'],
    'cream': ['......1111......', '.....1kllk1.....', '....1kllllk1....', '...1kllllllk1...', '...1111111111...', '...1llllllkm1...', '...1llllllkm1...', '...1hhhhhhhg1...', '...1hlllllhg1...', '...1hhhhhhhg1...', '...1llllllkm1...', '...1llllllkm1...', '...1lllllkkm1...', '...1mmmmmmmm1...', '...1111111111...', '................'],
    'mushroom': ['................', '................', '.....111111.....', '...1146644411...', '..146664444431..', '.14666444444331.', '.14644444443331.', '.13333333333331.', '..11117ll71111..', '.....1lll71.....', '.....1ll771.....', '.....1ll771.....', '.....1l7771.....', '....1l777761....', '.....111111.....', '................'],
-   'water': ['................', '.....7...7......', '....7...7.......', '.....7...7......', '................', '................', '.11111111111....', '.1uukuuuuuu1111.', '.1ukuuuuuuu1441.', '.1uuuuuuuuu1111.', '..1uuuuuuu1.....', '...1mmmmm1......', '....11111.......', '................', '................', '................'],
+   'water': ['................', '............11..', '...........1331.', '..........1m31..', '.........1m1....', '........1m1.....', '..11111.1m1.....', '.1mmmmm1m1......', '1m77777mm1......', '1m7ll77m1.......', '1m77777m1.......', '1mm777mm1.......', '.1mmmmm1........', '..11111.........', '................', '................'],
    'ragu': ['................', '....11111111....', '...1855855581...', '...1555555551...', '....11111111....', '..1kr222222221..', '..1kr222222221..', '..1kllllllll21..', '..1kl3r3r3rl21..', '..1kllllllll21..', '..1r2222222221..', '..1r2222222221..', '..1r2222222221..', '...1222222221...', '....11111111....', '................'],
    'cook': ['................', '.......1........', '......151.......', '......1551......', '.....155851.....', '....15588851....', '...1558888851...', '...1588ll8851...', '...158llll851...', '...158llll851...', '...1558ll8551...', '....15588551....', '.....155551.....', '......1111......', '................', '................'],
    'toss': ['................', '...7.....7......', '..767...767.....', '...7..7..7......', '.....767........', '......7.........', '................', '................', '.111111111111...', '.1oooooooooo1444', '..1pppppppp1....', '...11111111.....', '................', '................', '................', '................'],
@@ -725,7 +725,7 @@ function pastaPix(x, cx, cy, R, pk, c, rnd, part, tight) {
   }
 }
 // 소스·기름 웅덩이: [가운데, 가장자리, 빛] 색, 듬성(0~1)
-const POOLP = { oil: ['#5a4e2a', '#3e3620', '#9a8840', 1], wine: ['#6a2a3a', '#4a1828', '#9a4a5a', 1], cream: ['#f4ecd8', '#d8ccb0', '#ffffff', 1], tomato: ['#d8402a', '#a8281a', '#f07a5a', 1], ragu: ['#8c3a20', '#5a2212', '#b05a30', 1], egg: ['#f2c850', '#d8a030', '#ffe490', 1] };
+const POOLP = { water: ['#a89a68', '#7a6e46', '#e8dcae', 1], oil: ['#5a4e2a', '#3e3620', '#9a8840', 1], wine: ['#6a2a3a', '#4a1828', '#9a4a5a', 1], cream: ['#f4ecd8', '#d8ccb0', '#ffffff', 1], tomato: ['#d8402a', '#a8281a', '#f07a5a', 1], ragu: ['#8c3a20', '#5a2212', '#b05a30', 1], egg: ['#f2c850', '#d8a030', '#ffe490', 1] };
 function poolPix(x, cx, cy, R, p) {
   const [m, e, l, dens] = p;
   for (let Y = -R; Y <= R; Y++) for (let X = -R; X <= R; X++) {
@@ -1287,6 +1287,7 @@ function tutIndex() {
   const s = curStep(); if (!s) return 7;
   if (!P.pasta && !P.on) return 2;
   if (!D.pot && !P.pasta && P.step >= 3) return 1;
+  if (s.k === 'water') return 10;
   return { add: 3, cook: 4, pasta: 5, toss: 6 }[s.a] || 7;
 }
 const TUT_TEXT = [
@@ -1299,7 +1300,8 @@ const TUT_TEXT = [
   '섞기',
   '내기',
   '버리기',
-  '끝'
+  '끝',
+  '면수 넣기'
 ];
 // 처음 하는 사람은 바로 새 판으로. 처음 화면 '요리 연습'으로 들어온 사람은 처음 화면으로(전엔 새 판을 열어서 이어하기 저장을 덮었다, 2026-12-22)
 function endTutorial() { const again = M.tut; M.tut = true; saveMeta(); D = null; drag = null; pause = null; if (again) scene = 'title'; else newRun(); }
@@ -1340,12 +1342,19 @@ const KNOB = { x: 172, y: 262 }, TRASH = { x: 4, y: 242, w: 32, h: 40 };
 const CARD = { x: 150, y: 21, w: 87, h: 96 };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const inPot = p => dist(p, POT) < POT.r + 14, inPan = p => dist(p, PAN) < PAN.r + 10 || (p.x > PAN.x + 30 && p.x < W && Math.abs(p.y - PAN.y) < 10);
+// 국자: 냄비에서 면수를 떠서(지나가면 담긴다) 팬에 붓는다. 면을 삶는 중일 때만
+const LADLE = { x: 66, y: 268 };
+const inLadle = p => p.x > LADLE.x - 14 && p.x < LADLE.x + 36 && p.y > LADLE.y - 22 && p.y < LADLE.y + 14;
+function drawLadle(x, y, full) {
+  for (let i = 0; i < 22; i++) R(x + 5 + i, y - 4 - i * .55, 3, 3, i > 17 ? '#4a2e1a' : '#a9b0b8');
+  disc(x, y, 9, '#22252a'); disc(x, y, 8, '#a9b0b8'); disc(x, y, 6, full ? '#d8ac72' : '#3a3e44');
+  if (full) { disc(x, y, 5, '#f6e3a0'); R(x - 3, y - 2, 3, 1, '#ffffff'); } else R(x - 3, y - 3, 3, 1, '#80878f');
+}
 const inKnob = p => Math.abs(p.x - KNOB.x) < 26 && Math.abs(p.y - KNOB.y) < 16;
 // 선반: 가진 면 + 아는 메뉴 재료. 6칸씩, 아이콘 아래 이름
 function shelfLayout() {
   const ks = Object.keys(ITEMS).filter(k => ITEMS[k].pasta ? has(k) > 0 || (D && D.cur && D.cur.pasta === k) : S.known.some(r => REC[r].use.includes(k)));
   if (S.known.includes('ragu')) ks.push('ragu');
-  if (S.known.some(r => REC[r].use.includes('water'))) ks.push('water');
   const rows = Math.max(1, Math.ceil(ks.length / 6)), rh = Math.min(35, Math.floor((H - SHELF_Y - 4) / rows));
   return ks.map((k, i) => ({ k, pasta: !!(ITEMS[k] && ITEMS[k].pasta), x: 2 + (i % 6) * 39.5, y: SHELF_Y + 4 + Math.floor(i / 6) * rh, w: 38, h: rh - 2, big: rh >= 33 }));
 }
@@ -1411,6 +1420,7 @@ function drawDay() {
   drawPot(z);
   drawHeatBar();
   drawPan();
+  if (!(drag && drag.kind === 'ladle')) drawLadle(LADLE.x, LADLE.y, false);
   drawKnob();
   // 쓰레기통
   const tr = TRASH, over = drag && drag.moved && (drag.kind === 'pot' || drag.kind === 'pan') && inRect(ptr, tr);
@@ -1733,7 +1743,7 @@ function drawShelf() {
     // 위: 아이콘(가운데)과 개수(오른쪽 위), 아래: 이름. 칸이 낮으면 글자를 줄인다
     const nm = shortName(s.k), lh = Math.min(s.big ? 11 : 9.5, fitAll), ih = s.h - (s.big ? 12 : 9.5), sc = s.big && ih >= 20 ? 1.25 : 1, isz = 16 * sc;
     icon(s.k, s.x + (s.w - isz) / 2 + sc, s.y + Math.max(0, (ih - isz) / 2) + sc, sc);
-    if (s.k !== 'water') T(String(n), s.x + s.w - 1, s.y, { size: 7.6, lo: 9.5, col: empty ? '#ff8a7a' : '#f4ebd6', al: 'r', bold: true, sh: '#1a0f0a' });
+    T(String(n), s.x + s.w - 1, s.y, { size: 7.6, lo: 9.5, col: empty ? '#ff8a7a' : '#f4ebd6', al: 'r', bold: true, sh: '#1a0f0a' });
     T(nm, s.x + s.w / 2, s.y + s.h - (s.big ? 12 : 9.5) + ((s.big ? 12 : 9.5) - lh) / 2, { size: lh / FS, lo: lh, col: s.pasta ? '#F2C24B' : '#f4ebd6', al: 'c', bold: true, max: s.w - 2 });
     if (empty) R(s.x, s.y, s.w, s.h, '#00000077');
   });
@@ -1742,6 +1752,7 @@ function drawDrag() {
   if (!drag || !drag.moved) return;
   const x = ptr.x, y = ptr.y - 20;
   if (drag.kind === 'item' || drag.kind === 'pasta') { icon(drag.k, x - 14, y - 14, 2); }
+  else if (drag.kind === 'ladle') drawLadle(x, y, drag.full);
   else if (drag.kind === 'plate') { drawPlateBody(x, y, D.plate); }
   else if (drag.kind === 'pot') { X.save(); X.translate(x, y); X.scale(.7, .7); drawPotBody(0, 0, D.pot); X.restore(); }
   else if (drag.kind === 'pan' && drag.lift) {
@@ -1760,6 +1771,7 @@ function drawTutorial() {
   if (i === 1) g = ['drag', box('spaghetti'), POT];
   else if (i === 2) g = ['tap', KNOB];
   else if (i === 3) { const st = curStep(); if (st && st.a === 'add') g = ['drag', box(st.k), PAN]; }
+  else if (i === 10) g = drag && drag.full ? ['drag', POT, PAN] : ['drag', LADLE, POT];
   else if (i === 4 || i === 6) g = ['wiggle', PAN];
   else if (i === 5) g = ['drag', POT, PAN];
   else if (i === 7) g = ['drag', PAN, { x: PAN.x - 40, y: 60 }];
@@ -2025,6 +2037,7 @@ cv.addEventListener('pointermove', e => {
   if (!drag) return;
   if (Math.hypot(ptr.x - drag.sx, ptr.y - drag.sy) > 4) drag.moved = true;
   if (drag.kind === 'pan') panMove();
+  if (drag.kind === 'ladle' && !drag.full && D && D.pot && dist(ptr, POT) < POT.r) { drag.full = true; A.splash(); burst(POT.x, POT.y, ['#9fd0ea', '#ffffff'], 6); }
 });
 function endPtr(e, cancel) {
   if (e.pointerId !== pid) return;
@@ -2045,6 +2058,7 @@ function dayDown(p) {
   if (D.tut && (tutIndex() === 0 || tutIndex() === 9)) { drag = { kind: 'tutTap', sx: p.x, sy: p.y }; return; }
   for (const s of shelfLayout()) if (inRect(p, s)) { drag = { kind: s.pasta ? 'pasta' : 'item', k: s.k, sx: p.x, sy: p.y }; A.pick(); return; }
   if (D.cur && D.cur.st === 'wait' && !D.tut && inRect(p, CARD)) { drag = { kind: 'card', sx: p.x, sy: p.y }; return; }
+  if (inLadle(p)) { drag = { kind: 'ladle', sx: p.x, sy: p.y, full: false }; A.pick(); return; }
   if (inKnob(p)) { drag = { kind: 'knob', sx: p.x, sy: p.y }; return; }
   if (D.pot && inPot(p)) { drag = { kind: 'pot', sx: p.x, sy: p.y }; D.pot.drag = true; A.pick(); return; }
   if (inPan(p)) { drag = { kind: 'pan', sx: p.x, sy: p.y, ly: p.y, dir: 0, run: 0, lift: false }; return; }
@@ -2069,14 +2083,15 @@ function dayUp(p) {
   if (d.kind === 'early') { if (inRect(p, EARLY) && canClose()) earlyClose(); return; }
   if (d.kind === 'tutTap') { if (tutIndex() === 0) D.tut.intro = true; else endTutorial(); A.tap(); return; }
   if (d.kind === 'item' || d.kind === 'pasta') {
-    if (!d.moved) { fx(itemName(d.k) + (d.k === 'water' ? '' : ' · ' + has(d.k) + '개'), '#f4ebd6', d.sx, SHELF_Y - 18); return; }
+    if (!d.moved) { fx(itemName(d.k) + ' · ' + has(d.k) + '개', '#f4ebd6', d.sx, SHELF_Y - 18); return; }
     if (d.kind === 'item') { if (inPan(p)) panAdd(d.k); }
     else if (inPot(p)) potAdd(d.k);
     else if (inPan(p)) { fx('면은 냄비부터', '#ff8a7a'); A.wrong(); }
   } else if (d.kind === 'plate') {
     if (!d.moved) return;
     if (p.y < KIT_Y - 2) serve(); else if (inRect(p, TRASH)) { D.plate = null; A.splash(); fx('버림', '#ff8a7a'); }
-  } else if (d.kind === 'knob') { if (!d.moved || inKnob(p)) knob(); }
+  } else if (d.kind === 'ladle') { if (d.full && inPan(p)) panAdd('water'); }
+  else if (d.kind === 'knob') { if (!d.moved || inKnob(p)) knob(); }
   else if (d.kind === 'pot') {
     if (D.pot) D.pot.drag = false;
     if (!d.moved) return;
