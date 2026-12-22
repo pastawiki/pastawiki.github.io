@@ -8,7 +8,8 @@
    - pwScale.time(글, 표기 시간): 타이머 분. "1~2분 덜 삶는다"는 표기 시간에서 뺀다. 앱 레시피는 언어와 상관없이 영어 글로 읽는다(PW_STEN).
    - 검사: node dev/check-scale.js (10개 언어 × 모든 레시피 × 1~8인분에서 영어와 같은 양이 바뀌는지, 타이머가 같은지) */
 (function (W) {
-  const N = '(\\d+(?:[.,]\\d+)?)', RNG = '(?:(\\s?(?:~|〜|–|-)\\s?| à | a | bis | tot | do )' + N + ')?';
+  /* 수: 1/2, 1 1/2, ½, 1½, 1,000, 1,5 (유저 레시피에 나온다) */
+  const N = '((?:\\d+ )?\\d+/\\d+|\\d*[½¼¾⅓⅔]|\\d{1,3}(?:[.,]\\d{3})+(?!\\d)|\\d+(?:[.,]\\d+)?)', RNG = '(?:(\\s?(?:~|〜|–|-)\\s?| à | a | bis | tot | do )' + N + ')?';
   /* 언어마다: tb 큰술, ts 작은술(낱말 전체를 잡는다), L 리터 글자, dec 소수점, at 조금씩 더하기(뒤·앞), per 비율, water 물 */
   const pl = (one, few, many) => n => n === 1 ? one : (Number.isInteger(n) && n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) ? few : Number.isInteger(n) ? many : one.replace(/kę$|ka$/, 'ki');
   const LG = {
@@ -31,8 +32,15 @@
       : new RegExp(N + RNG + '(' + sp + ')(?:(' + L.ts + '|' + L.tb + ')' + (/^[a-zA-Z]+$/.test(L.tb) ? '(?![a-zA-Z])' : '') + '|' + (k === 'ko' ? '(ml|L|g)(?![A-Za-z])' : u) + ')', 'g');
     L.isTs = new RegExp('^(?:' + L.ts + ')$');
   }
-  const num = s => parseFloat(String(s).replace(',', '.'));
-  const frac = v => { const w = Math.floor(v + 1e-9), r = v - w, f = Math.abs(r - .25) < .02 ? '¼' : Math.abs(r - .5) < .02 ? '½' : Math.abs(r - .75) < .02 ? '¾' : r > .05 ? null : ''; return f == null ? null : (w || !f ? w : '') + f };
+  const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
+  const num = s => {
+    s = String(s); let m;
+    if ((m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/))) return (+m[1] || 0) + (+m[3] ? m[2] / m[3] : 0);
+    if ((m = s.match(/^(\d*)([½¼¾⅓⅔])$/))) return (+m[1] || 0) + FR[m[2]];
+    if (/^\d{1,3}([.,]\d{3})+$/.test(s) && !/^0/.test(s)) return +s.replace(/[.,]/g, '');
+    return parseFloat(s.replace(',', '.'));
+  };
+  const frac = v => { const w = Math.floor(v + 1e-9), r = v - w, f = Math.abs(r - .25) < .02 ? '¼' : Math.abs(r - .5) < .02 ? '½' : Math.abs(r - .75) < .02 ? '¾' : Math.abs(r - 1 / 3) < .02 ? '⅓' : Math.abs(r - 2 / 3) < .02 ? '⅔' : r > .05 ? null : ''; return f == null ? null : (w || !f ? w : '') + f };
   const spoon = (v, dec) => { const f = frac(v); return f != null ? f : String(Math.round(v * 10) / 10).replace('.', dec) };
   function vol(ml, L, big, sp) {   // ml → 글. big: 리터 글자
     if (ml >= 1000) return String(Math.round(ml / 100) / 10).replace('.', L.dec) + sp + big;
@@ -62,11 +70,11 @@
         const f = u === 'ml' ? 1 : 1000; return n2 ? vol(v1 * f, L, big, sp).replace(/\s?\D+$/, '') + sep + vol(v2 * f, L, big, sp) : vol(v1 * f, L, big, sp);
       }
       const ts = L.isTs.test(w), wet = L.water ? L.water.test(head) : L.wafter && L.wafter.test(rest);
-      if (wet && !ts && top >= 8) { const r = x => Math.round(x * 1.5) * 10; return (n2 ? r(v1) + sep : '') + r(top) + sp0 + 'ml' }
+      if (wet && !ts && top >= 8) { const r = x => Math.round(x * 1.5) * 10; return (n2 ? r(v1) + sep : '') + r(top) + sp0 + 'ml' + (lang === 'ko' ? '\u0001' : '') }
       const F = ts ? L.tsf : L.tbf, word = lang === 'pl' ? plF(w, top, ts ? 'łyżecz' : 'łyż') : F ? F(top) : w;
       const nums = spoon(v1, L.dec) + (n2 ? sep + spoon(v2, L.dec) : '');
       return L.pre ? word + nums : nums + sp + word;
-    });
+    }).replace(/\u0001(으로|을|이(?=[ ,])|은|과)?/g, (m, p) => p ? { 으로: '로', 을: '를', 이: '가', 은: '는', 과: '와' }[p] : '');  // 큰술 → ml로 바뀐 자리의 조사
   }
   /* 문장으로 나눠서 하나씩(비율은 문장 단위로 본다) */
   const step = (s, lang, g, k) => String(s).split(/((?:[.!?]\s+(?=[A-ZÀ-ÖØ-ÞŁŚŻŹĆ0-9¿¡가-힣"(]))|。|(?<=다)\.\s*)/).map((x, i) => i % 2 ? x : sentence(x, LG[lang] ? lang : 'en', g, k || 1)).join('');
@@ -75,13 +83,25 @@
   const MIN = '(?:분|[mM]in(?:ut(?:e[ns]?|os?|i|ę|y|ach|a)?|uut)?(?![a-zà-ž])\\.?|分)', HR = "(?:시간|hours?\\b|heures?\\b|(?<![a-z])or[ae]\\b|Stunden?\\b|horas?\\b|uur\\b|uren\\b|(?<![a-zà-ž])h(?![a-z])|時間|godzin(?:ę|y|a)?(?![a-z]))";
   const LESS_A = new RegExp(N + RNG + '\\s*' + MIN + '\\s*(?:덜|less|short\\b|de moins|(?:in )?meno|weniger|kürzer|menos|a menos|minder|korter|krócej|mniej|短く|少なく)');
   const EVERY = new RegExp('(?:[Ee]very|toutes les|ogni|[Aa]lle|cada|elke|co|a cada) ' + N + RNG + '\\s*' + MIN + '|' + N + RNG + '\\s*(?:분마다|分ごと)', 'g');
-  const ANY = new RegExp(N + RNG + '\\s*(?:' + HR + '(?:\\s*(?:e|et|y|und|en|i)?\\s*(\\d+)(?:\\s*' + MIN + ')?)?|(?:more )?' + MIN + ')');
-  /* → {m: 분, off: 뺀 분(면 표기 시간 기준이면)} */
-  function time(s, ck) {
-    s = String(s); const l = s.match(LESS_A), c = parseInt(ck, 10);
-    if (l) { const off = num(l[3] || l[1]); if (c > off) return { m: c - off, off }; s = s.replace(LESS_A, '') }
-    const m = s.replace(EVERY, '').match(ANY); if (!m) return { m: 0 };
-    return { m: Math.round(new RegExp(HR).test(m[0]) ? num(m[1]) * 60 + (+m[4] || 0) : num(m[1])) };
+  const LAST = new RegExp('(?:in the last|for the last|마지막|最後の) ' + N + '\\s*' + MIN + '|마지막 ?' + N + '\\s*분|最後の' + N + '分|\\(' + N + RNG + '\\s*' + MIN + '[^)]*\\)', 'g');  // "마지막 5분에 넣는다", 괄호 안 참고 시간은 타이머가 아니다
+  const ANY = new RegExp(N + RNG + '\\s*(?:' + HR + '(?:\\s*(?:e|et|y|und|en|i)?\\s*(\\d+)(?:\\s*' + MIN + ')?|\\s*(반)(?![가-힣]))?|(?:more )?' + MIN + ')');
+  /* 면을 표기 시간대로(또는 그 절반만) 삶는 단계. FIX: 글에 시간이 있어도 면 시간을 써야 하는 단계(채소 넣는 때, 냄비에서 바로 익히기) */
+  const PKG = /for the package time|[Cc]ook the pasta (?:al dente )?with|표기 ?시간 ?대로|면을 (?:알덴테로 )?삶는다/, HALF = /half the package time|표기 ?시간의 절반/, FIX = { 'cime:2': 1, 'pata:4': 1 };
+  /* → {m: 분, ck: 면 표기 시간으로 계산했으면 1} */
+  function time(s, ck, key) { return times(s, ck, key)[0] || { m: 0 } }
+  /* 한 단계의 시간 전부(최대 3개, 같은 시간은 하나). 앞이 면 시간 */
+  function times(s, ck, key) {
+    s = String(s); const out = [], l = s.match(LESS_A), c = parseInt(ck, 10);
+    if (c && (FIX[key] || (!l && PKG.test(s)))) return [{ m: c, ck: 1 }];
+    if (c && HALF.test(s)) return [{ m: Math.max(1, Math.round(c / 2)), ck: 1 }];
+    if (l) { const off = num(l[3] || l[1]); if (c > off) out.push({ m: c - off, ck: 1 }); s = s.replace(LESS_A, '') }
+    s = s.replace(EVERY, '').replace(LAST, '').replace(/Fresh pasta or ravioli[^.]*\.|생면이나 라비올리는[^.]*\./, '');
+    for (let m; out.length < 3 && (m = s.match(ANY));) {
+      const v = Math.round(new RegExp(HR).test(m[0]) ? num(m[1]) * 60 + (+m[4] || (m[5] ? 30 : 0)) : num(m[1]));
+      if (v > 0 && v <= 1440 && !out.some(o => o.m === v)) out.push({ m: v });
+      s = s.slice(m.index + m[0].length);
+    }
+    return out;
   }
-  W.pwScale = { step, time, LG };
+  W.pwScale = { step, time, times, LG };
 })(typeof window !== 'undefined' ? window : globalThis);
