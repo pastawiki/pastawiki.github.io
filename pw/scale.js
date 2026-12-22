@@ -33,11 +33,12 @@
     L.isTs = new RegExp('^(?:' + L.ts + ')$');
   }
   const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
-  const num = s => {
+  /* dec: 소수점 글자(언어마다). '.'이면 쉼표가 천 단위, ','이면 점이 천 단위 */
+  const num = (s, dec) => {
     s = String(s); let m;
     if ((m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/))) return (+m[1] || 0) + (+m[3] ? m[2] / m[3] : 0);
     if ((m = s.match(/^(\d*)([½¼¾⅓⅔])$/))) return (+m[1] || 0) + FR[m[2]];
-    if (/^\d{1,3}([.,]\d{3})+$/.test(s) && !/^0/.test(s)) return +s.replace(/[.,]/g, '');
+    if ((dec === ',' ? /^[1-9]\d{0,2}(\.\d{3})+$/ : /^[1-9]\d{0,2}(,\d{3})+$/).test(s)) return +s.replace(/[.,]/g, '');
     return parseFloat(s.replace(',', '.'));
   };
   const frac = v => { const w = Math.floor(v + 1e-9), r = v - w, f = Math.abs(r - .25) < .02 ? '¼' : Math.abs(r - .5) < .02 ? '½' : Math.abs(r - .75) < .02 ? '¾' : Math.abs(r - 1 / 3) < .02 ? '⅓' : Math.abs(r - 2 / 3) < .02 ? '⅔' : r > .05 ? null : ''; return f == null ? null : (w || !f ? w : '') + f };
@@ -64,7 +65,7 @@
       if (L.pre) { [w, n1, sep, n2] = a; if (!w) [, , , , n1, sep, n2, u] = a; sp = '' } else[n1, sep, n2, sp, w, u] = a;
       const rest = whole.slice(off + m.length), head = whole.slice(0, off);
       if ((L.after && L.after.test(rest)) || (L.before && L.before.test(head))) return m;
-      const v1 = num(n1) * k, v2 = n2 ? num(n2) * k : 0, top = v2 || v1;
+      const v1 = num(n1, L.dec) * k, v2 = n2 ? num(n2, L.dec) * k : 0, top = v2 || v1;
       if (u) {
         if (u === 'g') return Math.round(v1) + (n2 ? sep + Math.round(v2) : '') + sp + u;
         const f = u === 'ml' ? 1 : 1000; return n2 ? vol(v1 * f, L, big, sp).replace(/\s?\D+$/, '') + sep + vol(v2 * f, L, big, sp) : vol(v1 * f, L, big, sp);
@@ -77,10 +78,14 @@
     }).replace(/\u0001(으로|을|이(?=[ ,])|은|과)?/g, (m, p) => p ? { 으로: '로', 을: '를', 이: '가', 은: '는', 과: '와' }[p] : '');  // 큰술 → ml로 바뀐 자리의 조사
   }
   /* 문장으로 나눠서 하나씩(비율은 문장 단위로 본다) */
-  const step = (s, lang, g, k) => String(s).split(/((?:[.!?]\s+(?=[A-ZÀ-ÖØ-ÞŁŚŻŹĆ0-9¿¡가-힣"(]))|。|(?<=다)\.\s*)/).map((x, i) => i % 2 ? x : sentence(x, LG[lang] ? lang : 'en', g, k || 1)).join('');
+  /* 유저가 쓴 글에만: 컵·kg·쪽·개처럼 앱 레시피 글에는 안 나오는 단위. "4개로 자른다", "2장씩"은 양이 아니다 */
+  const UX = { ko: /(\d+ \d+\/\d+|\d+\/\d+|\d*[½¼¾⅓⅔]|\d+(?:\.\d+)?)(\s?)(컵|cc|kg|리터|스푼|숟가락|숟갈|T|줌|쪽|개|장|알|마리|캔|봉지|꼬집)(?!으?로|씩|[A-Za-z]|월|짜리)/g, en: /(\d+ \d+\/\d+|\d+\/\d+|\d*[½¼¾⅓⅔]|\d+(?:\.\d+)?)( )(cups?|cloves?|cans?|slices?|handfuls?|kg|oz|lbs?|eggs?)\b(?! at a time| each)/g };
+  const extra = (s, lang, k) => !UX[lang] || k === 1 ? s : s.split(/((?:[.!?]\s+))/).map(x => LG[lang].per.test(x) ? x : x.replace(UX[lang], (m, n, sp, u) => { const v = num(n, '.') * k; return spoon(v, '.') + sp + (lang === 'en' && /^(cup|clove|can|slice|handful|egg)s?$/.test(u) ? u.replace(/s$/, '') + (v > 1 ? 's' : '') : u) })).join('');
+  /* usr: 유저가 쓴 글 */
+  const step = (s, lang, g, k, usr) => usr ? extra(step(s, lang, g, k), LG[lang] ? lang : 'en', k || 1) : String(s).split(/((?:[.!?]\s+(?=[A-ZÀ-ÖØ-ÞŁŚŻŹĆ0-9¿¡가-힣"(]))|。|(?<=다)\.\s*)/).map((x, i) => i % 2 ? x : sentence(x, LG[lang] ? lang : 'en', g, k || 1)).join('');
 
   /* 타이머 */
-  const MIN = '(?:분|[mM]in(?:ut(?:e[ns]?|os?|i|ę|y|ach|a)?|uut)?(?![a-zà-ž])\\.?|分)', HR = "(?:시간|hours?\\b|heures?\\b|(?<![a-z])or[ae]\\b|Stunden?\\b|horas?\\b|uur\\b|uren\\b|(?<![a-zà-ž])h(?![a-z])|時間|godzin(?:ę|y|a)?(?![a-z]))";
+  const MIN = '(?:분|[mM]in(?:s|ut(?:e[ns]?|os?|i|ę|y|ach|a)?|uut)?(?![a-zà-ž])\\.?|分)', HR = "(?:시간|hours?\\b|hrs?\\b\\.?|Std\\.?|godz(?![a-z])\\.?|heures?\\b|(?<![a-z])or[ae]\\b|Stunden?\\b|horas?\\b|uur\\b|uren\\b|(?<![a-zà-ž])h(?![a-z])|時間|godzin(?:ę|y|a)?(?![a-z]))";
   const LESS_A = new RegExp(N + RNG + '\\s*' + MIN + '\\s*(?:덜|less|short\\b|de moins|(?:in )?meno|weniger|kürzer|menos|a menos|minder|korter|krócej|mniej|短く|少なく)');
   const EVERY = new RegExp('(?:[Ee]very|toutes les|ogni|[Aa]lle|cada|elke|co|a cada) ' + N + RNG + '\\s*' + MIN + '|' + N + RNG + '\\s*(?:분마다|分ごと)', 'g');
   const LAST = new RegExp('(?:in the last|for the last|마지막|最後の) ' + N + '\\s*' + MIN + '|마지막 ?' + N + '\\s*분|最後の' + N + '分|\\(' + N + RNG + '\\s*' + MIN + '[^)]*\\)', 'g');  // "마지막 5분에 넣는다", 괄호 안 참고 시간은 타이머가 아니다
@@ -103,5 +108,5 @@
     }
     return out;
   }
-  W.pwScale = { step, time, times, LG };
+  W.pwScale = { step, time, times, num, LG };
 })(typeof window !== 'undefined' ? window : globalThis);
