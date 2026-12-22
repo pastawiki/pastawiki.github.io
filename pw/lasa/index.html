@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":2,"pa":100,"ing":[["다진 소고기",200,"g","c"],["토마토 홀 캔",200,"g","c"],["양파",0.5,"개","c"],["당근",0.5,"개","c"],["우유",400,"ml","c"],["버터",30,"g","c"],["밀가루",30,"g","c"],["파르미지아노",50,"g","c"]],"st":["볼로녜제 라구를 만든다(라구 알라 볼로녜제 레시피 참고). 라자냐용은 조금 묽게 두는 게 좋다.","베샤멜: 냄비에 버터를 약불로 녹이고 밀가루를 넣어 2분, 색이 나지 않게 볶는다.","데운 우유를 한 국자씩 넣으며 거품기로 계속 젓는다. 덩어리 없이 매끈해지면 약불에서 5분 더 저어 요구르트 농도로 만들고 소금으로 간한다.","오븐을 200도로 예열한다. 생면이나 삶지 않는 라자냐가 아니면, 면을 물 1L당 소금 10g으로 2~3분 데쳐 찬물에 헹군다.","오븐 그릇 바닥에 라구를 얇게 바른다.","면 → 라구 → 베샤멜 → 파르미지아노 순으로 4~5층 쌓고, 맨 위는 베샤멜과 파르미지아노로 덮는다.","200도에서 30분, 윗면이 노릇해질 때까지 굽는다. 색이 덜 나면 5분 더 굽는다.","꺼내서 15분 쉬게 한 뒤 자른다."]};</script>
+<script>window.PW_R={"sv":2,"pa":100,"ing":[["다진 소고기",200,"g","c"],["토마토 홀 캔",200,"g","c"],["양파",0.5,"개","c"],["당근",0.5,"개","c"],["우유",400,"ml","c"],["버터",30,"g","c"],["밀가루",30,"g","c"],["파르미지아노",50,"g","c"],["소금",null,"","f"]],"st":["볼로녜제 라구를 만든다(라구 알라 볼로녜제 레시피 참고). 라자냐용은 조금 묽게 두는 게 좋다.","베샤멜: 냄비에 버터를 약불로 녹이고 밀가루를 넣어 2분, 색이 나지 않게 볶는다.","데운 우유를 한 국자씩 넣으며 거품기로 계속 젓는다. 덩어리 없이 매끈해지면 약불에서 5분 더 저어 요구르트 농도로 만들고 소금으로 간한다.","오븐을 200도로 예열한다. 생면이나 삶지 않는 라자냐가 아니면, 면을 물 1L당 소금 10g으로 2~3분 데쳐 찬물에 헹군다.","오븐 그릇 바닥에 라구를 얇게 바른다.","면 → 라구 → 베샤멜 → 파르미지아노 순으로 4~5층 쌓고, 맨 위는 베샤멜과 파르미지아노로 덮는다.","200도에서 30분, 윗면이 노릇해질 때까지 굽는다. 색이 덜 나면 5분 더 굽는다.","꺼내서 15분 쉬게 한 뒤 자른다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

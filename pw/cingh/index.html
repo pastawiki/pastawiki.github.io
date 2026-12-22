@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":2,"pa":100,"ing":[["돼지고기 덩어리(목살·갈비)",300,"g","c"],["레드와인",150,"ml","c"],["토마토 홀 캔",150,"g","f"],["양파",0.5,"개","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["로즈마리",1,"줄기","f"],["파르미지아노",15,"g","g"]],"st":["고기를 2cm 크기로 깍둑 썬다. 시간이 되면 레드와인과 로즈마리에 담가 냉장고에서 하룻밤 재운다.","양파, 당근, 셀러리를 잘게 다진다.","재운 고기는 건져 키친타월로 물기를 닦는다. 재운 와인은 버리지 않는다.","두꺼운 냄비에 올리브유를 두르고 다진 채소를 약불에서 10분 볶은 뒤 한쪽으로 밀어 둔다.","불을 올려 고기를 넣고 겉이 노릇해질 때까지 굽는다. 소금, 후추를 한다.","와인(재운 와인 포함)을 붓고 알코올 냄새가 날아갈 때까지 끓인다.","토마토와 물을 고기가 겨우 잠길 만큼 넣고, 뚜껑을 덮어 아주 약불에서 2~3시간 끓인다. 30분마다 저어 주고 마르면 물을 더한다.","고기가 주걱으로 눌러 부서질 정도가 되면, 몇 덩이를 으깨 소스를 걸쭉하게 한다.","파파르델레 같은 넓은 면을 1분 덜 삶아 소스와 1분 버무리고 파르미지아노를 뿌린다."]};</script>
+<script>window.PW_R={"sv":2,"pa":100,"ing":[["돼지고기 덩어리(목살·갈비)",300,"g","c"],["레드와인",150,"ml","c"],["토마토 홀 캔",150,"g","f"],["양파",0.5,"개","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["로즈마리",1,"줄기","f"],["파르미지아노",15,"g","g"],["올리브유",3,"큰술","c"],["흑후추",null,"","f"],["소금",null,"","f"]],"st":["고기를 2cm 크기로 깍둑 썬다. 시간이 되면 레드와인과 로즈마리에 담가 냉장고에서 하룻밤 재운다.","양파, 당근, 셀러리를 잘게 다진다.","재운 고기는 건져 키친타월로 물기를 닦는다. 재운 와인은 버리지 않는다.","두꺼운 냄비에 올리브유를 두르고 다진 채소를 약불에서 10분 볶은 뒤 한쪽으로 밀어 둔다.","불을 올려 고기를 넣고 겉이 노릇해질 때까지 굽는다. 소금, 후추를 한다.","와인(재운 와인 포함)을 붓고 알코올 냄새가 날아갈 때까지 끓인다.","토마토와 물을 고기가 겨우 잠길 만큼 넣고, 뚜껑을 덮어 아주 약불에서 2~3시간 끓인다. 30분마다 저어 주고 마르면 물을 더한다.","고기가 주걱으로 눌러 부서질 정도가 되면, 몇 덩이를 으깨 소스를 걸쭉하게 한다.","파파르델레 같은 넓은 면을 1분 덜 삶아 소스와 1분 버무리고 파르미지아노를 뿌린다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

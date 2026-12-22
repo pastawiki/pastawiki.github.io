@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":2,"pa":100,"ing":[["양파",3,"개","c"],["소고기 사태·양지",250,"g","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["화이트와인",100,"ml","f"],["파르미지아노",25,"g","f"]],"st":["양파를 얇게 채 썬다. 산처럼 많아 보여도 끓이면 크게 줄어든다.","당근과 셀러리는 잘게 다지고, 고기는 주먹 반만 한 크기로 썬다.","두꺼운 냄비에 올리브유를 두르고, 소금을 한 고기를 중불에서 겉만 노릇하게 굽는다.","당근, 셀러리, 양파를 모두 넣고 소금 한 꼬집을 뿌린 뒤 뚜껑을 덮는다. 아주 약불에서 30분 두면 양파에서 물이 나와 자작해진다.","화이트와인을 붓고, 뚜껑을 살짝 열어 둔 채 아주 약불에서 2시간 30분 끓인다. 30분마다 저어 주고, 바닥에 붙으면 물을 조금 더한다.","양파가 녹아 갈색 잼처럼 되고 고기가 부서지면 완성이다. 고기를 포크로 결대로 찢어 소스에 섞는다.","지티나 리가토니를 1분 덜 삶아 소스와 면수 조금을 넣고 1분 버무린다. 파르미지아노를 뿌린다."]};</script>
+<script>window.PW_R={"sv":2,"pa":100,"ing":[["양파",3,"개","c"],["소고기 사태·양지",250,"g","c"],["당근",0.5,"개","c"],["셀러리",0.5,"대","c"],["화이트와인",100,"ml","f"],["파르미지아노",25,"g","f"],["올리브유",3,"큰술","c"],["소금",null,"","f"]],"st":["양파를 얇게 채 썬다. 산처럼 많아 보여도 끓이면 크게 줄어든다.","당근과 셀러리는 잘게 다지고, 고기는 주먹 반만 한 크기로 썬다.","두꺼운 냄비에 올리브유를 두르고, 소금을 한 고기를 중불에서 겉만 노릇하게 굽는다.","당근, 셀러리, 양파를 모두 넣고 소금 한 꼬집을 뿌린 뒤 뚜껑을 덮는다. 아주 약불에서 30분 두면 양파에서 물이 나와 자작해진다.","화이트와인을 붓고, 뚜껑을 살짝 열어 둔 채 아주 약불에서 2시간 30분 끓인다. 30분마다 저어 주고, 바닥에 붙으면 물을 조금 더한다.","양파가 녹아 갈색 잼처럼 되고 고기가 부서지면 완성이다. 고기를 포크로 결대로 찢어 소스에 섞는다.","지티나 리가토니를 1분 덜 삶아 소스와 면수 조금을 넣고 1분 버무린다. 파르미지아노를 뿌린다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

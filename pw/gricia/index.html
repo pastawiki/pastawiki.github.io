@@ -70,6 +70,7 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
   </div>
 </div>
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["관찰레",50,"g","c"],["페코리노 로마노",30,"g","c"],["흑후추",null,"","c"],["소금",null,"","f"]],"st":["면 100g당 물 1L, 소금 7g 정도로 덜 짜게 물을 끓인다.","관찰레는 껍질을 떼고 1cm 두께 막대로 썬다. 페코리노는 곱게 간다.","찬 팬에 관찰레를 넣고 약불에서 8~10분, 기름이 나오고 겉이 바삭해질 때까지 굽는다. 바삭한 조각 절반은 건져 둔다.","면을 넣고 표기 시간보다 2분 덜 삶는다.","관찰레 팬에 면수 3큰술과 후추를 넣고 흔들어 기름과 섞는다.","면을 옮겨 중불에서 1~2분 저으며 마저 익힌다.","불을 끄고 30초 식힌 뒤, 페코리노를 한 줌씩 넣고 면수로 농도를 맞추며 크림처럼 섞는다.","그릇에 담고 건져 둔 관찰레와 후추를 올린다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

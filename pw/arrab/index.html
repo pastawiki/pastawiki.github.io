@@ -70,6 +70,7 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
   </div>
 </div>
 <script>window.PW_R={"sv":1,"pa":100,"ing":[["토마토 홀 캔",200,"g","c"],["마늘",2,"쪽","c"],["페페론치노",2,"개","c"],["올리브유",3,"큰술","c"],["이탈리안 파슬리",null,"","g"],["소금",null,"","f"]],"st":["면 100g당 물 1L, 소금 10g으로 물을 끓인다.","마늘은 얇게 저미고 페페론치노는 부순다. 토마토는 손으로 으깬다.","팬에 올리브유, 마늘, 페페론치노를 넣고 약불에서 2~3분, 마늘이 연한 금색이 되고 기름이 붉게 물들 때까지 볶는다.","토마토와 소금 한 꼬집을 넣고 중약불에서 15분 졸인다. 맛을 보고 덜 매우면 페페론치노를 더한다.","면을 표기 시간보다 1~2분 덜 삶아 소스 팬으로 옮긴다.","면수를 조금씩 넣으며 중불에서 1~2분 버무린다.","불을 끄고 파슬리를 뿌린다. 로마에서는 치즈를 올리지 않는다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

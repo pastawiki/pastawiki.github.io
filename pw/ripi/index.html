@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":2,"pa":100,"ing":[["리코타",250,"g","c"],["시금치",150,"g","f"],["파르미지아노",40,"g","c"],["토마토 홀 캔",300,"g","c"],["모차렐라",100,"g","f"],["달걀",1,"개","f"]],"st":["오븐을 190도로 예열한다.","시금치를 끓는 물에 30초 데쳐 찬물에 헹구고, 손으로 물기를 꼭 짜서 잘게 다진다.","볼에 리코타, 시금치, 파르미지아노 절반, 달걀, 소금, 후추를 넣고 섞어 속을 만든다.","토마토에 소금과 올리브유를 넣고 10분 끓여 간단한 소스를 만든다.","콘킬리오니를 물 1L당 소금 10g으로 표기 시간의 절반만 삶는다. 찬물에 잠깐 헹구고 올리브유를 조금 묻혀 서로 붙지 않게 한다.","오븐 그릇에 소스 절반을 깔고, 면마다 속을 한 숟가락씩 채워 입구가 위로 오게 나란히 놓는다. 짤주머니를 쓰면 더 쉽다.","남은 소스를 끼얹고, 찢은 모차렐라와 남은 파르미지아노를 올린다.","호일을 덮어 15분, 호일을 벗기고 10분 더, 윗면이 노릇해질 때까지 굽는다."]};</script>
+<script>window.PW_R={"sv":2,"pa":100,"ing":[["리코타",250,"g","c"],["시금치",150,"g","f"],["파르미지아노",40,"g","c"],["토마토 홀 캔",300,"g","c"],["모차렐라",100,"g","f"],["달걀",1,"개","f"],["올리브유",2,"큰술","c"],["흑후추",null,"","f"],["소금",null,"","f"]],"st":["오븐을 190도로 예열한다.","시금치를 끓는 물에 30초 데쳐 찬물에 헹구고, 손으로 물기를 꼭 짜서 잘게 다진다.","볼에 리코타, 시금치, 파르미지아노 절반, 달걀, 소금, 후추를 넣고 섞어 속을 만든다.","토마토에 소금과 올리브유를 넣고 10분 끓여 간단한 소스를 만든다.","콘킬리오니를 물 1L당 소금 10g으로 표기 시간의 절반만 삶는다. 찬물에 잠깐 헹구고 올리브유를 조금 묻혀 서로 붙지 않게 한다.","오븐 그릇에 소스 절반을 깔고, 면마다 속을 한 숟가락씩 채워 입구가 위로 오게 나란히 놓는다. 짤주머니를 쓰면 더 쉽다.","남은 소스를 끼얹고, 찢은 모차렐라와 남은 파르미지아노를 올린다.","호일을 덮어 15분, 호일을 벗기고 10분 더, 윗면이 노릇해질 때까지 굽는다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

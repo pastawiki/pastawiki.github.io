@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":1,"pa":100,"ing":[["참치 통조림",1,"캔(80g)","c"],["토마토 홀 캔",150,"g","c"],["케이퍼",1,"작은술","f"],["마늘",1,"쪽","c"],["올리브유",2,"큰술","c"],["이탈리안 파슬리",null,"","g"]],"st":["참치 캔은 체에 밭쳐 기름을 뺀다. 케이퍼는 헹구고 마늘은 저민다.","면 100g당 물 1L, 소금 10g으로 물을 끓인다.","팬에 올리브유와 마늘을 넣고 약불에서 2분 향을 낸다.","토마토를 넣고 중약불에서 10분 끓인다.","면을 넣는다.","소스에 참치와 케이퍼를 넣고, 덩어리를 너무 부수지 않게 저으며 2분 데운다.","면을 1~2분 덜 삶아 옮기고 면수를 조금씩 넣으며 1~2분 버무린다.","파슬리와 올리브유 한 바퀴로 마무리한다."]};</script>
+<script>window.PW_R={"sv":1,"pa":100,"ing":[["참치 통조림",1,"캔(80g)","c"],["토마토 홀 캔",150,"g","c"],["케이퍼",1,"작은술","f"],["마늘",1,"쪽","c"],["올리브유",2,"큰술","c"],["이탈리안 파슬리",null,"","g"],["소금",null,"","f"]],"st":["참치 캔은 체에 밭쳐 기름을 뺀다. 케이퍼는 헹구고 마늘은 저민다.","면 100g당 물 1L, 소금 10g으로 물을 끓인다.","팬에 올리브유와 마늘을 넣고 약불에서 2분 향을 낸다.","토마토를 넣고 중약불에서 10분 끓인다.","면을 넣는다.","소스에 참치와 케이퍼를 넣고, 덩어리를 너무 부수지 않게 저으며 2분 데운다.","면을 1~2분 덜 삶아 옮기고 면수를 조금씩 넣으며 1~2분 버무린다.","파슬리와 올리브유 한 바퀴로 마무리한다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');

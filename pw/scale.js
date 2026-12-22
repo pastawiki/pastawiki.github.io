@@ -1,0 +1,87 @@
+/* 파스타위키 - 만드는 법 글의 양과 시간 계산 (2026-12-23)
+   인분을 바꾸면 단계 글 안의 양(물 600ml, 면수 3큰술…)도 재료 목록처럼 바뀌고, 요리 모드 타이머는 단계 글에서 시간을 읽는다.
+   전에는 한국어·영어 문장만 알아봐서 다른 8개 언어는 양이 그대로이고 타이머가 틀렸다(v19 평가).
+   - pwScale.step(글, 언어, 면 g, k): k = 지금 인분 / 레시피 기준 인분.
+       "한 번에 1큰술씩"처럼 조금씩 더하는 양은 그대로. "1L당 소금 5g"처럼 비율로 적은 양도 그대로.
+       "면 100g당 물 1L, 소금 10g"은 지금 면 양에 맞춘 값으로.
+       물·면수가 8큰술을 넘으면 ml로 적는다(16큰술은 재기 어렵다).
+   - pwScale.time(글, 표기 시간): 타이머 분. "1~2분 덜 삶는다"는 표기 시간에서 뺀다. 앱 레시피는 언어와 상관없이 영어 글로 읽는다(PW_STEN).
+   - 검사: node dev/check-scale.js (10개 언어 × 모든 레시피 × 1~8인분에서 영어와 같은 양이 바뀌는지, 타이머가 같은지) */
+(function (W) {
+  const N = '(\\d+(?:[.,]\\d+)?)', RNG = '(?:(\\s?(?:~|〜|–|-)\\s?| à | a | bis | tot | do )' + N + ')?';
+  /* 언어마다: tb 큰술, ts 작은술(낱말 전체를 잡는다), L 리터 글자, dec 소수점, at 조금씩 더하기(뒤·앞), per 비율, water 물 */
+  const pl = (one, few, many) => n => n === 1 ? one : (Number.isInteger(n) && n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) ? few : Number.isInteger(n) ? many : one.replace(/kę$|ka$/, 'ki');
+  const LG = {
+    ko: { tb: '큰술', ts: '작은술', dec: '.', after: /^씩/, per: /(?:100g|1L)(?:당|에)/, water: /[물수]\s?$/ },
+    en: { tb: 'tbsp', ts: 'tsp', dec: '.', sp: ' ', after: /^[^.,;]{0,22}? at a time/, per: /per (?:100 g|1 L)/, wafter: /^ of (?:the )?[a-z ]*water/ },
+    fr: { tb: 'c\\. à soupe', ts: 'c\\. à (?:café|c\\.)', dec: ',', sp: ' ', after: /^[^.,;]{0,30}? à la fois/, per: /pour (?:100 g|1 L)|par litre/i, wafter: /^ (?:d'|de )(?:cette )?eau/ },
+    it: { tb: 'cucchia(?:io|i)(?![a-zà-ú])', ts: 'cucchiain(?:o|i)(?![a-zà-ú])', dec: ',', sp: ' ', after: /^[^.,;]{0,30}? alla volta/, per: /(?:ogni|per) (?:100 g|1 L)/, wafter: /^ (?:d'|di |di quell'|dell')acqua/, tbf: n => n === 1 ? 'cucchiaio' : 'cucchiai', tsf: n => n === 1 ? 'cucchiaino' : 'cucchiaini' },
+    de: { tb: 'EL', ts: 'TL', dec: ',', sp: ' ', before: /(?:jeweils|je) $/, per: /pro (?:100 g|1 L)/, wafter: /^ (?:des )?(?:[a-zäöüß]+ )?(?:\w*[Ww]asser|Einweichwasser)/ },
+    es: { tb: 'cdas?', ts: 'cdtas?', dec: ',', sp: ' ', after: /^[^.,;]{0,30}? cada vez/, per: /por (?:cada )?(?:100 g|1 L)/, wafter: /^ de(?:l| esa)? agua/, tbf: n => n > 1 ? 'cdas' : 'cda', tsf: n => n > 1 ? 'cdtas' : 'cdta' },
+    nl: { tb: 'el', ts: 'tl', dec: ',', sp: ' ', after: /^[^.,;]{0,30}? per keer/, before: /telkens $/, per: /per (?:100 g|1 L)/, wafter: /^ (?:van het )?(?:[a-z]+ )?\w*water/ },
+    ja: { tb: '大さじ', ts: '小さじ', pre: 1, dec: '.', after: /^ずつ/, per: /(?:100g|1L)(?:につき|に)/, water: /(?:水|湯|(?<!果)汁)(?:を)?$/ },
+    pl: { tb: 'łyż(?:kami|kach|kę|ką|ki|ek|ka)(?![a-z])', ts: 'łyżecz(?:kami|kę|ką|ki|ek|ka)', dec: ',', sp: ' ', before: /\bpo $/, per: /na (?:100 g|1 l)/, wafter: /^ (?:[a-ząćęłńóśźż]+ )?wody/ },
+    pt: { tb: 'colher(?:es)? \\(sopa\\)', ts: 'colher(?:es)? \\(chá\\)', dec: ',', sp: ' ', after: /^[^.,;]{0,34}? por vez/, per: /(?:para cada|por) (?:100 g|1 L)/, wafter: /^ (?:de|da|dessa) água/, tbf: n => (n > 1 ? 'colheres' : 'colher') + ' (sopa)', tsf: n => (n > 1 ? 'colheres' : 'colher') + ' (chá)' }
+  };
+  /* 폴란드어: 앞말에 맞춘 꼴(łyżką → łyżkami, łyżkę → łyżki/łyżek) */
+  const plF = (w, n, base) => /ami$|ą$/.test(w) ? (n > 1 ? base + 'kami' : base + 'ką') : /ach$/.test(w) ? (n > 1 ? base + 'kach' : base + 'ce') : pl(base + 'kę', base + 'ki', (base === 'łyż' ? 'łyżek' : 'łyżeczek'))(n);
+  for (const k in LG) {
+    const L = LG[k], u = '(ml|[lL]|g)(?![A-Za-zÀ-žㄱ-힣]*[a-zà-ž])', sp = '\\s?';
+    L.re = L.pre ? new RegExp('(?:(' + L.tb + '|' + L.ts + ')' + N + RNG + '|' + N + RNG + sp + '(ml|L|g))', 'g')
+      : new RegExp(N + RNG + '(' + sp + ')(?:(' + L.ts + '|' + L.tb + ')' + (/^[a-zA-Z]+$/.test(L.tb) ? '(?![a-zA-Z])' : '') + '|' + (k === 'ko' ? '(ml|L|g)(?![A-Za-z])' : u) + ')', 'g');
+    L.isTs = new RegExp('^(?:' + L.ts + ')$');
+  }
+  const num = s => parseFloat(String(s).replace(',', '.'));
+  const frac = v => { const w = Math.floor(v + 1e-9), r = v - w, f = Math.abs(r - .25) < .02 ? '¼' : Math.abs(r - .5) < .02 ? '½' : Math.abs(r - .75) < .02 ? '¾' : r > .05 ? null : ''; return f == null ? null : (w || !f ? w : '') + f };
+  const spoon = (v, dec) => { const f = frac(v); return f != null ? f : String(Math.round(v * 10) / 10).replace('.', dec) };
+  function vol(ml, L, big, sp) {   // ml → 글. big: 리터 글자
+    if (ml >= 1000) return String(Math.round(ml / 100) / 10).replace('.', L.dec) + sp + big;
+    return (ml >= 100 ? Math.round(ml / 50) * 50 : Math.max(10, Math.round(ml / 10) * 10)) + sp + 'ml';
+  }
+  const RATE = {   // 한국어·영어는 비율 문장을 지금 양으로 바꿔 쓴다
+    ko: (s, g, V) => s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g, (m, u, x) => `물 ${V(g * 10)}, 소금${u || ''} ${Math.round(x * g / 100)}g`).replace(/면 100g당 700ml/g, () => `면 ${g}g에 물 ${V(g * 7)}`).replace(/면 100g당 소금 (\d+)g/g, (m, x) => `소금 ${Math.round(x * g / 100)}g`),
+    en: (s, g, V) => s.replace(/1 L of water and (\d+) g of salt per 100 g of pasta/g, (m, x) => `${V(g * 10)} of water and ${Math.round(x * g / 100)} g of salt for ${g} g of pasta`).replace(/700 ml of water per 100 g of pasta/g, () => `${V(g * 7)} of water for ${g} g of pasta`).replace(/1 L of water per 100 g of pasta and only about (\d+) g of salt/g, (m, x) => `${V(g * 10)} of water for ${g} g of pasta and only about ${Math.round(x * g / 100)} g of salt`).replace(/1 L of water with (\d+) g of salt per 100 g of pasta/g, (m, x) => `${V(g * 10)} of water with ${Math.round(x * g / 100)} g of salt for ${g} g of pasta`).replace(/(\d+) g of salt per 100 g of pasta/g, (m, x) => `${Math.round(x * g / 100)} g of salt for ${g} g of pasta`)
+  };
+  function sentence(s, lang, g, k) {
+    const L = LG[lang], big = lang === 'pl' ? 'l' : 'L', sp0 = L.sp || '';
+    if (L.per.test(s)) {
+      if (RATE[lang]) return RATE[lang](s, g, ml => vol(ml, L, big, sp0));
+      if (!/100\s?g/.test(s) || g === 100) return s;
+      const hasMl = /\d\s?ml/.test(s);   // "700 ml pro 100 g … 7 g pro 1 L": 뒤의 비율은 그대로
+      return s.replace(/(\d+)(\s?)(ml|[lL]|g)(?![A-Za-zà-ž])/g, (m, x, sp, u) => { x = +x; if (u === 'g') return hasMl && x !== 100 ? m : Math.round(x * g / 100) + sp + 'g'; if (hasMl && u !== 'ml') return m; return vol(x * (u === 'ml' ? 1 : 1000) * g / 100, L, big, sp) });
+    }
+    if (k === 1) return s;
+    return s.replace(L.re, function (m) {
+      const a = [].slice.call(arguments, 1), off = a[a.length - 2], whole = a[a.length - 1]; let w, n1, sep, n2, sp, u;
+      if (L.pre) { [w, n1, sep, n2] = a; if (!w) [, , , , n1, sep, n2, u] = a; sp = '' } else[n1, sep, n2, sp, w, u] = a;
+      const rest = whole.slice(off + m.length), head = whole.slice(0, off);
+      if ((L.after && L.after.test(rest)) || (L.before && L.before.test(head))) return m;
+      const v1 = num(n1) * k, v2 = n2 ? num(n2) * k : 0, top = v2 || v1;
+      if (u) {
+        if (u === 'g') return Math.round(v1) + (n2 ? sep + Math.round(v2) : '') + sp + u;
+        const f = u === 'ml' ? 1 : 1000; return n2 ? vol(v1 * f, L, big, sp).replace(/\s?\D+$/, '') + sep + vol(v2 * f, L, big, sp) : vol(v1 * f, L, big, sp);
+      }
+      const ts = L.isTs.test(w), wet = L.water ? L.water.test(head) : L.wafter && L.wafter.test(rest);
+      if (wet && !ts && top >= 8) { const r = x => Math.round(x * 1.5) * 10; return (n2 ? r(v1) + sep : '') + r(top) + sp0 + 'ml' }
+      const F = ts ? L.tsf : L.tbf, word = lang === 'pl' ? plF(w, top, ts ? 'łyżecz' : 'łyż') : F ? F(top) : w;
+      const nums = spoon(v1, L.dec) + (n2 ? sep + spoon(v2, L.dec) : '');
+      return L.pre ? word + nums : nums + sp + word;
+    });
+  }
+  /* 문장으로 나눠서 하나씩(비율은 문장 단위로 본다) */
+  const step = (s, lang, g, k) => String(s).split(/((?:[.!?]\s+(?=[A-ZÀ-ÖØ-ÞŁŚŻŹĆ0-9¿¡가-힣"(]))|。|(?<=다)\.\s*)/).map((x, i) => i % 2 ? x : sentence(x, LG[lang] ? lang : 'en', g, k || 1)).join('');
+
+  /* 타이머 */
+  const MIN = '(?:분|[mM]in(?:ut(?:e[ns]?|os?|i|ę|y|ach|a)?|uut)?(?![a-zà-ž])\\.?|分)', HR = "(?:시간|hours?\\b|heures?\\b|(?<![a-z])or[ae]\\b|Stunden?\\b|horas?\\b|uur\\b|uren\\b|(?<![a-zà-ž])h(?![a-z])|時間|godzin(?:ę|y|a)?(?![a-z]))";
+  const LESS_A = new RegExp(N + RNG + '\\s*' + MIN + '\\s*(?:덜|less|short\\b|de moins|(?:in )?meno|weniger|kürzer|menos|a menos|minder|korter|krócej|mniej|短く|少なく)');
+  const EVERY = new RegExp('(?:[Ee]very|toutes les|ogni|[Aa]lle|cada|elke|co|a cada) ' + N + RNG + '\\s*' + MIN + '|' + N + RNG + '\\s*(?:분마다|分ごと)', 'g');
+  const ANY = new RegExp(N + RNG + '\\s*(?:' + HR + '(?:\\s*(?:e|et|y|und|en|i)?\\s*(\\d+)(?:\\s*' + MIN + ')?)?|(?:more )?' + MIN + ')');
+  /* → {m: 분, off: 뺀 분(면 표기 시간 기준이면)} */
+  function time(s, ck) {
+    s = String(s); const l = s.match(LESS_A), c = parseInt(ck, 10);
+    if (l) { const off = num(l[3] || l[1]); if (c > off) return { m: c - off, off }; s = s.replace(LESS_A, '') }
+    const m = s.replace(EVERY, '').match(ANY); if (!m) return { m: 0 };
+    return { m: Math.round(new RegExp(HR).test(m[0]) ? num(m[1]) * 60 + (+m[4] || 0) : num(m[1])) };
+  }
+  W.pwScale = { step, time, LG };
+})(typeof window !== 'undefined' ? window : globalThis);

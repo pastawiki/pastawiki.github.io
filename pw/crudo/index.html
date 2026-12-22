@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>포모도로 크루도 레시피 · 파스타위키</title>
-<meta name="description" content="생토마토, 바질, 마늘, 엑스트라버진 올리브유 · 15분">
+<meta name="description" content="생토마토, 바질, 마늘, 엑스트라버진 올리브유 · 45분">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="파스타위키">
 <meta property="og:title" content="포모도로 크루도 레시피 · 파스타위키">
-<meta property="og:description" content="생토마토, 바질, 마늘, 엑스트라버진 올리브유 · 15분">
+<meta property="og:description" content="생토마토, 바질, 마늘, 엑스트라버진 올리브유 · 45분">
 <meta property="og:url" content="https://pastawiki.github.io/pw/crudo/">
 <meta name="theme-color" content="#0E0F14">
 <style>:root{--bg:#0E0F14;--chip:#1A1D26;--fg:#F0F1F5;--mut:#9AA0AE;--gold:#F2C24B;--blue:#4B78F2}
@@ -51,7 +51,7 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
   <img class="ph" src="/img/crudo.jpg" alt="포모도로 크루도">
   <h1>포모도로 크루도</h1>
   <p class="it">Pomodoro crudo</p>
-  <div class="meta"><span>⏱ 15분</span><span id="sv">1인분</span></div>
+  <div class="meta"><span>⏱ 45분 (기다리는 시간 30분 포함)</span><span id="sv">1인분</span></div>
   <h2>재료</h2>
   <ul class="ig" id="ig"></ul>
   <p class="pan">이 요리에 어울리는 면은 파스타위키 앱에서 볼 수 있어요.</p>
@@ -69,7 +69,8 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:2px;width:24px;h
     <button type="button" data-close>괜찮아요, 계속 볼게요</button>
   </div>
 </div>
-<script>window.PW_R={"sv":1,"pa":100,"ing":[["생토마토",2,"개","c"],["바질",6,"잎","c"],["마늘",0.5,"쪽","f"],["올리브유",3,"큰술","c"]],"st":["잘 익은 토마토를 1cm 크기로 썬다. 씨와 즙도 버리지 않는다.","볼에 토마토, 소금 한 꼬집, 반 가른 마늘, 찢은 바질, 올리브유를 넣고 섞어 실온에 20~30분 둔다.","면 100g당 물 1L, 소금 10g으로 면을 알덴테로 삶는다.","토마토 볼에서 마늘을 건진다.","뜨거운 면을 건져 바로 토마토 볼에 넣고 버무린다. 면의 열로 토마토 향이 피어난다.","간을 보고 올리브유를 한 바퀴 더 두른다."]};</script>
+<script>window.PW_R={"sv":1,"pa":100,"ing":[["생토마토",2,"개","c"],["바질",6,"잎","c"],["마늘",0.5,"쪽","f"],["올리브유",3,"큰술","c"],["소금",null,"","f"]],"st":["잘 익은 토마토를 1cm 크기로 썬다. 씨와 즙도 버리지 않는다.","볼에 토마토, 소금 한 꼬집, 반 가른 마늘, 찢은 바질, 올리브유를 넣고 섞어 실온에 20~30분 둔다.","면 100g당 물 1L, 소금 10g으로 면을 알덴테로 삶는다.","토마토 볼에서 마늘을 건진다.","뜨거운 면을 건져 바로 토마토 볼에 넣고 버무린다. 면의 열로 토마토 향이 피어난다.","간을 보고 올리브유를 한 바퀴 더 두른다."]};</script>
+<script src="/pw/scale.js"></script>
 <script>(function(){
 var R=window.PW_R,S="https://play.google.com/store/apps/details?id=com.pastawiki.app",ua=navigator.userAgent,and=/Android/i.test(ua);
 /* 카톡 등 앱 안 브라우저: 앱이 깔려 있으면 바로 앱으로. 없으면 같은 페이지(?web=1)로 돌아와 웹 레시피를 보여 준다.
@@ -80,8 +81,7 @@ var n=parseInt(new URLSearchParams(location.search).get('n'),10);if(!(n>=1&&n<=8
 var k=n/R.sv,g=Math.round(R.pa*n);
 var frac=function(v){var w=Math.floor(v+1e-9),r=v-w,f=Math.abs(r-.25)<.01?'¼':Math.abs(r-.5)<.01?'½':Math.abs(r-.75)<.01?'¾':r>.01?String(Math.round(r*10)/10).slice(1):'';return (w||!f?w:'')+f};
 var amt=function(q,u){return q==null?'약간':(u==='g'||u==='ml'?Math.round(q*k):frac(q*k))+(u||'')};
-var vol=function(ml){return ml>=1000?Math.round(ml/100)/10+'L':Math.round(ml/50)*50+'ml'};
-var sc=function(s){return s.replace(/면 100g당 물 1L, 소금(은)? (\d+)g/g,function(m,u,x){return '물 '+vol(g*10)+', 소금'+(u||'')+' '+Math.round(x*g/100)+'g'}).replace(/면 100g당 700ml/g,function(){return '면 '+g+'g에 물 '+vol(g*7)})};
+var sc=function(s){try{return pwScale.step(s,'ko',g,k)}catch(e){return s}};
 var e=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 document.getElementById('sv').textContent=n+'인분';
 document.getElementById('ig').innerHTML='<li class="pa"><span>파스타</span><em>'+g+'g</em></li>'+R.ing.map(function(x){return '<li><span>'+e(x[0])+(x[3]!=='c'?'<small>선택</small>':'')+'</span><em>'+amt(x[1],x[2])+'</em></li>'}).join('');
